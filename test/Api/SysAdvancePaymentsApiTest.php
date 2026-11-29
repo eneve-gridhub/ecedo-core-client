@@ -112,6 +112,26 @@ class SysAdvancePaymentsApiTest extends \PHPUnit\Framework\TestCase
     }
 
     /**
+     * Test case for sysAdvancePaymentsGetMinimumMonth
+     *
+     * Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden.
+     *
+     */
+    public function testSysAdvancePaymentsGetMinimumMonth()
+    {
+    }
+
+    /**
+     * Test case for sysAdvancePaymentsGetMinimumMonth_0
+     *
+     * Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden.
+     *
+     */
+    public function testSysAdvancePaymentsGetMinimumMonth0()
+    {
+    }
+
+    /**
      * Test case for sysAdvancePaymentsGetMostRecent
      *
      * Haal het meest recente voorschot op.

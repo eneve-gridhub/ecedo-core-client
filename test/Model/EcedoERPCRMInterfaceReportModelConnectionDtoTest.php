@@ -210,6 +210,62 @@ class EcedoERPCRMInterfaceReportModelConnectionDtoTest extends \PHPUnit\Framewor
     }
 
     /**
+     * Test attribute "connection_grid_operator_ean"
+     */
+    public function testPropertyConnectionGridOperatorEan()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_street"
+     */
+    public function testPropertyConnectionGridOperatorAddressStreet()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_number"
+     */
+    public function testPropertyConnectionGridOperatorAddressNumber()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_addition"
+     */
+    public function testPropertyConnectionGridOperatorAddressAddition()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_zip_code"
+     */
+    public function testPropertyConnectionGridOperatorAddressZipCode()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_city"
+     */
+    public function testPropertyConnectionGridOperatorAddressCity()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_country"
+     */
+    public function testPropertyConnectionGridOperatorAddressCountry()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_tariff_page_website"
+     */
+    public function testPropertyConnectionGridOperatorTariffPageWebsite()
+    {
+    }
+
+    /**
      * Test attribute "connection_region"
      */
     public function testPropertyConnectionRegion()
@@ -406,6 +462,20 @@ class EcedoERPCRMInterfaceReportModelConnectionDtoTest extends \PHPUnit\Framewor
     }
 
     /**
+     * Test attribute "connection_contract_proposition_price_block_group_price_block_group_id"
+     */
+    public function testPropertyConnectionContractPropositionPriceBlockGroupPriceBlockGroupId()
+    {
+    }
+
+    /**
+     * Test attribute "connection_contract_proposition_price_block_group_price_block_group_description"
+     */
+    public function testPropertyConnectionContractPropositionPriceBlockGroupPriceBlockGroupDescription()
+    {
+    }
+
+    /**
      * Test attribute "connection_contract_proposition_market_price_source"
      */
     public function testPropertyConnectionContractPropositionMarketPriceSource()
@@ -486,6 +556,13 @@ class EcedoERPCRMInterfaceReportModelConnectionDtoTest extends \PHPUnit\Framewor
      * Test attribute "connection_fiscal_grid_operator"
      */
     public function testPropertyConnectionFiscalGridOperator()
+    {
+    }
+
+    /**
+     * Test attribute "connection_fiscal_grid_operator_vat_number"
+     */
+    public function testPropertyConnectionFiscalGridOperatorVatNumber()
     {
     }
 

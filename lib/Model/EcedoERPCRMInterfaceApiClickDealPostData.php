@@ -62,7 +62,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
         'ean' => 'string',
         'fixation_period' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiClickDealFixationPeriodPostData',
         'volume' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiClickDealVolumePostData',
-        'contracted_volume' => 'double',
         'date_contracted' => '\DateTime',
         'price' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiClickDealPricePostData',
         'volume_periods' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiClickDealVolumePeriodPostData[]',
@@ -80,7 +79,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
         'ean' => null,
         'fixation_period' => null,
         'volume' => null,
-        'contracted_volume' => 'double',
         'date_contracted' => 'date',
         'price' => null,
         'volume_periods' => null,
@@ -119,7 +117,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
         'ean' => 'EAN',
         'fixation_period' => 'FixationPeriod',
         'volume' => 'Volume',
-        'contracted_volume' => 'ContractedVolume',
         'date_contracted' => 'DateContracted',
         'price' => 'Price',
         'volume_periods' => 'VolumePeriods',
@@ -137,7 +134,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
         'ean' => 'setEan',
         'fixation_period' => 'setFixationPeriod',
         'volume' => 'setVolume',
-        'contracted_volume' => 'setContractedVolume',
         'date_contracted' => 'setDateContracted',
         'price' => 'setPrice',
         'volume_periods' => 'setVolumePeriods',
@@ -155,7 +151,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
         'ean' => 'getEan',
         'fixation_period' => 'getFixationPeriod',
         'volume' => 'getVolume',
-        'contracted_volume' => 'getContractedVolume',
         'date_contracted' => 'getDateContracted',
         'price' => 'getPrice',
         'volume_periods' => 'getVolumePeriods',
@@ -227,7 +222,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
         $this->container['ean'] = isset($data['ean']) ? $data['ean'] : null;
         $this->container['fixation_period'] = isset($data['fixation_period']) ? $data['fixation_period'] : null;
         $this->container['volume'] = isset($data['volume']) ? $data['volume'] : null;
-        $this->container['contracted_volume'] = isset($data['contracted_volume']) ? $data['contracted_volume'] : null;
         $this->container['date_contracted'] = isset($data['date_contracted']) ? $data['date_contracted'] : null;
         $this->container['price'] = isset($data['price']) ? $data['price'] : null;
         $this->container['volume_periods'] = isset($data['volume_periods']) ? $data['volume_periods'] : null;
@@ -257,9 +251,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
         }
         if ($this->container['volume'] === null) {
             $invalidProperties[] = "'volume' can't be null";
-        }
-        if ($this->container['contracted_volume'] === null) {
-            $invalidProperties[] = "'contracted_volume' can't be null";
         }
         if ($this->container['date_contracted'] === null) {
             $invalidProperties[] = "'date_contracted' can't be null";
@@ -409,30 +400,6 @@ class EcedoERPCRMInterfaceApiClickDealPostData implements ModelInterface, ArrayA
     public function setVolume($volume)
     {
         $this->container['volume'] = $volume;
-
-        return $this;
-    }
-
-    /**
-     * Gets contracted_volume
-     *
-     * @return double
-     */
-    public function getContractedVolume()
-    {
-        return $this->container['contracted_volume'];
-    }
-
-    /**
-     * Sets contracted_volume
-     *
-     * @param double $contracted_volume A positive value indicates a purchase (koop), while a negative value indicates a sale (verkoop).
-     *
-     * @return $this
-     */
-    public function setContractedVolume($contracted_volume)
-    {
-        $this->container['contracted_volume'] = $contracted_volume;
 
         return $this;
     }

@@ -89,7 +89,7 @@ try {
 
 ## Documentation for API Endpoints
 
-All URIs are relative to *https://demo.ecedo.com*
+All URIs are relative to *https://innova-test.ecedo.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
@@ -97,6 +97,8 @@ Class | Method | HTTP request | Description
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetAgreedAmountSupported**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetagreedamountsupported) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{clusterReference}/agreedamountsupported | Opvragen of het is toegestaan om een afgesproken voorschot bedrag in te stellen
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetByAdvancePaymentId**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetbyadvancepaymentid) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{advancePaymentId} | Haal specifiek voorschot op
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetByOrganizationId**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetbyorganizationid) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments | Haal voorschotten van een specifieke klant op
+*SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMinimumMonth**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetminimummonth) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{clusterReference}/minimummonth | Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden
+*SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMinimumMonth_0**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetminimummonth_0) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/minimummonth | Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMostRecent**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetmostrecent) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{clusterReference}/mostrecent | Haal het meest recente voorschot op
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMostRecent_0**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetmostrecent_0) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/mostrecent | Haal het meest recente voorschot op
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsPost**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentspost) | **POST** /sysapi/v1.0/organizations/{organizationId}/advancepayments | Nieuw voorschot aanmaken
@@ -204,7 +206,7 @@ Class | Method | HTTP request | Description
 *SysFlowsApi* | [**sysFlowsAcceptProposedAdvancePayment**](docs/Api/SysFlowsApi.md#sysflowsacceptproposedadvancepayment) | **POST** /sysapi/v1.0/flows/advancepaymentcalculation/accept | 
 *SysFlowsApi* | [**sysFlowsAdvancePaymentInvoiceFlowModificationFinished**](docs/Api/SysFlowsApi.md#sysflowsadvancepaymentinvoiceflowmodificationfinished) | **POST** /sysapi/v1.0/flows/advancepaymentinvoiceflow/modificationfinished | AdvancePayment factuur stap &#39;Wacht op aanpassingen&#39; gereed melden voor {InvoiceId}
 *SysFlowsApi* | [**sysFlowsCancelAdvancePaymentInvoiceFlow**](docs/Api/SysFlowsApi.md#sysflowscanceladvancepaymentinvoiceflow) | **POST** /sysapi/v1.0/flows/advancepaymentinvoiceflow/cancel | Annuleren van voorschotfactuurflows
-*SysFlowsApi* | [**sysFlowsCancelApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowscancelapplicationflow) | **POST** /sysapi/v1.0/flows/application/cancel | Aanmeldflow beëindigen
+*SysFlowsApi* | [**sysFlowsCancelApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowscancelapplicationflow) | **POST** /sysapi/v1.0/flows/application/cancel | Aanmeldflow beëindigen
 *SysFlowsApi* | [**sysFlowsCancelCoolingDownPeriodApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowscancelcoolingdownperiodapplicationflow) | **POST** /sysapi/v1.0/flows/application/cancelcoolingdownperiod | 
 *SysFlowsApi* | [**sysFlowsCancelMoveFlow**](docs/Api/SysFlowsApi.md#sysflowscancelmoveflow) | **POST** /sysapi/v1.0/flows/move/cancel | Verhuisflow afbreken
 *SysFlowsApi* | [**sysFlowsCancelPurchaseFlow**](docs/Api/SysFlowsApi.md#sysflowscancelpurchaseflow) | **POST** /sysapi/v1.0/flows/productpurchase/cancel | &#39;Overige facturen&#39; flow afbreken
@@ -222,7 +224,7 @@ Class | Method | HTTP request | Description
 *SysFlowsApi* | [**sysFlowsSendSwitchOut**](docs/Api/SysFlowsApi.md#sysflowssendswitchout) | **POST** /sysapi/v1.0/flows/switchout/sendswitchout | Uitswitch flow starten
 *SysFlowsApi* | [**sysFlowsSettlementInvoiceFlowModificationFinished**](docs/Api/SysFlowsApi.md#sysflowssettlementinvoiceflowmodificationfinished) | **POST** /sysapi/v1.0/flows/settlementinvoiceflow/modificationfinished | Settlement factuur stap &#39;Wacht op aanpassingen&#39; gereed melden voor {InvoiceId}
 *SysFlowsApi* | [**sysFlowsStartAdvancePaymentCalculationFlow**](docs/Api/SysFlowsApi.md#sysflowsstartadvancepaymentcalculationflow) | **POST** /sysapi/v1.0/flows/advancepaymentcalculation/start | 
-*SysFlowsApi* | [**sysFlowsStartApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowsstartapplicationflow) | **POST** /sysapi/v1.0/flows/application/start | Aanmeldflow starten
+*SysFlowsApi* | [**sysFlowsStartApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowsstartapplicationflow) | **POST** /sysapi/v1.0/flows/application/start | Aanmeldflow starten
 *SysFlowsApi* | [**sysFlowsStartEnergyPVSwitchFlow**](docs/Api/SysFlowsApi.md#sysflowsstartenergypvswitchflow) | **POST** /sysapi/v1.0/flows/pvswitch/start | Start PV switchflow
 *SysFlowsApi* | [**sysFlowsStartProductPurchaseFlow**](docs/Api/SysFlowsApi.md#sysflowsstartproductpurchaseflow) | **POST** /sysapi/v1.0/flows/productpurchase/start | Product purchase event starten voor organizationId en clusterReference  toegestane waarde voor eventType: DepositSettlement
 *SysFlowsApi* | [**sysFlowsStartSettlementFlowForProduct**](docs/Api/SysFlowsApi.md#sysflowsstartsettlementflowforproduct) | **POST** /sysapi/v1.0/flows/product/startsettlement | Starten van de afrekening flow voor een product
@@ -338,6 +340,7 @@ Class | Method | HTTP request | Description
 *SysProfilesApi* | [**sysProfilesCreateCustomProfile**](docs/Api/SysProfilesApi.md#sysprofilescreatecustomprofile) | **POST** /sysapi/v1.0/customprofiles | Aanmaken van een nieuw maatwerkprofiel
 *SysProfilesApi* | [**sysProfilesGetActiveProfiles**](docs/Api/SysProfilesApi.md#sysprofilesgetactiveprofiles) | **GET** /sysapi/v1.0/customprofiles | Haal alle actieve maatwerkprofielen op
 *SysProfilesApi* | [**sysProfilesGetCustomProfile**](docs/Api/SysProfilesApi.md#sysprofilesgetcustomprofile) | **GET** /sysapi/v1.0/customprofiles/{profileId} | Haal een maatwerkprofiel op op basis van een id
+*SysProfilesApi* | [**sysProfilesGetProfileFractionsSummedPerMonth**](docs/Api/SysProfilesApi.md#sysprofilesgetprofilefractionssummedpermonth) | **GET** /sysapi/v1.0/profilefractions/electricity/groupedByMonth | Haal de som van de peak en offpeak profielfracties per maand op op basis van profieleigenschappen.
 *SysPropositionGroupsApi* | [**sysPropositionGroupsDelete**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupsdelete) | **DELETE** /sysapi/v1.0/propositiongroups/{propositionGroupId} | 
 *SysPropositionGroupsApi* | [**sysPropositionGroupsGetPropositionGroups**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupsgetpropositiongroups) | **GET** /sysapi/v1.0/propositiongroups | Haal alle propositiegroepen op
 *SysPropositionGroupsApi* | [**sysPropositionGroupsPost**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupspost) | **POST** /sysapi/v1.0/propositiongroups | Aanmaken van een propositiegroep
@@ -350,6 +353,7 @@ Class | Method | HTTP request | Description
 *SysPropositionsApi* | [**sysPropositionsGetPropositionPrices**](docs/Api/SysPropositionsApi.md#syspropositionsgetpropositionprices) | **GET** /sysapi/v1.0/propositionprices | Opvragen alle prijzen behorend bij een propositie
 *SysPropositionsApi* | [**sysPropositionsPost**](docs/Api/SysPropositionsApi.md#syspropositionspost) | **POST** /sysapi/v1.0/propositions | Aanmaken van een propositie
 *SysPropositionsApi* | [**sysPropositionsPrices**](docs/Api/SysPropositionsApi.md#syspropositionsprices) | **POST** /sysapi/v1.0/propositions/{propositionId}/prices | Aanmaken van de prijzen behorend bij een propositie
+*SysPropositionsApi* | [**sysPropositionsUpsertPropositionPrices**](docs/Api/SysPropositionsApi.md#syspropositionsupsertpropositionprices) | **PUT** /sysapi/v2.0/propositions/{propositionId}/prices | Aanmaken of wijzigen van één of meerdere propositieprijzen
 *SysRepresentativeApi* | [**sysRepresentativeDelete**](docs/Api/SysRepresentativeApi.md#sysrepresentativedelete) | **DELETE** /sysapi/v1.0/representatives/{representativeId} | Verwijderen van een verkoper
 *SysRepresentativeApi* | [**sysRepresentativeGet**](docs/Api/SysRepresentativeApi.md#sysrepresentativeget) | **GET** /sysapi/v1.0/representatives | Opvragen verkopers
 *SysRepresentativeApi* | [**sysRepresentativePost**](docs/Api/SysRepresentativeApi.md#sysrepresentativepost) | **POST** /sysapi/v1.0/representatives | Aanmaken van een verkoper
@@ -640,6 +644,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiMeterReadingPostData](docs/Model/EcedoERPCRMInterfaceApiMeterReadingPostData.md)
  - [EcedoERPCRMInterfaceApiMeteringPoint](docs/Model/EcedoERPCRMInterfaceApiMeteringPoint.md)
  - [EcedoERPCRMInterfaceApiMeteringPointBAG](docs/Model/EcedoERPCRMInterfaceApiMeteringPointBAG.md)
+ - [EcedoERPCRMInterfaceApiMinimumAdvancePaymentMonthResult](docs/Model/EcedoERPCRMInterfaceApiMinimumAdvancePaymentMonthResult.md)
  - [EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostData](docs/Model/EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostData.md)
  - [EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostResult](docs/Model/EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostResult.md)
  - [EcedoERPCRMInterfaceApiMoveEvent](docs/Model/EcedoERPCRMInterfaceApiMoveEvent.md)
@@ -696,6 +701,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiProductUnitUsage](docs/Model/EcedoERPCRMInterfaceApiProductUnitUsage.md)
  - [EcedoERPCRMInterfaceApiProductUnitUsageGetData](docs/Model/EcedoERPCRMInterfaceApiProductUnitUsageGetData.md)
  - [EcedoERPCRMInterfaceApiProductUnitUsagePostData](docs/Model/EcedoERPCRMInterfaceApiProductUnitUsagePostData.md)
+ - [EcedoERPCRMInterfaceApiProfileFractionSum](docs/Model/EcedoERPCRMInterfaceApiProfileFractionSum.md)
  - [EcedoERPCRMInterfaceApiProfiledElectricitySauPeriod](docs/Model/EcedoERPCRMInterfaceApiProfiledElectricitySauPeriod.md)
  - [EcedoERPCRMInterfaceApiProfiledGasSauPeriod](docs/Model/EcedoERPCRMInterfaceApiProfiledGasSauPeriod.md)
  - [EcedoERPCRMInterfaceApiProfiledSauPeriod](docs/Model/EcedoERPCRMInterfaceApiProfiledSauPeriod.md)
@@ -710,6 +716,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiPropositionPostData](docs/Model/EcedoERPCRMInterfaceApiPropositionPostData.md)
  - [EcedoERPCRMInterfaceApiPropositionPostResult](docs/Model/EcedoERPCRMInterfaceApiPropositionPostResult.md)
  - [EcedoERPCRMInterfaceApiPropositionPrice](docs/Model/EcedoERPCRMInterfaceApiPropositionPrice.md)
+ - [EcedoERPCRMInterfaceApiPropositionPricePutData](docs/Model/EcedoERPCRMInterfaceApiPropositionPricePutData.md)
  - [EcedoERPCRMInterfaceApiPropositionWithPrices](docs/Model/EcedoERPCRMInterfaceApiPropositionWithPrices.md)
  - [EcedoERPCRMInterfaceApiRepresentative](docs/Model/EcedoERPCRMInterfaceApiRepresentative.md)
  - [EcedoERPCRMInterfaceApiRepresentativeBase](docs/Model/EcedoERPCRMInterfaceApiRepresentativeBase.md)
@@ -799,6 +806,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceReportModelOrganizationMailDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationMailDto.md)
  - [EcedoERPCRMInterfaceReportModelOrganizationPaymentMailDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationPaymentMailDto.md)
  - [EcedoERPCRMInterfaceReportModelOrganizationResellerDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationResellerDto.md)
+ - [EcedoERPCRMInterfaceReportModelPriceBlockDto](docs/Model/EcedoERPCRMInterfaceReportModelPriceBlockDto.md)
  - [EcedoERPCRMInterfaceReportModelProductUnitDto](docs/Model/EcedoERPCRMInterfaceReportModelProductUnitDto.md)
  - [EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDto](docs/Model/EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDto.md)
  - [EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoConnection](docs/Model/EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoConnection.md)

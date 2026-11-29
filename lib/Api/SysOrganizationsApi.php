@@ -151,6 +151,14 @@ class SysOrganizationsApi
 
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage404',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -163,14 +171,6 @@ class SysOrganizationsApi
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage404',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1243,7 +1243,7 @@ class SysOrganizationsApi
      *
      * Klant aanmaken
      *
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization  (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization Gegevens van de aan te maken klant (required)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -1260,7 +1260,7 @@ class SysOrganizationsApi
      *
      * Klant aanmaken
      *
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization  (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization Gegevens van de aan te maken klant (required)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -1351,7 +1351,7 @@ class SysOrganizationsApi
      *
      * Klant aanmaken
      *
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization  (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization Gegevens van de aan te maken klant (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -1371,7 +1371,7 @@ class SysOrganizationsApi
      *
      * Klant aanmaken
      *
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization  (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization Gegevens van de aan te maken klant (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -1421,7 +1421,7 @@ class SysOrganizationsApi
     /**
      * Create request for operation 'sysOrganizationsPost'
      *
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization  (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostData $organization Gegevens van de aan te maken klant (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request

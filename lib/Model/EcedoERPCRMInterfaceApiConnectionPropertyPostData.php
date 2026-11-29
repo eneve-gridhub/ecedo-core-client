@@ -204,7 +204,6 @@ class EcedoERPCRMInterfaceApiConnectionPropertyPostData implements ModelInterfac
     const CONNECTION_PROPERTY_TYPE_REQUEST_P4_DAY_READINGS = 'RequestP4DayReadings';
     const CONNECTION_PROPERTY_TYPE_GRID_OPERATOR = 'GridOperator';
     const CONNECTION_PROPERTY_TYPE_ALLOCATION_METHOD = 'AllocationMethod';
-    const CONNECTION_PROPERTY_TYPE_REQUEST_P4_READINGS_FOR_BILLING_ALLOWED = 'RequestP4ReadingsForBillingAllowed';
     const CONNECTION_PROPERTY_TYPE_PRIMARY_ALLOCATION_POINT_EAN = 'PrimaryAllocationPointEAN';
     const CONNECTION_PROPERTY_TYPE_SECONDARY_ALLOCATION_POINTS_EANS = 'SecondaryAllocationPointsEANs';
     const CONNECTION_PROPERTY_TYPE_CUSTOM_LEVERING_PROFILE = 'CustomLeveringProfile';
@@ -215,6 +214,7 @@ class EcedoERPCRMInterfaceApiConnectionPropertyPostData implements ModelInterfac
     const CONNECTION_PROPERTY_TYPE_BAG_ID = 'BagId';
     const CONNECTION_PROPERTY_TYPE_ETS = 'ETS';
     const CONNECTION_PROPERTY_TYPE_SKIP_TAX_CREDIT_VALIDATION = 'SkipTaxCreditValidation';
+    const CONNECTION_PROPERTY_TYPE_NAME_CHECK = 'NameCheck';
     const CONNECTION_PROPERTY_SOURCE_USER = 'User';
     const CONNECTION_PROPERTY_SOURCE_CUSTOMER = 'Customer';
     const CONNECTION_PROPERTY_SOURCE_EAN_CODEBOOK = 'EANCodebook';
@@ -257,7 +257,6 @@ class EcedoERPCRMInterfaceApiConnectionPropertyPostData implements ModelInterfac
             self::CONNECTION_PROPERTY_TYPE_REQUEST_P4_DAY_READINGS,
             self::CONNECTION_PROPERTY_TYPE_GRID_OPERATOR,
             self::CONNECTION_PROPERTY_TYPE_ALLOCATION_METHOD,
-            self::CONNECTION_PROPERTY_TYPE_REQUEST_P4_READINGS_FOR_BILLING_ALLOWED,
             self::CONNECTION_PROPERTY_TYPE_PRIMARY_ALLOCATION_POINT_EAN,
             self::CONNECTION_PROPERTY_TYPE_SECONDARY_ALLOCATION_POINTS_EANS,
             self::CONNECTION_PROPERTY_TYPE_CUSTOM_LEVERING_PROFILE,
@@ -268,6 +267,7 @@ class EcedoERPCRMInterfaceApiConnectionPropertyPostData implements ModelInterfac
             self::CONNECTION_PROPERTY_TYPE_BAG_ID,
             self::CONNECTION_PROPERTY_TYPE_ETS,
             self::CONNECTION_PROPERTY_TYPE_SKIP_TAX_CREDIT_VALIDATION,
+            self::CONNECTION_PROPERTY_TYPE_NAME_CHECK,
         ];
     }
     

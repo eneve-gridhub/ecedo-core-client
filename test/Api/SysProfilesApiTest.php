@@ -110,4 +110,14 @@ class SysProfilesApiTest extends \PHPUnit\Framework\TestCase
     public function testSysProfilesGetCustomProfile()
     {
     }
+
+    /**
+     * Test case for sysProfilesGetProfileFractionsSummedPerMonth
+     *
+     * Haal de som van de peak en offpeak profielfracties per maand op op basis van profieleigenschappen..
+     *
+     */
+    public function testSysProfilesGetProfileFractionsSummedPerMonth()
+    {
+    }
 }

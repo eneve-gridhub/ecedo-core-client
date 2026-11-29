@@ -150,4 +150,14 @@ class SysPropositionsApiTest extends \PHPUnit\Framework\TestCase
     public function testSysPropositionsPrices()
     {
     }
+
+    /**
+     * Test case for sysPropositionsUpsertPropositionPrices
+     *
+     * Aanmaken of wijzigen van één of meerdere propositieprijzen.
+     *
+     */
+    public function testSysPropositionsUpsertPropositionPrices()
+    {
+    }
 }
