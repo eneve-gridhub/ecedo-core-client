@@ -98,6 +98,13 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
     }
 
     /**
+     * Test attribute "organization_invoice_settlement_overlap_skipped"
+     */
+    public function testPropertyOrganizationInvoiceSettlementOverlapSkipped()
+    {
+    }
+
+    /**
      * Test attribute "organization_invoice_type"
      */
     public function testPropertyOrganizationInvoiceType()
@@ -885,6 +892,13 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      * Test attribute "reseller"
      */
     public function testPropertyReseller()
+    {
+    }
+
+    /**
+     * Test attribute "price_blocks"
+     */
+    public function testPropertyPriceBlocks()
     {
     }
 

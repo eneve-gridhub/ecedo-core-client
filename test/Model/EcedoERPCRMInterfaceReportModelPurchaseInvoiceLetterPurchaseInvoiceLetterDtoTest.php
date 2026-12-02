@@ -868,6 +868,13 @@ class EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterD
     }
 
     /**
+     * Test attribute "price_blocks"
+     */
+    public function testPropertyPriceBlocks()
+    {
+    }
+
+    /**
      * Test attribute "organization_properties"
      */
     public function testPropertyOrganizationProperties()

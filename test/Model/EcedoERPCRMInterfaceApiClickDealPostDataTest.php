@@ -112,13 +112,6 @@ class EcedoERPCRMInterfaceApiClickDealPostDataTest extends \PHPUnit\Framework\Te
     }
 
     /**
-     * Test attribute "contracted_volume"
-     */
-    public function testPropertyContractedVolume()
-    {
-    }
-
-    /**
      * Test attribute "date_contracted"
      */
     public function testPropertyDateContracted()

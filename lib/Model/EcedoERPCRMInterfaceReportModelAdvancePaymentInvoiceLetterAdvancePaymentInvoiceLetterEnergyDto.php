@@ -60,6 +60,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_invoice_is_first_for_advance_payment' => 'bool',
         'organization_invoice_has_memorandum' => 'bool',
         'organization_invoice_advance_payment_scheme' => 'string',
+        'organization_invoice_settlement_overlap_skipped' => 'bool',
         'organization_invoice_type' => 'string',
         'organization_invoice_sub_type' => 'string',
         'organization_invoice_collective_invoice_type' => 'string',
@@ -173,6 +174,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_organization_property_preferred_contact_method' => 'string',
         'company_label' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelCompanyLabelDto',
         'reseller' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationResellerDto',
+        'price_blocks' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[]',
         'organization_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto'
     ];
 
@@ -185,6 +187,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_invoice_is_first_for_advance_payment' => null,
         'organization_invoice_has_memorandum' => null,
         'organization_invoice_advance_payment_scheme' => null,
+        'organization_invoice_settlement_overlap_skipped' => null,
         'organization_invoice_type' => null,
         'organization_invoice_sub_type' => null,
         'organization_invoice_collective_invoice_type' => null,
@@ -298,6 +301,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_organization_property_preferred_contact_method' => null,
         'company_label' => null,
         'reseller' => null,
+        'price_blocks' => null,
         'organization_properties' => null
     ];
 
@@ -331,6 +335,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_invoice_is_first_for_advance_payment' => 'Organization_Invoice_IsFirstForAdvancePayment',
         'organization_invoice_has_memorandum' => 'Organization_Invoice_HasMemorandum',
         'organization_invoice_advance_payment_scheme' => 'Organization_Invoice_AdvancePayment_Scheme',
+        'organization_invoice_settlement_overlap_skipped' => 'Organization_Invoice_SettlementOverlapSkipped',
         'organization_invoice_type' => 'Organization_Invoice_Type',
         'organization_invoice_sub_type' => 'Organization_Invoice_SubType',
         'organization_invoice_collective_invoice_type' => 'Organization_Invoice_CollectiveInvoiceType',
@@ -444,6 +449,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_organization_property_preferred_contact_method' => 'Organization_OrganizationProperty_PreferredContactMethod',
         'company_label' => 'CompanyLabel',
         'reseller' => 'Reseller',
+        'price_blocks' => 'PriceBlocks',
         'organization_properties' => 'OrganizationProperties'
     ];
 
@@ -456,6 +462,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_invoice_is_first_for_advance_payment' => 'setOrganizationInvoiceIsFirstForAdvancePayment',
         'organization_invoice_has_memorandum' => 'setOrganizationInvoiceHasMemorandum',
         'organization_invoice_advance_payment_scheme' => 'setOrganizationInvoiceAdvancePaymentScheme',
+        'organization_invoice_settlement_overlap_skipped' => 'setOrganizationInvoiceSettlementOverlapSkipped',
         'organization_invoice_type' => 'setOrganizationInvoiceType',
         'organization_invoice_sub_type' => 'setOrganizationInvoiceSubType',
         'organization_invoice_collective_invoice_type' => 'setOrganizationInvoiceCollectiveInvoiceType',
@@ -569,6 +576,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_organization_property_preferred_contact_method' => 'setOrganizationOrganizationPropertyPreferredContactMethod',
         'company_label' => 'setCompanyLabel',
         'reseller' => 'setReseller',
+        'price_blocks' => 'setPriceBlocks',
         'organization_properties' => 'setOrganizationProperties'
     ];
 
@@ -581,6 +589,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_invoice_is_first_for_advance_payment' => 'getOrganizationInvoiceIsFirstForAdvancePayment',
         'organization_invoice_has_memorandum' => 'getOrganizationInvoiceHasMemorandum',
         'organization_invoice_advance_payment_scheme' => 'getOrganizationInvoiceAdvancePaymentScheme',
+        'organization_invoice_settlement_overlap_skipped' => 'getOrganizationInvoiceSettlementOverlapSkipped',
         'organization_invoice_type' => 'getOrganizationInvoiceType',
         'organization_invoice_sub_type' => 'getOrganizationInvoiceSubType',
         'organization_invoice_collective_invoice_type' => 'getOrganizationInvoiceCollectiveInvoiceType',
@@ -694,6 +703,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'organization_organization_property_preferred_contact_method' => 'getOrganizationOrganizationPropertyPreferredContactMethod',
         'company_label' => 'getCompanyLabel',
         'reseller' => 'getReseller',
+        'price_blocks' => 'getPriceBlocks',
         'organization_properties' => 'getOrganizationProperties'
     ];
 
@@ -760,6 +770,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         $this->container['organization_invoice_is_first_for_advance_payment'] = isset($data['organization_invoice_is_first_for_advance_payment']) ? $data['organization_invoice_is_first_for_advance_payment'] : null;
         $this->container['organization_invoice_has_memorandum'] = isset($data['organization_invoice_has_memorandum']) ? $data['organization_invoice_has_memorandum'] : null;
         $this->container['organization_invoice_advance_payment_scheme'] = isset($data['organization_invoice_advance_payment_scheme']) ? $data['organization_invoice_advance_payment_scheme'] : null;
+        $this->container['organization_invoice_settlement_overlap_skipped'] = isset($data['organization_invoice_settlement_overlap_skipped']) ? $data['organization_invoice_settlement_overlap_skipped'] : null;
         $this->container['organization_invoice_type'] = isset($data['organization_invoice_type']) ? $data['organization_invoice_type'] : null;
         $this->container['organization_invoice_sub_type'] = isset($data['organization_invoice_sub_type']) ? $data['organization_invoice_sub_type'] : null;
         $this->container['organization_invoice_collective_invoice_type'] = isset($data['organization_invoice_collective_invoice_type']) ? $data['organization_invoice_collective_invoice_type'] : null;
@@ -873,6 +884,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         $this->container['organization_organization_property_preferred_contact_method'] = isset($data['organization_organization_property_preferred_contact_method']) ? $data['organization_organization_property_preferred_contact_method'] : null;
         $this->container['company_label'] = isset($data['company_label']) ? $data['company_label'] : null;
         $this->container['reseller'] = isset($data['reseller']) ? $data['reseller'] : null;
+        $this->container['price_blocks'] = isset($data['price_blocks']) ? $data['price_blocks'] : null;
         $this->container['organization_properties'] = isset($data['organization_properties']) ? $data['organization_properties'] : null;
     }
 
@@ -968,6 +980,30 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
     public function setOrganizationInvoiceAdvancePaymentScheme($organization_invoice_advance_payment_scheme)
     {
         $this->container['organization_invoice_advance_payment_scheme'] = $organization_invoice_advance_payment_scheme;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_invoice_settlement_overlap_skipped
+     *
+     * @return bool
+     */
+    public function getOrganizationInvoiceSettlementOverlapSkipped()
+    {
+        return $this->container['organization_invoice_settlement_overlap_skipped'];
+    }
+
+    /**
+     * Sets organization_invoice_settlement_overlap_skipped
+     *
+     * @param bool $organization_invoice_settlement_overlap_skipped organization_invoice_settlement_overlap_skipped
+     *
+     * @return $this
+     */
+    public function setOrganizationInvoiceSettlementOverlapSkipped($organization_invoice_settlement_overlap_skipped)
+    {
+        $this->container['organization_invoice_settlement_overlap_skipped'] = $organization_invoice_settlement_overlap_skipped;
 
         return $this;
     }
@@ -3680,6 +3716,30 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
     public function setReseller($reseller)
     {
         $this->container['reseller'] = $reseller;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_blocks
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[]
+     */
+    public function getPriceBlocks()
+    {
+        return $this->container['price_blocks'];
+    }
+
+    /**
+     * Sets price_blocks
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[] $price_blocks price_blocks
+     *
+     * @return $this
+     */
+    public function setPriceBlocks($price_blocks)
+    {
+        $this->container['price_blocks'] = $price_blocks;
 
         return $this;
     }
