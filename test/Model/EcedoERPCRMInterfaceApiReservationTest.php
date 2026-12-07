@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiReservationTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiReservationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -80,90 +80,6 @@ class EcedoERPCRMInterfaceApiReservationTest extends \PHPUnit_Framework_TestCase
      * Test attribute "means_of_production_id"
      */
     public function testPropertyMeansOfProductionId()
-    {
-    }
-
-    /**
-     * Test attribute "organization_id"
-     */
-    public function testPropertyOrganizationId()
-    {
-    }
-
-    /**
-     * Test attribute "connection_id"
-     */
-    public function testPropertyConnectionId()
-    {
-    }
-
-    /**
-     * Test attribute "contract_id"
-     */
-    public function testPropertyContractId()
-    {
-    }
-
-    /**
-     * Test attribute "start_date"
-     */
-    public function testPropertyStartDate()
-    {
-    }
-
-    /**
-     * Test attribute "end_date"
-     */
-    public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_id"
-     */
-    public function testPropertyPropositionId()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_reference"
-     */
-    public function testPropertyPropositionReference()
-    {
-    }
-
-    /**
-     * Test attribute "product_group_description"
-     */
-    public function testPropertyProductGroupDescription()
-    {
-    }
-
-    /**
-     * Test attribute "annual_consumption"
-     */
-    public function testPropertyAnnualConsumption()
-    {
-    }
-
-    /**
-     * Test attribute "annual_standard_usage"
-     */
-    public function testPropertyAnnualStandardUsage()
-    {
-    }
-
-    /**
-     * Test attribute "connection_status"
-     */
-    public function testPropertyConnectionStatus()
-    {
-    }
-
-    /**
-     * Test attribute "connection_status_localized"
-     */
-    public function testPropertyConnectionStatusLocalized()
     {
     }
 }

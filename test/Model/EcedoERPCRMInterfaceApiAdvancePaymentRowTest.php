@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiAdvancePaymentRowTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiAdvancePaymentRowTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -77,128 +77,9 @@ class EcedoERPCRMInterfaceApiAdvancePaymentRowTest extends \PHPUnit_Framework_Te
     }
 
     /**
-     * Test attribute "product_id"
-     */
-    public function testPropertyProductId()
-    {
-    }
-
-    /**
-     * Test attribute "product_description_localized"
-     */
-    public function testPropertyProductDescriptionLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "product_group"
-     */
-    public function testPropertyProductGroup()
-    {
-    }
-
-    /**
-     * Test attribute "price_component_type"
-     */
-    public function testPropertyPriceComponentType()
-    {
-    }
-
-    /**
-     * Test attribute "price_component_type_localized"
-     */
-    public function testPropertyPriceComponentTypeLocalized()
-    {
-    }
-
-    /**
      * Test attribute "ean"
      */
     public function testPropertyEan()
-    {
-    }
-
-    /**
-     * Test attribute "vat_percentage"
-     */
-    public function testPropertyVatPercentage()
-    {
-    }
-
-    /**
-     * Test attribute "range_start"
-     */
-    public function testPropertyRangeStart()
-    {
-    }
-
-    /**
-     * Test attribute "range_end"
-     */
-    public function testPropertyRangeEnd()
-    {
-    }
-
-    /**
-     * Test attribute "start_date"
-     */
-    public function testPropertyStartDate()
-    {
-    }
-
-    /**
-     * Test attribute "end_date"
-     */
-    public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "usage"
-     */
-    public function testPropertyUsage()
-    {
-    }
-
-    /**
-     * Test attribute "price_unit"
-     */
-    public function testPropertyPriceUnit()
-    {
-    }
-
-    /**
-     * Test attribute "price_unit_localized"
-     */
-    public function testPropertyPriceUnitLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "price"
-     */
-    public function testPropertyPrice()
-    {
-    }
-
-    /**
-     * Test attribute "amount"
-     */
-    public function testPropertyAmount()
-    {
-    }
-
-    /**
-     * Test attribute "vat_amount"
-     */
-    public function testPropertyVatAmount()
-    {
-    }
-
-    /**
-     * Test attribute "total_amount"
-     */
-    public function testPropertyTotalAmount()
     {
     }
 }

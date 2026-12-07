@@ -256,6 +256,14 @@ class EcedoERPCRMInterfaceApiEmailResponse implements ModelInterface, ArrayAcces
     const EMAIL_TYPE_MANDATE_PAYMENT_REQUEST_EMAIL = 'MandatePaymentRequestEmail';
     const EMAIL_TYPE_RECONCILIATION_INVOICE_EMAIL = 'ReconciliationInvoiceEmail';
     const EMAIL_TYPE_CER_CONTRACT_CANCELLATION_SENT_EMAIL = 'CERContractCancellationSentEmail';
+    const EMAIL_TYPE_ENERGY_VKO_EXPIRED_EMAIL = 'EnergyVKOExpiredEmail';
+    const EMAIL_TYPE_SMART_CHARGING_INVOICE_EMAIL = 'SmartChargingInvoiceEmail';
+    const EMAIL_TYPE_CUSTOM_ENERGY_PURCHASE_SETTLEMENT_INVOICE_EMAIL = 'CustomEnergyPurchaseSettlementInvoiceEmail';
+    const EMAIL_TYPE_EV_CHARGER_REIMBURSEMENT_INVOICE_EMAIL = 'EvChargerReimbursementInvoiceEmail';
+    const EMAIL_TYPE_EV_CHARGE_CARD_INVOICE_EMAIL = 'EvChargeCardInvoiceEmail';
+    const EMAIL_TYPE_P4_DATA_NOT_AVAILABLE_EMAIL = 'P4DataNotAvailableEmail';
+    const EMAIL_TYPE_P4_DATA_AVAILABLE_AFTER_FAILURE_EMAIL = 'P4DataAvailableAfterFailureEmail';
+    const EMAIL_TYPE_CUSTOM_DISCOUNT_INVOICE_EMAIL = 'CustomDiscountInvoiceEmail';
     const STATUS_CREATED = 'Created';
     const STATUS_SENT = 'Sent';
     const STATUS_ERROR = 'Error';
@@ -299,6 +307,14 @@ class EcedoERPCRMInterfaceApiEmailResponse implements ModelInterface, ArrayAcces
             self::EMAIL_TYPE_MANDATE_PAYMENT_REQUEST_EMAIL,
             self::EMAIL_TYPE_RECONCILIATION_INVOICE_EMAIL,
             self::EMAIL_TYPE_CER_CONTRACT_CANCELLATION_SENT_EMAIL,
+            self::EMAIL_TYPE_ENERGY_VKO_EXPIRED_EMAIL,
+            self::EMAIL_TYPE_SMART_CHARGING_INVOICE_EMAIL,
+            self::EMAIL_TYPE_CUSTOM_ENERGY_PURCHASE_SETTLEMENT_INVOICE_EMAIL,
+            self::EMAIL_TYPE_EV_CHARGER_REIMBURSEMENT_INVOICE_EMAIL,
+            self::EMAIL_TYPE_EV_CHARGE_CARD_INVOICE_EMAIL,
+            self::EMAIL_TYPE_P4_DATA_NOT_AVAILABLE_EMAIL,
+            self::EMAIL_TYPE_P4_DATA_AVAILABLE_AFTER_FAILURE_EMAIL,
+            self::EMAIL_TYPE_CUSTOM_DISCOUNT_INVOICE_EMAIL,
         ];
     }
     

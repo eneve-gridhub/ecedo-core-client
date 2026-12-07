@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysAdvancePaymentsApiTest extends \PHPUnit_Framework_TestCase
+class SysAdvancePaymentsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -108,6 +108,46 @@ class SysAdvancePaymentsApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysAdvancePaymentsGetByOrganizationId()
+    {
+    }
+
+    /**
+     * Test case for sysAdvancePaymentsGetMinimumMonth
+     *
+     * Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden.
+     *
+     */
+    public function testSysAdvancePaymentsGetMinimumMonth()
+    {
+    }
+
+    /**
+     * Test case for sysAdvancePaymentsGetMinimumMonth_0
+     *
+     * Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden.
+     *
+     */
+    public function testSysAdvancePaymentsGetMinimumMonth0()
+    {
+    }
+
+    /**
+     * Test case for sysAdvancePaymentsGetMostRecent
+     *
+     * Haal het meest recente voorschot op.
+     *
+     */
+    public function testSysAdvancePaymentsGetMostRecent()
+    {
+    }
+
+    /**
+     * Test case for sysAdvancePaymentsGetMostRecent_0
+     *
+     * Haal het meest recente voorschot op.
+     *
+     */
+    public function testSysAdvancePaymentsGetMostRecent0()
     {
     }
 

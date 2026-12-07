@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow extends EcedoERPCRMInterfaceApiUsageCalculationRow 
 {
     const DISCRIMINATOR = null;
 
@@ -108,7 +106,7 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -118,7 +116,7 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -205,7 +203,7 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -215,7 +213,7 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -225,7 +223,7 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -238,10 +236,10 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
         return self::$swaggerModelName;
     }
 
-    const PRICE_UNIT_M3 = 'M3';
-    const PRICE_UNIT_KWH = 'KWh';
     const PRICE_UNIT_YEAR = 'Year';
     const PRICE_UNIT_DAY = 'Day';
+    const PRICE_UNIT_KWH = 'KWh';
+    const PRICE_UNIT_M3 = 'M3';
     const PRICE_UNIT_ONE_OFF = 'OneOff';
     const PRICE_UNIT_MONTH = 'Month';
     const PRICE_UNIT_MWH = 'MWh';
@@ -273,10 +271,10 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
     public function getPriceUnitAllowableValues()
     {
         return [
-            self::PRICE_UNIT_M3,
-            self::PRICE_UNIT_KWH,
             self::PRICE_UNIT_YEAR,
             self::PRICE_UNIT_DAY,
+            self::PRICE_UNIT_KWH,
+            self::PRICE_UNIT_M3,
             self::PRICE_UNIT_ONE_OFF,
             self::PRICE_UNIT_MONTH,
             self::PRICE_UNIT_MWH,
@@ -323,12 +321,6 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
     }
     
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -338,6 +330,8 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
      */
     public function __construct(array $data = null)
     {
+        parent::__construct($data);
+
         $this->container['start_date'] = isset($data['start_date']) ? $data['start_date'] : null;
         $this->container['end_date'] = isset($data['end_date']) ? $data['end_date'] : null;
         $this->container['price'] = isset($data['price']) ? $data['price'] : null;
@@ -364,7 +358,7 @@ class EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow implements ModelInterfac
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
+        $invalidProperties = parent::listInvalidProperties();
 
         $allowedValues = $this->getPriceUnitAllowableValues();
         if (!is_null($this->container['price_unit']) && !in_array($this->container['price_unit'], $allowedValues, true)) {

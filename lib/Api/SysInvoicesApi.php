@@ -347,9 +347,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -381,15 +387,18 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      * @param  string $company_label_id Optionele parameter (default null) waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice
      */
-    public function sysInvoicesByNumber($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $company_label_id = null)
+    public function sysInvoicesByNumber($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null, $company_label_id = null)
     {
-        list($response) = $this->sysInvoicesByNumberWithHttpInfo($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $company_label_id);
+        list($response) = $this->sysInvoicesByNumberWithHttpInfo($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids, $company_label_id);
         return $response;
     }
 
@@ -402,16 +411,19 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      * @param  string $company_label_id Optionele parameter (default null) waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysInvoicesByNumberWithHttpInfo($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $company_label_id = null)
+    public function sysInvoicesByNumberWithHttpInfo($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice';
-        $request = $this->sysInvoicesByNumberRequest($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $company_label_id);
+        $request = $this->sysInvoicesByNumberRequest($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids, $company_label_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -459,6 +471,14 @@ class SysInvoicesApi
 
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage404',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -497,14 +517,17 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      * @param  string $company_label_id Optionele parameter (default null) waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesByNumberAsync($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $company_label_id = null)
+    public function sysInvoicesByNumberAsync($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null, $company_label_id = null)
     {
-        return $this->sysInvoicesByNumberAsyncWithHttpInfo($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $company_label_id)
+        return $this->sysInvoicesByNumberAsyncWithHttpInfo($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids, $company_label_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -521,15 +544,18 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      * @param  string $company_label_id Optionele parameter (default null) waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesByNumberAsyncWithHttpInfo($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $company_label_id = null)
+    public function sysInvoicesByNumberAsyncWithHttpInfo($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice';
-        $request = $this->sysInvoicesByNumberRequest($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $company_label_id);
+        $request = $this->sysInvoicesByNumberRequest($invoice_number, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids, $company_label_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -575,12 +601,15 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      * @param  string $company_label_id Optionele parameter (default null) waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysInvoicesByNumberRequest($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $company_label_id = null)
+    protected function sysInvoicesByNumberRequest($invoice_number, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null, $company_label_id = null)
     {
         // verify the required parameter 'invoice_number' is set
         if ($invoice_number === null || (is_array($invoice_number) && count($invoice_number) === 0)) {
@@ -607,6 +636,18 @@ class SysInvoicesApi
         // query params
         if ($include_corrected_invoice_ids !== null) {
             $queryParams['includeCorrectedInvoiceIds'] = ObjectSerializer::toQueryValue($include_corrected_invoice_ids);
+        }
+        // query params
+        if ($include_invoice_rows !== null) {
+            $queryParams['includeInvoiceRows'] = ObjectSerializer::toQueryValue($include_invoice_rows);
+        }
+        // query params
+        if ($include_combined_invoice_rows !== null) {
+            $queryParams['includeCombinedInvoiceRows'] = ObjectSerializer::toQueryValue($include_combined_invoice_rows);
+        }
+        // query params
+        if ($include_settled_advance_payment_invoice_ids !== null) {
+            $queryParams['includeSettledAdvancePaymentInvoiceIds'] = ObjectSerializer::toQueryValue($include_settled_advance_payment_invoice_ids);
         }
         // query params
         if ($company_label_id !== null) {
@@ -672,9 +713,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -700,7 +747,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCalculateExpectedSettlementInvoice
      *
-     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op
+     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op. Deze jaarafrekening bevat ook de factuurregels.
      *
      * @param  string $organization_id  (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiExpectedSettlementInvoicePostData $expected_invoice_post_data  (required)
@@ -718,7 +765,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCalculateExpectedSettlementInvoiceWithHttpInfo
      *
-     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op
+     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op. Deze jaarafrekening bevat ook de factuurregels.
      *
      * @param  string $organization_id  (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiExpectedSettlementInvoicePostData $expected_invoice_post_data  (required)
@@ -810,7 +857,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCalculateExpectedSettlementInvoiceAsync
      *
-     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op
+     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op. Deze jaarafrekening bevat ook de factuurregels.
      *
      * @param  string $organization_id  (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiExpectedSettlementInvoicePostData $expected_invoice_post_data  (required)
@@ -831,7 +878,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCalculateExpectedSettlementInvoiceAsyncWithHttpInfo
      *
-     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op
+     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op. Deze jaarafrekening bevat ook de factuurregels.
      *
      * @param  string $organization_id  (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiExpectedSettlementInvoicePostData $expected_invoice_post_data  (required)
@@ -975,9 +1022,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1003,7 +1056,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCredit
      *
-     * Voorschot-, borg- of afrekenfactuur crediteren
+     * Opzegvergoedingen, algemene facturen, voorschot-, borg- of afrekenfactuur crediteren
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -1022,7 +1075,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCreditWithHttpInfo
      *
-     * Voorschot-, borg- of afrekenfactuur crediteren
+     * Opzegvergoedingen, algemene facturen, voorschot-, borg- of afrekenfactuur crediteren
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -1115,7 +1168,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCreditAsync
      *
-     * Voorschot-, borg- of afrekenfactuur crediteren
+     * Opzegvergoedingen, algemene facturen, voorschot-, borg- of afrekenfactuur crediteren
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -1137,7 +1190,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesCreditAsyncWithHttpInfo
      *
-     * Voorschot-, borg- of afrekenfactuur crediteren
+     * Opzegvergoedingen, algemene facturen, voorschot-, borg- of afrekenfactuur crediteren
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -1297,9 +1350,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1329,14 +1388,16 @@ class SysInvoicesApi
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $report_perspective Specificeer verkoop of inkoop rapport (required)
+     * @param  string $report_type report_type (required)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return object
+     * @return \SplFileObject
      */
-    public function sysInvoicesDownloadRemitReport($organization_id, $invoice_id)
+    public function sysInvoicesDownloadRemitReport($organization_id, $invoice_id, $report_perspective, $report_type)
     {
-        list($response) = $this->sysInvoicesDownloadRemitReportWithHttpInfo($organization_id, $invoice_id);
+        list($response) = $this->sysInvoicesDownloadRemitReportWithHttpInfo($organization_id, $invoice_id, $report_perspective, $report_type);
         return $response;
     }
 
@@ -1347,15 +1408,17 @@ class SysInvoicesApi
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $report_perspective Specificeer verkoop of inkoop rapport (required)
+     * @param  string $report_type (required)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of object, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysInvoicesDownloadRemitReportWithHttpInfo($organization_id, $invoice_id)
+    public function sysInvoicesDownloadRemitReportWithHttpInfo($organization_id, $invoice_id, $report_perspective, $report_type)
     {
-        $returnType = 'object';
-        $request = $this->sysInvoicesDownloadRemitReportRequest($organization_id, $invoice_id);
+        $returnType = '\SplFileObject';
+        $request = $this->sysInvoicesDownloadRemitReportRequest($organization_id, $invoice_id, $report_perspective, $report_type);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1406,7 +1469,7 @@ class SysInvoicesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'object',
+                        '\SplFileObject',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1439,13 +1502,15 @@ class SysInvoicesApi
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $report_perspective Specificeer verkoop of inkoop rapport (required)
+     * @param  string $report_type (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesDownloadRemitReportAsync($organization_id, $invoice_id)
+    public function sysInvoicesDownloadRemitReportAsync($organization_id, $invoice_id, $report_perspective, $report_type)
     {
-        return $this->sysInvoicesDownloadRemitReportAsyncWithHttpInfo($organization_id, $invoice_id)
+        return $this->sysInvoicesDownloadRemitReportAsyncWithHttpInfo($organization_id, $invoice_id, $report_perspective, $report_type)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1460,14 +1525,16 @@ class SysInvoicesApi
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $report_perspective Specificeer verkoop of inkoop rapport (required)
+     * @param  string $report_type (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesDownloadRemitReportAsyncWithHttpInfo($organization_id, $invoice_id)
+    public function sysInvoicesDownloadRemitReportAsyncWithHttpInfo($organization_id, $invoice_id, $report_perspective, $report_type)
     {
-        $returnType = 'object';
-        $request = $this->sysInvoicesDownloadRemitReportRequest($organization_id, $invoice_id);
+        $returnType = '\SplFileObject';
+        $request = $this->sysInvoicesDownloadRemitReportRequest($organization_id, $invoice_id, $report_perspective, $report_type);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1511,11 +1578,13 @@ class SysInvoicesApi
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $report_perspective Specificeer verkoop of inkoop rapport (required)
+     * @param  string $report_type (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysInvoicesDownloadRemitReportRequest($organization_id, $invoice_id)
+    protected function sysInvoicesDownloadRemitReportRequest($organization_id, $invoice_id, $report_perspective, $report_type)
     {
         // verify the required parameter 'organization_id' is set
         if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
@@ -1529,14 +1598,30 @@ class SysInvoicesApi
                 'Missing the required parameter $invoice_id when calling sysInvoicesDownloadRemitReport'
             );
         }
+        // verify the required parameter 'report_perspective' is set
+        if ($report_perspective === null || (is_array($report_perspective) && count($report_perspective) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $report_perspective when calling sysInvoicesDownloadRemitReport'
+            );
+        }
+        // verify the required parameter 'report_type' is set
+        if ($report_type === null || (is_array($report_type) && count($report_type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $report_type when calling sysInvoicesDownloadRemitReport'
+            );
+        }
 
-        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/downloadremitreport';
+        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/downloadremitreport/{reportType}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($report_perspective !== null) {
+            $queryParams['reportPerspective'] = ObjectSerializer::toQueryValue($report_perspective);
+        }
 
         // path params
         if ($organization_id !== null) {
@@ -1551,6 +1636,14 @@ class SysInvoicesApi
             $resourcePath = str_replace(
                 '{' . 'invoiceId' . '}',
                 ObjectSerializer::toPathValue($invoice_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($report_type !== null) {
+            $resourcePath = str_replace(
+                '{' . 'reportType' . '}',
+                ObjectSerializer::toPathValue($report_type),
                 $resourcePath
             );
         }
@@ -1605,9 +1698,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1641,7 +1740,7 @@ class SysInvoicesApi
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return object
+     * @return \SplFileObject
      */
     public function sysInvoicesDownloadSingleInvoice($invoice_id, $organization_id, $document_type = null)
     {
@@ -1660,7 +1759,7 @@ class SysInvoicesApi
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of object, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \SplFileObject, HTTP status code, HTTP response headers (array of strings)
      */
     public function sysInvoicesDownloadSingleInvoiceWithHttpInfo($invoice_id, $organization_id, $document_type = null)
     {
@@ -1716,7 +1815,7 @@ class SysInvoicesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        'object',
+                        '\SplFileObject',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1778,7 +1877,7 @@ class SysInvoicesApi
      */
     public function sysInvoicesDownloadSingleInvoiceAsyncWithHttpInfo($invoice_id, $organization_id, $document_type = null)
     {
-        $returnType = 'object';
+        $returnType = '\SplFileObject';
         $request = $this->sysInvoicesDownloadSingleInvoiceRequest($invoice_id, $organization_id, $document_type);
 
         return $this->client
@@ -1922,9 +2021,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1950,7 +2055,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGet
      *
-     * Haal facturen van een specifieke klant op (op basis van InvoiceId)
+     * Haal facturen van een specifieke klant op.
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
@@ -1969,7 +2074,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetWithHttpInfo
      *
-     * Haal facturen van een specifieke klant op (op basis van InvoiceId)
+     * Haal facturen van een specifieke klant op.
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
@@ -2062,7 +2167,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetAsync
      *
-     * Haal facturen van een specifieke klant op (op basis van InvoiceId)
+     * Haal facturen van een specifieke klant op.
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
@@ -2084,7 +2189,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetAsyncWithHttpInfo
      *
-     * Haal facturen van een specifieke klant op (op basis van InvoiceId)
+     * Haal facturen van een specifieke klant op.
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
@@ -2229,9 +2334,329 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysInvoicesGetFinancialDetails
+     *
+     * Haal betaalstatus van een factuur op bij extern financieel systeem.  Niet elk financieel systeem ondersteunt dit.
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiFinancialDetails
+     */
+    public function sysInvoicesGetFinancialDetails($organization_id, $invoice_id)
+    {
+        list($response) = $this->sysInvoicesGetFinancialDetailsWithHttpInfo($organization_id, $invoice_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysInvoicesGetFinancialDetailsWithHttpInfo
+     *
+     * Haal betaalstatus van een factuur op bij extern financieel systeem.  Niet elk financieel systeem ondersteunt dit.
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiFinancialDetails, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysInvoicesGetFinancialDetailsWithHttpInfo($organization_id, $invoice_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiFinancialDetails';
+        $request = $this->sysInvoicesGetFinancialDetailsRequest($organization_id, $invoice_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiFinancialDetails',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysInvoicesGetFinancialDetailsAsync
+     *
+     * Haal betaalstatus van een factuur op bij extern financieel systeem.  Niet elk financieel systeem ondersteunt dit.
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysInvoicesGetFinancialDetailsAsync($organization_id, $invoice_id)
+    {
+        return $this->sysInvoicesGetFinancialDetailsAsyncWithHttpInfo($organization_id, $invoice_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysInvoicesGetFinancialDetailsAsyncWithHttpInfo
+     *
+     * Haal betaalstatus van een factuur op bij extern financieel systeem.  Niet elk financieel systeem ondersteunt dit.
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysInvoicesGetFinancialDetailsAsyncWithHttpInfo($organization_id, $invoice_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiFinancialDetails';
+        $request = $this->sysInvoicesGetFinancialDetailsRequest($organization_id, $invoice_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysInvoicesGetFinancialDetails'
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysInvoicesGetFinancialDetailsRequest($organization_id, $invoice_id)
+    {
+        // verify the required parameter 'organization_id' is set
+        if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $organization_id when calling sysInvoicesGetFinancialDetails'
+            );
+        }
+        // verify the required parameter 'invoice_id' is set
+        if ($invoice_id === null || (is_array($invoice_id) && count($invoice_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $invoice_id when calling sysInvoicesGetFinancialDetails'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/financialdetails';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // path params
+        if ($organization_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organizationId' . '}',
+                ObjectSerializer::toPathValue($organization_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($invoice_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'invoiceId' . '}',
+                ObjectSerializer::toPathValue($invoice_id),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -2264,14 +2689,17 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice
      */
-    public function sysInvoicesGetInvoice($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null)
+    public function sysInvoicesGetInvoice($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null)
     {
-        list($response) = $this->sysInvoicesGetInvoiceWithHttpInfo($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids);
+        list($response) = $this->sysInvoicesGetInvoiceWithHttpInfo($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids);
         return $response;
     }
 
@@ -2285,15 +2713,18 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysInvoicesGetInvoiceWithHttpInfo($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null)
+    public function sysInvoicesGetInvoiceWithHttpInfo($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice';
-        $request = $this->sysInvoicesGetInvoiceRequest($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids);
+        $request = $this->sysInvoicesGetInvoiceRequest($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2349,6 +2780,14 @@ class SysInvoicesApi
                     );
                     $e->setResponseObject($data);
                     break;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage404',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -2380,13 +2819,16 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesGetInvoiceAsync($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null)
+    public function sysInvoicesGetInvoiceAsync($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null)
     {
-        return $this->sysInvoicesGetInvoiceAsyncWithHttpInfo($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids)
+        return $this->sysInvoicesGetInvoiceAsyncWithHttpInfo($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2404,14 +2846,17 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesGetInvoiceAsyncWithHttpInfo($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null)
+    public function sysInvoicesGetInvoiceAsyncWithHttpInfo($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice';
-        $request = $this->sysInvoicesGetInvoiceRequest($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids);
+        $request = $this->sysInvoicesGetInvoiceRequest($invoice_id, $organization_id, $include_documents, $include_child_invoice_ids, $include_corrected_invoice_ids, $include_invoice_rows, $include_combined_invoice_rows, $include_settled_advance_payment_invoice_ids);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2458,11 +2903,14 @@ class SysInvoicesApi
      * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;InvoiceDocuments&#x60; (optional)
      * @param  bool $include_child_invoice_ids Optionele parameter (default false) waardoor het response-object van verzamelfacturen voorzien kan worden van &#x60;ChildInvoiceIds&#x60; (optional)
      * @param  bool $include_corrected_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van &#x60;CorrectedInvoiceIds&#x60; (optional)
+     * @param  bool $include_invoice_rows Optionele parameter (default false) waarmee de niet-gecombineerde factuurregels opgevraagd kunnen worden (optional)
+     * @param  bool $include_combined_invoice_rows Optionele parameter (default false) waarmee de gecombineerde factuurregels opgevraagd kunnen worden. De regels worden gecombineerd zoals ze ook op de factuur gecombineerd worden (optional)
+     * @param  bool $include_settled_advance_payment_invoice_ids Optionele parameter (default false) waardoor het response-object voorzien kan worden van verrekende voorschotfacturen &#x60;SettledAdvancePaymentInvoiceIds&#x60;. Dit veld wordt alleen gevuld bij afrekeningen (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysInvoicesGetInvoiceRequest($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null)
+    protected function sysInvoicesGetInvoiceRequest($invoice_id, $organization_id, $include_documents = null, $include_child_invoice_ids = null, $include_corrected_invoice_ids = null, $include_invoice_rows = null, $include_combined_invoice_rows = null, $include_settled_advance_payment_invoice_ids = null)
     {
         // verify the required parameter 'invoice_id' is set
         if ($invoice_id === null || (is_array($invoice_id) && count($invoice_id) === 0)) {
@@ -2495,6 +2943,18 @@ class SysInvoicesApi
         // query params
         if ($include_corrected_invoice_ids !== null) {
             $queryParams['includeCorrectedInvoiceIds'] = ObjectSerializer::toQueryValue($include_corrected_invoice_ids);
+        }
+        // query params
+        if ($include_invoice_rows !== null) {
+            $queryParams['includeInvoiceRows'] = ObjectSerializer::toQueryValue($include_invoice_rows);
+        }
+        // query params
+        if ($include_combined_invoice_rows !== null) {
+            $queryParams['includeCombinedInvoiceRows'] = ObjectSerializer::toQueryValue($include_combined_invoice_rows);
+        }
+        // query params
+        if ($include_settled_advance_payment_invoice_ids !== null) {
+            $queryParams['includeSettledAdvancePaymentInvoiceIds'] = ObjectSerializer::toQueryValue($include_settled_advance_payment_invoice_ids);
         }
 
         // path params
@@ -2564,9 +3024,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -2853,9 +3319,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -2881,7 +3353,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesByCompany
      *
-     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>      Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
+     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>                 Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
      *
      * @param  int $invoice_number invoice number (required)
      * @param  string $company_label_id Voor nu verplichte parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
@@ -2899,7 +3371,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesByCompanyWithHttpInfo
      *
-     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>      Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
+     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>                 Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
      *
      * @param  int $invoice_number invoice number (required)
      * @param  string $company_label_id Voor nu verplichte parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
@@ -2959,6 +3431,14 @@ class SysInvoicesApi
 
         } catch (ApiException $e) {
             switch ($e->getCode()) {
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage404',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -2991,7 +3471,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesByCompanyAsync
      *
-     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>      Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
+     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>                 Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
      *
      * @param  int $invoice_number invoice number (required)
      * @param  string $company_label_id Voor nu verplichte parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
@@ -3012,7 +3492,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesByCompanyAsyncWithHttpInfo
      *
-     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>      Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
+     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>                 Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
      *
      * @param  int $invoice_number invoice number (required)
      * @param  string $company_label_id Voor nu verplichte parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden (optional)
@@ -3151,9 +3631,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -3177,39 +3663,67 @@ class SysInvoicesApi
     }
 
     /**
-     * Operation sysInvoicesGetInvoicesWithPrettySmaUsages
+     * Operation sysInvoicesGetInvoicesPaginated
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal facturen van een specifieke klant op
      *
-     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
+     * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden &#x60;InvoiceDocuments&#x60; (optional)
+     * @param  string $sort_by Optionele parameter voor de veldnaam waar je op wilt sorteren. (optional)
+     * @param  string $sort_direction Optionele parameter voor de sorteerrichting als er een sorteerveld is opgegeven. (optional)
+     * @param  int $page Optionele parameter om aan te geven welk paginanummer van een gepagineerde result set er teruggegeven moet worden. (optional)
+     * @param  int $page_size Optionele parameter om aan te geven hoe veel resultaten per pagina er terug moeten worden gegeven. (optional)
+     * @param  string $filter_property_0 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_0 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_0 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_1 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_1 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_1 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_2 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_2 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_2 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiSmaInvoiceDetails
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]
      */
-    public function sysInvoicesGetInvoicesWithPrettySmaUsages($invoice_id, $organization_id)
+    public function sysInvoicesGetInvoicesPaginated($organization_id, $only_complete = null, $include_documents = null, $sort_by = null, $sort_direction = null, $page = null, $page_size = null, $filter_property_0 = null, $filter_operator_0 = null, $filter_value_0 = null, $filter_property_1 = null, $filter_operator_1 = null, $filter_value_1 = null, $filter_property_2 = null, $filter_operator_2 = null, $filter_value_2 = null)
     {
-        list($response) = $this->sysInvoicesGetInvoicesWithPrettySmaUsagesWithHttpInfo($invoice_id, $organization_id);
+        list($response) = $this->sysInvoicesGetInvoicesPaginatedWithHttpInfo($organization_id, $only_complete, $include_documents, $sort_by, $sort_direction, $page, $page_size, $filter_property_0, $filter_operator_0, $filter_value_0, $filter_property_1, $filter_operator_1, $filter_value_1, $filter_property_2, $filter_operator_2, $filter_value_2);
         return $response;
     }
 
     /**
-     * Operation sysInvoicesGetInvoicesWithPrettySmaUsagesWithHttpInfo
+     * Operation sysInvoicesGetInvoicesPaginatedWithHttpInfo
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal facturen van een specifieke klant op
      *
-     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
+     * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden &#x60;InvoiceDocuments&#x60; (optional)
+     * @param  string $sort_by Optionele parameter voor de veldnaam waar je op wilt sorteren. (optional)
+     * @param  string $sort_direction Optionele parameter voor de sorteerrichting als er een sorteerveld is opgegeven. (optional)
+     * @param  int $page Optionele parameter om aan te geven welk paginanummer van een gepagineerde result set er teruggegeven moet worden. (optional)
+     * @param  int $page_size Optionele parameter om aan te geven hoe veel resultaten per pagina er terug moeten worden gegeven. (optional)
+     * @param  string $filter_property_0 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_0 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_0 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_1 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_1 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_1 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_2 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_2 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_2 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiSmaInvoiceDetails, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[], HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysInvoicesGetInvoicesWithPrettySmaUsagesWithHttpInfo($invoice_id, $organization_id)
+    public function sysInvoicesGetInvoicesPaginatedWithHttpInfo($organization_id, $only_complete = null, $include_documents = null, $sort_by = null, $sort_direction = null, $page = null, $page_size = null, $filter_property_0 = null, $filter_operator_0 = null, $filter_value_0 = null, $filter_property_1 = null, $filter_operator_1 = null, $filter_value_1 = null, $filter_property_2 = null, $filter_operator_2 = null, $filter_value_2 = null)
     {
-        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiSmaInvoiceDetails';
-        $request = $this->sysInvoicesGetInvoicesWithPrettySmaUsagesRequest($invoice_id, $organization_id);
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysInvoicesGetInvoicesPaginatedRequest($organization_id, $only_complete, $include_documents, $sort_by, $sort_direction, $page, $page_size, $filter_property_0, $filter_operator_0, $filter_value_0, $filter_property_1, $filter_operator_1, $filter_value_1, $filter_property_2, $filter_operator_2, $filter_value_2);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3260,7 +3774,7 @@ class SysInvoicesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiSmaInvoiceDetails',
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3287,19 +3801,33 @@ class SysInvoicesApi
     }
 
     /**
-     * Operation sysInvoicesGetInvoicesWithPrettySmaUsagesAsync
+     * Operation sysInvoicesGetInvoicesPaginatedAsync
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal facturen van een specifieke klant op
      *
-     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
+     * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden &#x60;InvoiceDocuments&#x60; (optional)
+     * @param  string $sort_by Optionele parameter voor de veldnaam waar je op wilt sorteren. (optional)
+     * @param  string $sort_direction Optionele parameter voor de sorteerrichting als er een sorteerveld is opgegeven. (optional)
+     * @param  int $page Optionele parameter om aan te geven welk paginanummer van een gepagineerde result set er teruggegeven moet worden. (optional)
+     * @param  int $page_size Optionele parameter om aan te geven hoe veel resultaten per pagina er terug moeten worden gegeven. (optional)
+     * @param  string $filter_property_0 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_0 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_0 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_1 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_1 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_1 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_2 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_2 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_2 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesGetInvoicesWithPrettySmaUsagesAsync($invoice_id, $organization_id)
+    public function sysInvoicesGetInvoicesPaginatedAsync($organization_id, $only_complete = null, $include_documents = null, $sort_by = null, $sort_direction = null, $page = null, $page_size = null, $filter_property_0 = null, $filter_operator_0 = null, $filter_value_0 = null, $filter_property_1 = null, $filter_operator_1 = null, $filter_value_1 = null, $filter_property_2 = null, $filter_operator_2 = null, $filter_value_2 = null)
     {
-        return $this->sysInvoicesGetInvoicesWithPrettySmaUsagesAsyncWithHttpInfo($invoice_id, $organization_id)
+        return $this->sysInvoicesGetInvoicesPaginatedAsyncWithHttpInfo($organization_id, $only_complete, $include_documents, $sort_by, $sort_direction, $page, $page_size, $filter_property_0, $filter_operator_0, $filter_value_0, $filter_property_1, $filter_operator_1, $filter_value_1, $filter_property_2, $filter_operator_2, $filter_value_2)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3308,20 +3836,34 @@ class SysInvoicesApi
     }
 
     /**
-     * Operation sysInvoicesGetInvoicesWithPrettySmaUsagesAsyncWithHttpInfo
+     * Operation sysInvoicesGetInvoicesPaginatedAsyncWithHttpInfo
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal facturen van een specifieke klant op
      *
-     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
+     * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden &#x60;InvoiceDocuments&#x60; (optional)
+     * @param  string $sort_by Optionele parameter voor de veldnaam waar je op wilt sorteren. (optional)
+     * @param  string $sort_direction Optionele parameter voor de sorteerrichting als er een sorteerveld is opgegeven. (optional)
+     * @param  int $page Optionele parameter om aan te geven welk paginanummer van een gepagineerde result set er teruggegeven moet worden. (optional)
+     * @param  int $page_size Optionele parameter om aan te geven hoe veel resultaten per pagina er terug moeten worden gegeven. (optional)
+     * @param  string $filter_property_0 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_0 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_0 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_1 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_1 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_1 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_2 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_2 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_2 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysInvoicesGetInvoicesWithPrettySmaUsagesAsyncWithHttpInfo($invoice_id, $organization_id)
+    public function sysInvoicesGetInvoicesPaginatedAsyncWithHttpInfo($organization_id, $only_complete = null, $include_documents = null, $sort_by = null, $sort_direction = null, $page = null, $page_size = null, $filter_property_0 = null, $filter_operator_0 = null, $filter_value_0 = null, $filter_property_1 = null, $filter_operator_1 = null, $filter_value_1 = null, $filter_property_2 = null, $filter_operator_2 = null, $filter_value_2 = null)
     {
-        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiSmaInvoiceDetails';
-        $request = $this->sysInvoicesGetInvoicesWithPrettySmaUsagesRequest($invoice_id, $organization_id);
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysInvoicesGetInvoicesPaginatedRequest($organization_id, $only_complete, $include_documents, $sort_by, $sort_direction, $page, $page_size, $filter_property_0, $filter_operator_0, $filter_value_0, $filter_property_1, $filter_operator_1, $filter_value_1, $filter_property_2, $filter_operator_2, $filter_value_2);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3361,45 +3903,105 @@ class SysInvoicesApi
     }
 
     /**
-     * Create request for operation 'sysInvoicesGetInvoicesWithPrettySmaUsages'
+     * Create request for operation 'sysInvoicesGetInvoicesPaginated'
      *
-     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  bool $only_complete Optionele parameter (default true) waarmee woorkomen kan worden dat facturen die nog in een workflow zitten worden geretourneerd (optional)
+     * @param  bool $include_documents Optionele parameter (default false) waardoor het response-object voorzien kan worden &#x60;InvoiceDocuments&#x60; (optional)
+     * @param  string $sort_by Optionele parameter voor de veldnaam waar je op wilt sorteren. (optional)
+     * @param  string $sort_direction Optionele parameter voor de sorteerrichting als er een sorteerveld is opgegeven. (optional)
+     * @param  int $page Optionele parameter om aan te geven welk paginanummer van een gepagineerde result set er teruggegeven moet worden. (optional)
+     * @param  int $page_size Optionele parameter om aan te geven hoe veel resultaten per pagina er terug moeten worden gegeven. (optional)
+     * @param  string $filter_property_0 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_0 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_0 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_1 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_1 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_1 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
+     * @param  string $filter_property_2 Optionele parameter voor de veldnaam waar je op wilt filteren. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterProperty worden meegegeven met FilterProperty[1]&amp;FilterProperty[2] etc. (optional)
+     * @param  string $filter_operator_2 Optionele parameter voor het type filter. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterOperator worden meegegeven met FilterOperator[1]&amp;FilterOperator[2] etc. (optional)
+     * @param  string $filter_value_2 Optionele parameter voor de filter waarde. Als je meerdere filters meegeeft, moet voor elke filterindex ook een FilterValue worden meegegeven met FilterValue[1]&amp;FilterValue[2] etc.. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysInvoicesGetInvoicesWithPrettySmaUsagesRequest($invoice_id, $organization_id)
+    protected function sysInvoicesGetInvoicesPaginatedRequest($organization_id, $only_complete = null, $include_documents = null, $sort_by = null, $sort_direction = null, $page = null, $page_size = null, $filter_property_0 = null, $filter_operator_0 = null, $filter_value_0 = null, $filter_property_1 = null, $filter_operator_1 = null, $filter_value_1 = null, $filter_property_2 = null, $filter_operator_2 = null, $filter_value_2 = null)
     {
-        // verify the required parameter 'invoice_id' is set
-        if ($invoice_id === null || (is_array($invoice_id) && count($invoice_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $invoice_id when calling sysInvoicesGetInvoicesWithPrettySmaUsages'
-            );
-        }
         // verify the required parameter 'organization_id' is set
         if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $organization_id when calling sysInvoicesGetInvoicesWithPrettySmaUsages'
+                'Missing the required parameter $organization_id when calling sysInvoicesGetInvoicesPaginated'
             );
         }
 
-        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/prettyinvoiceusages';
+        $resourcePath = '/sysapi/v1.1/organizations/{organizationId}/invoices';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
-
-        // path params
-        if ($invoice_id !== null) {
-            $resourcePath = str_replace(
-                '{' . 'invoiceId' . '}',
-                ObjectSerializer::toPathValue($invoice_id),
-                $resourcePath
-            );
+        // query params
+        if ($only_complete !== null) {
+            $queryParams['onlyComplete'] = ObjectSerializer::toQueryValue($only_complete);
         }
+        // query params
+        if ($include_documents !== null) {
+            $queryParams['includeDocuments'] = ObjectSerializer::toQueryValue($include_documents);
+        }
+        // query params
+        if ($sort_by !== null) {
+            $queryParams['sortBy'] = ObjectSerializer::toQueryValue($sort_by);
+        }
+        // query params
+        if ($sort_direction !== null) {
+            $queryParams['sortDirection'] = ObjectSerializer::toQueryValue($sort_direction);
+        }
+        // query params
+        if ($page !== null) {
+            $queryParams['page'] = ObjectSerializer::toQueryValue($page);
+        }
+        // query params
+        if ($page_size !== null) {
+            $queryParams['pageSize'] = ObjectSerializer::toQueryValue($page_size);
+        }
+        // query params
+        if ($filter_property_0 !== null) {
+            $queryParams['FilterProperty[0]'] = ObjectSerializer::toQueryValue($filter_property_0);
+        }
+        // query params
+        if ($filter_operator_0 !== null) {
+            $queryParams['FilterOperator[0]'] = ObjectSerializer::toQueryValue($filter_operator_0);
+        }
+        // query params
+        if ($filter_value_0 !== null) {
+            $queryParams['FilterValue[0]'] = ObjectSerializer::toQueryValue($filter_value_0);
+        }
+        // query params
+        if ($filter_property_1 !== null) {
+            $queryParams['FilterProperty[1]'] = ObjectSerializer::toQueryValue($filter_property_1);
+        }
+        // query params
+        if ($filter_operator_1 !== null) {
+            $queryParams['FilterOperator[1]'] = ObjectSerializer::toQueryValue($filter_operator_1);
+        }
+        // query params
+        if ($filter_value_1 !== null) {
+            $queryParams['FilterValue[1]'] = ObjectSerializer::toQueryValue($filter_value_1);
+        }
+        // query params
+        if ($filter_property_2 !== null) {
+            $queryParams['FilterProperty[2]'] = ObjectSerializer::toQueryValue($filter_property_2);
+        }
+        // query params
+        if ($filter_operator_2 !== null) {
+            $queryParams['FilterOperator[2]'] = ObjectSerializer::toQueryValue($filter_operator_2);
+        }
+        // query params
+        if ($filter_value_2 !== null) {
+            $queryParams['FilterValue[2]'] = ObjectSerializer::toQueryValue($filter_value_2);
+        }
+
         // path params
         if ($organization_id !== null) {
             $resourcePath = str_replace(
@@ -3459,9 +4061,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -3767,9 +4375,15 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -3795,7 +4409,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesWithSmaUsagesV11
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal verbruiksregels van een factuur op. Dit zijn altijd niet-gesaldeerde regels ook al is er in de bijbehorende factuur wel gesaldeerd. Dus voor elektriciteit komen er regels per kwartier terug en voor gas per uur.
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -3813,7 +4427,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesWithSmaUsagesV11WithHttpInfo
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal verbruiksregels van een factuur op. Dit zijn altijd niet-gesaldeerde regels ook al is er in de bijbehorende factuur wel gesaldeerd. Dus voor elektriciteit komen er regels per kwartier terug en voor gas per uur.
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -3905,7 +4519,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesWithSmaUsagesV11Async
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal verbruiksregels van een factuur op. Dit zijn altijd niet-gesaldeerde regels ook al is er in de bijbehorende factuur wel gesaldeerd. Dus voor elektriciteit komen er regels per kwartier terug en voor gas per uur.
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -3926,7 +4540,7 @@ class SysInvoicesApi
     /**
      * Operation sysInvoicesGetInvoicesWithSmaUsagesV11AsyncWithHttpInfo
      *
-     * Haal verbruiksregels van een factuur op
+     * Haal verbruiksregels van een factuur op. Dit zijn altijd niet-gesaldeerde regels ook al is er in de bijbehorende factuur wel gesaldeerd. Dus voor elektriciteit komen er regels per kwartier terug en voor gas per uur.
      *
      * @param  string $invoice_id Guid van de factuur (Invoice) (required)
      * @param  string $organization_id Guid van de klant (Organization) (required)
@@ -4075,9 +4689,329 @@ class SysInvoicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysInvoicesGetInvoicesWithSmaUsagesV12
+     *
+     * Haal verbruiksregels van een factuur op. De regels zijn gesaldeerd als er in de bijbehorende factuur gesaldeerd is. Als er gesaldeerd is komen er voor elektriciteit regels per uur terug en voor gas ook. Als er niet gesaldeerd is komen er voor elektriciteit regels per kwartier terug en voor gas per uur.
+     *
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceUsageCalculationResponse[]
+     */
+    public function sysInvoicesGetInvoicesWithSmaUsagesV12($invoice_id, $organization_id)
+    {
+        list($response) = $this->sysInvoicesGetInvoicesWithSmaUsagesV12WithHttpInfo($invoice_id, $organization_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysInvoicesGetInvoicesWithSmaUsagesV12WithHttpInfo
+     *
+     * Haal verbruiksregels van een factuur op. De regels zijn gesaldeerd als er in de bijbehorende factuur gesaldeerd is. Als er gesaldeerd is komen er voor elektriciteit regels per uur terug en voor gas ook. Als er niet gesaldeerd is komen er voor elektriciteit regels per kwartier terug en voor gas per uur.
+     *
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceUsageCalculationResponse[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysInvoicesGetInvoicesWithSmaUsagesV12WithHttpInfo($invoice_id, $organization_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceUsageCalculationResponse[]';
+        $request = $this->sysInvoicesGetInvoicesWithSmaUsagesV12Request($invoice_id, $organization_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceUsageCalculationResponse[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysInvoicesGetInvoicesWithSmaUsagesV12Async
+     *
+     * Haal verbruiksregels van een factuur op. De regels zijn gesaldeerd als er in de bijbehorende factuur gesaldeerd is. Als er gesaldeerd is komen er voor elektriciteit regels per uur terug en voor gas ook. Als er niet gesaldeerd is komen er voor elektriciteit regels per kwartier terug en voor gas per uur.
+     *
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysInvoicesGetInvoicesWithSmaUsagesV12Async($invoice_id, $organization_id)
+    {
+        return $this->sysInvoicesGetInvoicesWithSmaUsagesV12AsyncWithHttpInfo($invoice_id, $organization_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysInvoicesGetInvoicesWithSmaUsagesV12AsyncWithHttpInfo
+     *
+     * Haal verbruiksregels van een factuur op. De regels zijn gesaldeerd als er in de bijbehorende factuur gesaldeerd is. Als er gesaldeerd is komen er voor elektriciteit regels per uur terug en voor gas ook. Als er niet gesaldeerd is komen er voor elektriciteit regels per kwartier terug en voor gas per uur.
+     *
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysInvoicesGetInvoicesWithSmaUsagesV12AsyncWithHttpInfo($invoice_id, $organization_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceUsageCalculationResponse[]';
+        $request = $this->sysInvoicesGetInvoicesWithSmaUsagesV12Request($invoice_id, $organization_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysInvoicesGetInvoicesWithSmaUsagesV12'
+     *
+     * @param  string $invoice_id Guid van de factuur (Invoice) (required)
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysInvoicesGetInvoicesWithSmaUsagesV12Request($invoice_id, $organization_id)
+    {
+        // verify the required parameter 'invoice_id' is set
+        if ($invoice_id === null || (is_array($invoice_id) && count($invoice_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $invoice_id when calling sysInvoicesGetInvoicesWithSmaUsagesV12'
+            );
+        }
+        // verify the required parameter 'organization_id' is set
+        if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $organization_id when calling sysInvoicesGetInvoicesWithSmaUsagesV12'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.2/organizations/{organizationId}/invoices/{invoiceId}/invoiceusages';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // path params
+        if ($invoice_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'invoiceId' . '}',
+                ObjectSerializer::toPathValue($invoice_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($organization_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organizationId' . '}',
+                ObjectSerializer::toPathValue($organization_id),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];

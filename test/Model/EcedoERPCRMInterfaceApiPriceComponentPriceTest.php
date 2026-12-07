@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiPriceComponentPriceTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiPriceComponentPriceTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -143,6 +143,27 @@ class EcedoERPCRMInterfaceApiPriceComponentPriceTest extends \PHPUnit_Framework_
      * Test attribute "range_end"
      */
     public function testPropertyRangeEnd()
+    {
+    }
+
+    /**
+     * Test attribute "price_block_id"
+     */
+    public function testPropertyPriceBlockId()
+    {
+    }
+
+    /**
+     * Test attribute "price_block_description"
+     */
+    public function testPropertyPriceBlockDescription()
+    {
+    }
+
+    /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
     {
     }
 }

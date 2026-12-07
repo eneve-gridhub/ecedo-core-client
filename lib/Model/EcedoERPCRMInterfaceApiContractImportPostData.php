@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiContractImportPostData extends EcedoERPCRMInterfaceApiContractPostData 
 {
     const DISCRIMINATOR = null;
 
@@ -57,11 +55,6 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'agreement_date' => '\DateTime',
-        'reference' => 'string',
-        'start_date' => '\DateTime',
-        'end_date' => '\DateTime',
-        'proposition_reference' => 'string',
         'meelift_proposition_reference' => 'string',
         'deposit' => 'double',
         'channel' => 'string',
@@ -76,11 +69,6 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'agreement_date' => 'date',
-        'reference' => null,
-        'start_date' => 'date',
-        'end_date' => 'date',
-        'proposition_reference' => null,
         'meelift_proposition_reference' => null,
         'deposit' => 'double',
         'channel' => null,
@@ -96,7 +84,7 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -106,7 +94,7 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -116,11 +104,6 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      * @var string[]
      */
     protected static $attributeMap = [
-        'agreement_date' => 'AgreementDate',
-        'reference' => 'Reference',
-        'start_date' => 'StartDate',
-        'end_date' => 'EndDate',
-        'proposition_reference' => 'PropositionReference',
         'meelift_proposition_reference' => 'MeeliftPropositionReference',
         'deposit' => 'Deposit',
         'channel' => 'Channel',
@@ -135,11 +118,6 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      * @var string[]
      */
     protected static $setters = [
-        'agreement_date' => 'setAgreementDate',
-        'reference' => 'setReference',
-        'start_date' => 'setStartDate',
-        'end_date' => 'setEndDate',
-        'proposition_reference' => 'setPropositionReference',
         'meelift_proposition_reference' => 'setMeeliftPropositionReference',
         'deposit' => 'setDeposit',
         'channel' => 'setChannel',
@@ -154,11 +132,6 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      * @var string[]
      */
     protected static $getters = [
-        'agreement_date' => 'getAgreementDate',
-        'reference' => 'getReference',
-        'start_date' => 'getStartDate',
-        'end_date' => 'getEndDate',
-        'proposition_reference' => 'getPropositionReference',
         'meelift_proposition_reference' => 'getMeeliftPropositionReference',
         'deposit' => 'getDeposit',
         'channel' => 'getChannel',
@@ -175,7 +148,7 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -185,7 +158,7 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -195,7 +168,7 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -212,12 +185,6 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
 
     
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -227,11 +194,8 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      */
     public function __construct(array $data = null)
     {
-        $this->container['agreement_date'] = isset($data['agreement_date']) ? $data['agreement_date'] : null;
-        $this->container['reference'] = isset($data['reference']) ? $data['reference'] : null;
-        $this->container['start_date'] = isset($data['start_date']) ? $data['start_date'] : null;
-        $this->container['end_date'] = isset($data['end_date']) ? $data['end_date'] : null;
-        $this->container['proposition_reference'] = isset($data['proposition_reference']) ? $data['proposition_reference'] : null;
+        parent::__construct($data);
+
         $this->container['meelift_proposition_reference'] = isset($data['meelift_proposition_reference']) ? $data['meelift_proposition_reference'] : null;
         $this->container['deposit'] = isset($data['deposit']) ? $data['deposit'] : null;
         $this->container['channel'] = isset($data['channel']) ? $data['channel'] : null;
@@ -247,7 +211,7 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
+        $invalidProperties = parent::listInvalidProperties();
 
         return $invalidProperties;
     }
@@ -263,126 +227,6 @@ class EcedoERPCRMInterfaceApiContractImportPostData implements ModelInterface, A
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets agreement_date
-     *
-     * @return \DateTime
-     */
-    public function getAgreementDate()
-    {
-        return $this->container['agreement_date'];
-    }
-
-    /**
-     * Sets agreement_date
-     *
-     * @param \DateTime $agreement_date agreement_date
-     *
-     * @return $this
-     */
-    public function setAgreementDate($agreement_date)
-    {
-        $this->container['agreement_date'] = $agreement_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets reference
-     *
-     * @return string
-     */
-    public function getReference()
-    {
-        return $this->container['reference'];
-    }
-
-    /**
-     * Sets reference
-     *
-     * @param string $reference reference
-     *
-     * @return $this
-     */
-    public function setReference($reference)
-    {
-        $this->container['reference'] = $reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets start_date
-     *
-     * @return \DateTime
-     */
-    public function getStartDate()
-    {
-        return $this->container['start_date'];
-    }
-
-    /**
-     * Sets start_date
-     *
-     * @param \DateTime $start_date start_date
-     *
-     * @return $this
-     */
-    public function setStartDate($start_date)
-    {
-        $this->container['start_date'] = $start_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets end_date
-     *
-     * @return \DateTime
-     */
-    public function getEndDate()
-    {
-        return $this->container['end_date'];
-    }
-
-    /**
-     * Sets end_date
-     *
-     * @param \DateTime $end_date end_date
-     *
-     * @return $this
-     */
-    public function setEndDate($end_date)
-    {
-        $this->container['end_date'] = $end_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_reference
-     *
-     * @return string
-     */
-    public function getPropositionReference()
-    {
-        return $this->container['proposition_reference'];
-    }
-
-    /**
-     * Sets proposition_reference
-     *
-     * @param string $proposition_reference proposition_reference
-     *
-     * @return $this
-     */
-    public function setPropositionReference($proposition_reference)
-    {
-        $this->container['proposition_reference'] = $proposition_reference;
-
-        return $this;
-    }
 
     /**
      * Gets meelift_proposition_reference

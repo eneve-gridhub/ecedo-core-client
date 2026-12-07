@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiEnergieleveringContractPutDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiEnergieleveringContractPutDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -80,13 +80,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutDataTest extends \PHPUnit
      * Test attribute "meelift_proposition_reference"
      */
     public function testPropertyMeeliftPropositionReference()
-    {
-    }
-
-    /**
-     * Test attribute "original_end_date"
-     */
-    public function testPropertyOriginalEndDate()
     {
     }
 
@@ -147,37 +140,9 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutDataTest extends \PHPUnit
     }
 
     /**
-     * Test attribute "start_date"
+     * Test attribute "entity_properties"
      */
-    public function testPropertyStartDate()
-    {
-    }
-
-    /**
-     * Test attribute "end_date"
-     */
-    public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "agreement_date"
-     */
-    public function testPropertyAgreementDate()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_reference"
-     */
-    public function testPropertyPropositionReference()
-    {
-    }
-
-    /**
-     * Test attribute "comment"
-     */
-    public function testPropertyComment()
+    public function testPropertyEntityProperties()
     {
     }
 }

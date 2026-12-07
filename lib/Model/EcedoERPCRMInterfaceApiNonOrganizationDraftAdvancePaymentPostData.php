@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData extends EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostDataBase 
 {
     const DISCRIMINATOR = null;
 
@@ -57,14 +55,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'organization_type' => 'string',
-        'agreement_date' => '\DateTime',
-        'month' => '\DateTime',
-        'connections' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostConnectionData[]',
-        'do_combine_rows' => 'bool',
-        'mandate_id' => 'string',
-        'iban_key' => 'string',
-        'birth_day_key' => 'string'
+        'do_combine_rows' => 'bool'
     ];
 
     /**
@@ -73,14 +64,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'organization_type' => null,
-        'agreement_date' => 'date',
-        'month' => 'date',
-        'connections' => null,
-        'do_combine_rows' => null,
-        'mandate_id' => null,
-        'iban_key' => null,
-        'birth_day_key' => null
+        'do_combine_rows' => null
     ];
 
     /**
@@ -90,7 +74,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -100,7 +84,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -110,14 +94,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      * @var string[]
      */
     protected static $attributeMap = [
-        'organization_type' => 'OrganizationType',
-        'agreement_date' => 'AgreementDate',
-        'month' => 'Month',
-        'connections' => 'Connections',
-        'do_combine_rows' => 'DoCombineRows',
-        'mandate_id' => 'MandateId',
-        'iban_key' => 'IBANKey',
-        'birth_day_key' => 'BirthDayKey'
+        'do_combine_rows' => 'DoCombineRows'
     ];
 
     /**
@@ -126,14 +103,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      * @var string[]
      */
     protected static $setters = [
-        'organization_type' => 'setOrganizationType',
-        'agreement_date' => 'setAgreementDate',
-        'month' => 'setMonth',
-        'connections' => 'setConnections',
-        'do_combine_rows' => 'setDoCombineRows',
-        'mandate_id' => 'setMandateId',
-        'iban_key' => 'setIbanKey',
-        'birth_day_key' => 'setBirthDayKey'
+        'do_combine_rows' => 'setDoCombineRows'
     ];
 
     /**
@@ -142,14 +112,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      * @var string[]
      */
     protected static $getters = [
-        'organization_type' => 'getOrganizationType',
-        'agreement_date' => 'getAgreementDate',
-        'month' => 'getMonth',
-        'connections' => 'getConnections',
-        'do_combine_rows' => 'getDoCombineRows',
-        'mandate_id' => 'getMandateId',
-        'iban_key' => 'getIbanKey',
-        'birth_day_key' => 'getBirthDayKey'
+        'do_combine_rows' => 'getDoCombineRows'
     ];
 
     /**
@@ -160,7 +123,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -170,7 +133,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -180,7 +143,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -193,31 +156,10 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
         return self::$swaggerModelName;
     }
 
-    const ORGANIZATION_TYPE_BUSINESS = 'Business';
-    const ORGANIZATION_TYPE_CONSUMER = 'Consumer';
     
 
     
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getOrganizationTypeAllowableValues()
-    {
-        return [
-            self::ORGANIZATION_TYPE_BUSINESS,
-            self::ORGANIZATION_TYPE_CONSUMER,
-        ];
-    }
-    
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -227,14 +169,9 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      */
     public function __construct(array $data = null)
     {
-        $this->container['organization_type'] = isset($data['organization_type']) ? $data['organization_type'] : null;
-        $this->container['agreement_date'] = isset($data['agreement_date']) ? $data['agreement_date'] : null;
-        $this->container['month'] = isset($data['month']) ? $data['month'] : null;
-        $this->container['connections'] = isset($data['connections']) ? $data['connections'] : null;
+        parent::__construct($data);
+
         $this->container['do_combine_rows'] = isset($data['do_combine_rows']) ? $data['do_combine_rows'] : null;
-        $this->container['mandate_id'] = isset($data['mandate_id']) ? $data['mandate_id'] : null;
-        $this->container['iban_key'] = isset($data['iban_key']) ? $data['iban_key'] : null;
-        $this->container['birth_day_key'] = isset($data['birth_day_key']) ? $data['birth_day_key'] : null;
     }
 
     /**
@@ -244,15 +181,7 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
-
-        $allowedValues = $this->getOrganizationTypeAllowableValues();
-        if (!is_null($this->container['organization_type']) && !in_array($this->container['organization_type'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value for 'organization_type', must be one of '%s'",
-                implode("', '", $allowedValues)
-            );
-        }
+        $invalidProperties = parent::listInvalidProperties();
 
         return $invalidProperties;
     }
@@ -268,111 +197,6 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets organization_type
-     *
-     * @return string
-     */
-    public function getOrganizationType()
-    {
-        return $this->container['organization_type'];
-    }
-
-    /**
-     * Sets organization_type
-     *
-     * @param string $organization_type Optioneel veld (default `Consumer`)
-     *
-     * @return $this
-     */
-    public function setOrganizationType($organization_type)
-    {
-        $allowedValues = $this->getOrganizationTypeAllowableValues();
-        if (!is_null($organization_type) && !in_array($organization_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'organization_type', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['organization_type'] = $organization_type;
-
-        return $this;
-    }
-
-    /**
-     * Gets agreement_date
-     *
-     * @return \DateTime
-     */
-    public function getAgreementDate()
-    {
-        return $this->container['agreement_date'];
-    }
-
-    /**
-     * Sets agreement_date
-     *
-     * @param \DateTime $agreement_date De tekendatum van het contract. Deze tekendatum wordt gebruikt om te valideren of de propositie(s) geldig waren op het moment van tekenen. Dit is een verplicht veld wanneer de `AgreementDates` bij de aansluitingen niet gebruikt worden.
-     *
-     * @return $this
-     */
-    public function setAgreementDate($agreement_date)
-    {
-        $this->container['agreement_date'] = $agreement_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets month
-     *
-     * @return \DateTime
-     */
-    public function getMonth()
-    {
-        return $this->container['month'];
-    }
-
-    /**
-     * Sets month
-     *
-     * @param \DateTime $month Optionele maand waarvoor het voorschot berekend moet worden. Bij proposities met wisselende prijzen of bijvoorbeeld rond de jaarwisseling met wisselende energiebelasting-prijzen heeft deze datum invloed op het resultaat. Als deze waarde niet wordt meegegeven dan wordt automatisch de eerstvolgende maand geselecteerd. Als een datum wordt meegegeven moet deze altijd op de eerste dag van een maand vallen. Als de dag van de maand in de meegegeven datum niet de eerste dag van de maand is, dan wordt deze op de eerste dag ingesteld. 2021-10-28 wordt bijvoorbeeld 2021-10-01.
-     *
-     * @return $this
-     */
-    public function setMonth($month)
-    {
-        $this->container['month'] = $month;
-
-        return $this;
-    }
-
-    /**
-     * Gets connections
-     *
-     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostConnectionData[]
-     */
-    public function getConnections()
-    {
-        return $this->container['connections'];
-    }
-
-    /**
-     * Sets connections
-     *
-     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostConnectionData[] $connections De aansluitingen waarvoor het concept-voorschot berekend moet worden. Zie de uitleg in het object voor meer informatie.
-     *
-     * @return $this
-     */
-    public function setConnections($connections)
-    {
-        $this->container['connections'] = $connections;
-
-        return $this;
-    }
 
     /**
      * Gets do_combine_rows
@@ -394,78 +218,6 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData implemen
     public function setDoCombineRows($do_combine_rows)
     {
         $this->container['do_combine_rows'] = $do_combine_rows;
-
-        return $this;
-    }
-
-    /**
-     * Gets mandate_id
-     *
-     * @return string
-     */
-    public function getMandateId()
-    {
-        return $this->container['mandate_id'];
-    }
-
-    /**
-     * Sets mandate_id
-     *
-     * @param string $mandate_id Onderdeel van fase II functionaliteit die sinds januari 2020 \"tijdelijk\" niet meer beschikbaar is
-     *
-     * @return $this
-     */
-    public function setMandateId($mandate_id)
-    {
-        $this->container['mandate_id'] = $mandate_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets iban_key
-     *
-     * @return string
-     */
-    public function getIbanKey()
-    {
-        return $this->container['iban_key'];
-    }
-
-    /**
-     * Sets iban_key
-     *
-     * @param string $iban_key Onderdeel van fase II functionaliteit die sinds januari 2020 \"tijdelijk\" niet meer beschikbaar is
-     *
-     * @return $this
-     */
-    public function setIbanKey($iban_key)
-    {
-        $this->container['iban_key'] = $iban_key;
-
-        return $this;
-    }
-
-    /**
-     * Gets birth_day_key
-     *
-     * @return string
-     */
-    public function getBirthDayKey()
-    {
-        return $this->container['birth_day_key'];
-    }
-
-    /**
-     * Sets birth_day_key
-     *
-     * @param string $birth_day_key Onderdeel van fase II functionaliteit die sinds januari 2020 \"tijdelijk\" niet meer beschikbaar is
-     *
-     * @return $this
-     */
-    public function setBirthDayKey($birth_day_key)
-    {
-        $this->container['birth_day_key'] = $birth_day_key;
 
         return $this;
     }

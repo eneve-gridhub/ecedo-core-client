@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiDayP4MeterReadingTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiDayP4MeterReadingTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -101,48 +101,6 @@ class EcedoERPCRMInterfaceApiDayP4MeterReadingTest extends \PHPUnit_Framework_Te
      * Test attribute "odn_low"
      */
     public function testPropertyOdnLow()
-    {
-    }
-
-    /**
-     * Test attribute "reading_date"
-     */
-    public function testPropertyReadingDate()
-    {
-    }
-
-    /**
-     * Test attribute "measure_unit"
-     */
-    public function testPropertyMeasureUnit()
-    {
-    }
-
-    /**
-     * Test attribute "measure_unit_localized"
-     */
-    public function testPropertyMeasureUnitLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "meter_number"
-     */
-    public function testPropertyMeterNumber()
-    {
-    }
-
-    /**
-     * Test attribute "ean"
-     */
-    public function testPropertyEan()
-    {
-    }
-
-    /**
-     * Test attribute "source"
-     */
-    public function testPropertySource()
     {
     }
 }

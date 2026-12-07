@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoInvoiceRowTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoInvoiceRowTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -329,6 +329,13 @@ class EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterD
     }
 
     /**
+     * Test attribute "row_range_type"
+     */
+    public function testPropertyRowRangeType()
+    {
+    }
+
+    /**
      * Test attribute "row_has_factor"
      */
     public function testPropertyRowHasFactor()
@@ -346,6 +353,34 @@ class EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterD
      * Test attribute "row_classification"
      */
     public function testPropertyRowClassification()
+    {
+    }
+
+    /**
+     * Test attribute "row_connection_ean"
+     */
+    public function testPropertyRowConnectionEan()
+    {
+    }
+
+    /**
+     * Test attribute "has_price_block"
+     */
+    public function testPropertyHasPriceBlock()
+    {
+    }
+
+    /**
+     * Test attribute "row_price_block_id"
+     */
+    public function testPropertyRowPriceBlockId()
+    {
+    }
+
+    /**
+     * Test attribute "row_price_block_description"
+     */
+    public function testPropertyRowPriceBlockDescription()
     {
     }
 }

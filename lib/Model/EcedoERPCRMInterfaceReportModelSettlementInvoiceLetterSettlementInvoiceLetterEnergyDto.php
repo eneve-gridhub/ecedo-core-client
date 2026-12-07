@@ -62,7 +62,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_amount_advance_payments_total_amount' => 'double',
         'organization_invoice_advance_payments' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoAdvancePayment[]',
         'organization_invoice_grid_operators' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoGridOperator[]',
-        'organization_invoice_period_prices' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoPeriodPrice[]',
+        'organization_invoice_termination_fees' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoTerminationFee[]',
         'organization_invoice_settlement_invoice_frequency' => 'string',
         'organization_invoice_meter_readings' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoMeterReading[]',
         'organization_debtor_balance' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoDebtorBalance',
@@ -70,6 +70,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_sub_type' => 'string',
         'organization_invoice_collective_invoice_type' => 'string',
         'organization_invoice_collective_invoice_group' => 'string',
+        'organization_invoice_collective_invoice_group_description' => 'string',
         'organization_invoice_child_invoices_count' => 'int',
         'organization_invoice_number' => 'string',
         'organization_invoice_date' => '\DateTime',
@@ -121,6 +122,9 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_product_units' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoProductUnit[]',
         'company_label_id' => 'string',
         'organization_id' => 'string',
+        'organization_organization_sub_type' => 'string',
+        'organization_category' => 'string',
+        'organization_category_localized' => 'string',
         'organization_reference' => 'string',
         'organization_client_reference' => 'string',
         'organization_origin_reference' => 'string',
@@ -136,6 +140,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_is_parent' => 'bool',
         'organization_is_daughter' => 'bool',
         'organization_parent_reference' => 'string',
+        'organization_has_reseller' => 'bool',
         'organization_person_gender_type' => 'string',
         'organization_person_first_name' => 'string',
         'organization_person_initials' => 'string',
@@ -172,7 +177,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_representative_correspondence_website' => 'string',
         'organization_productiemiddel_proposition_description' => 'string',
         'organization_organization_property_preferred_contact_method' => 'string',
-        'company_label' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelCompanyLabelDto'
+        'company_label' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelCompanyLabelDto',
+        'reseller' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationResellerDto',
+        'price_blocks' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[]',
+        'organization_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto'
     ];
 
     /**
@@ -186,7 +194,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_amount_advance_payments_total_amount' => 'double',
         'organization_invoice_advance_payments' => null,
         'organization_invoice_grid_operators' => null,
-        'organization_invoice_period_prices' => null,
+        'organization_invoice_termination_fees' => null,
         'organization_invoice_settlement_invoice_frequency' => null,
         'organization_invoice_meter_readings' => null,
         'organization_debtor_balance' => null,
@@ -194,6 +202,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_sub_type' => null,
         'organization_invoice_collective_invoice_type' => null,
         'organization_invoice_collective_invoice_group' => null,
+        'organization_invoice_collective_invoice_group_description' => null,
         'organization_invoice_child_invoices_count' => 'int32',
         'organization_invoice_number' => null,
         'organization_invoice_date' => 'date',
@@ -245,6 +254,9 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_product_units' => null,
         'company_label_id' => null,
         'organization_id' => null,
+        'organization_organization_sub_type' => null,
+        'organization_category' => null,
+        'organization_category_localized' => null,
         'organization_reference' => null,
         'organization_client_reference' => null,
         'organization_origin_reference' => null,
@@ -260,6 +272,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_is_parent' => null,
         'organization_is_daughter' => null,
         'organization_parent_reference' => null,
+        'organization_has_reseller' => null,
         'organization_person_gender_type' => null,
         'organization_person_first_name' => null,
         'organization_person_initials' => null,
@@ -296,7 +309,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_representative_correspondence_website' => null,
         'organization_productiemiddel_proposition_description' => null,
         'organization_organization_property_preferred_contact_method' => null,
-        'company_label' => null
+        'company_label' => null,
+        'reseller' => null,
+        'price_blocks' => null,
+        'organization_properties' => null
     ];
 
     /**
@@ -331,7 +347,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_amount_advance_payments_total_amount' => 'Organization_Invoice_Amount_AdvancePayments_TotalAmount',
         'organization_invoice_advance_payments' => 'Organization_Invoice_AdvancePayments',
         'organization_invoice_grid_operators' => 'Organization_Invoice_GridOperators',
-        'organization_invoice_period_prices' => 'Organization_Invoice_PeriodPrices',
+        'organization_invoice_termination_fees' => 'Organization_Invoice_TerminationFees',
         'organization_invoice_settlement_invoice_frequency' => 'Organization_Invoice_SettlementInvoiceFrequency',
         'organization_invoice_meter_readings' => 'Organization_Invoice_MeterReadings',
         'organization_debtor_balance' => 'Organization_DebtorBalance',
@@ -339,6 +355,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_sub_type' => 'Organization_Invoice_SubType',
         'organization_invoice_collective_invoice_type' => 'Organization_Invoice_CollectiveInvoiceType',
         'organization_invoice_collective_invoice_group' => 'Organization_Invoice_CollectiveInvoiceGroup',
+        'organization_invoice_collective_invoice_group_description' => 'Organization_Invoice_CollectiveInvoiceGroupDescription',
         'organization_invoice_child_invoices_count' => 'Organization_Invoice_ChildInvoices_Count',
         'organization_invoice_number' => 'Organization_Invoice_Number',
         'organization_invoice_date' => 'Organization_Invoice_Date',
@@ -390,6 +407,9 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_product_units' => 'Organization_ProductUnits',
         'company_label_id' => 'CompanyLabel_Id',
         'organization_id' => 'Organization_Id',
+        'organization_organization_sub_type' => 'Organization_OrganizationSubType',
+        'organization_category' => 'Organization_Category',
+        'organization_category_localized' => 'Organization_CategoryLocalized',
         'organization_reference' => 'Organization_Reference',
         'organization_client_reference' => 'Organization_ClientReference',
         'organization_origin_reference' => 'Organization_OriginReference',
@@ -405,6 +425,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_is_parent' => 'Organization_IsParent',
         'organization_is_daughter' => 'Organization_IsDaughter',
         'organization_parent_reference' => 'Organization_Parent_Reference',
+        'organization_has_reseller' => 'Organization_HasReseller',
         'organization_person_gender_type' => 'Organization_Person_GenderType',
         'organization_person_first_name' => 'Organization_Person_FirstName',
         'organization_person_initials' => 'Organization_Person_Initials',
@@ -441,7 +462,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_representative_correspondence_website' => 'Organization_Representative_Correspondence_Website',
         'organization_productiemiddel_proposition_description' => 'Organization_Productiemiddel_Proposition_Description',
         'organization_organization_property_preferred_contact_method' => 'Organization_OrganizationProperty_PreferredContactMethod',
-        'company_label' => 'CompanyLabel'
+        'company_label' => 'CompanyLabel',
+        'reseller' => 'Reseller',
+        'price_blocks' => 'PriceBlocks',
+        'organization_properties' => 'OrganizationProperties'
     ];
 
     /**
@@ -455,7 +479,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_amount_advance_payments_total_amount' => 'setOrganizationInvoiceAmountAdvancePaymentsTotalAmount',
         'organization_invoice_advance_payments' => 'setOrganizationInvoiceAdvancePayments',
         'organization_invoice_grid_operators' => 'setOrganizationInvoiceGridOperators',
-        'organization_invoice_period_prices' => 'setOrganizationInvoicePeriodPrices',
+        'organization_invoice_termination_fees' => 'setOrganizationInvoiceTerminationFees',
         'organization_invoice_settlement_invoice_frequency' => 'setOrganizationInvoiceSettlementInvoiceFrequency',
         'organization_invoice_meter_readings' => 'setOrganizationInvoiceMeterReadings',
         'organization_debtor_balance' => 'setOrganizationDebtorBalance',
@@ -463,6 +487,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_sub_type' => 'setOrganizationInvoiceSubType',
         'organization_invoice_collective_invoice_type' => 'setOrganizationInvoiceCollectiveInvoiceType',
         'organization_invoice_collective_invoice_group' => 'setOrganizationInvoiceCollectiveInvoiceGroup',
+        'organization_invoice_collective_invoice_group_description' => 'setOrganizationInvoiceCollectiveInvoiceGroupDescription',
         'organization_invoice_child_invoices_count' => 'setOrganizationInvoiceChildInvoicesCount',
         'organization_invoice_number' => 'setOrganizationInvoiceNumber',
         'organization_invoice_date' => 'setOrganizationInvoiceDate',
@@ -514,6 +539,9 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_product_units' => 'setOrganizationProductUnits',
         'company_label_id' => 'setCompanyLabelId',
         'organization_id' => 'setOrganizationId',
+        'organization_organization_sub_type' => 'setOrganizationOrganizationSubType',
+        'organization_category' => 'setOrganizationCategory',
+        'organization_category_localized' => 'setOrganizationCategoryLocalized',
         'organization_reference' => 'setOrganizationReference',
         'organization_client_reference' => 'setOrganizationClientReference',
         'organization_origin_reference' => 'setOrganizationOriginReference',
@@ -529,6 +557,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_is_parent' => 'setOrganizationIsParent',
         'organization_is_daughter' => 'setOrganizationIsDaughter',
         'organization_parent_reference' => 'setOrganizationParentReference',
+        'organization_has_reseller' => 'setOrganizationHasReseller',
         'organization_person_gender_type' => 'setOrganizationPersonGenderType',
         'organization_person_first_name' => 'setOrganizationPersonFirstName',
         'organization_person_initials' => 'setOrganizationPersonInitials',
@@ -565,7 +594,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_representative_correspondence_website' => 'setOrganizationRepresentativeCorrespondenceWebsite',
         'organization_productiemiddel_proposition_description' => 'setOrganizationProductiemiddelPropositionDescription',
         'organization_organization_property_preferred_contact_method' => 'setOrganizationOrganizationPropertyPreferredContactMethod',
-        'company_label' => 'setCompanyLabel'
+        'company_label' => 'setCompanyLabel',
+        'reseller' => 'setReseller',
+        'price_blocks' => 'setPriceBlocks',
+        'organization_properties' => 'setOrganizationProperties'
     ];
 
     /**
@@ -579,7 +611,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_amount_advance_payments_total_amount' => 'getOrganizationInvoiceAmountAdvancePaymentsTotalAmount',
         'organization_invoice_advance_payments' => 'getOrganizationInvoiceAdvancePayments',
         'organization_invoice_grid_operators' => 'getOrganizationInvoiceGridOperators',
-        'organization_invoice_period_prices' => 'getOrganizationInvoicePeriodPrices',
+        'organization_invoice_termination_fees' => 'getOrganizationInvoiceTerminationFees',
         'organization_invoice_settlement_invoice_frequency' => 'getOrganizationInvoiceSettlementInvoiceFrequency',
         'organization_invoice_meter_readings' => 'getOrganizationInvoiceMeterReadings',
         'organization_debtor_balance' => 'getOrganizationDebtorBalance',
@@ -587,6 +619,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_invoice_sub_type' => 'getOrganizationInvoiceSubType',
         'organization_invoice_collective_invoice_type' => 'getOrganizationInvoiceCollectiveInvoiceType',
         'organization_invoice_collective_invoice_group' => 'getOrganizationInvoiceCollectiveInvoiceGroup',
+        'organization_invoice_collective_invoice_group_description' => 'getOrganizationInvoiceCollectiveInvoiceGroupDescription',
         'organization_invoice_child_invoices_count' => 'getOrganizationInvoiceChildInvoicesCount',
         'organization_invoice_number' => 'getOrganizationInvoiceNumber',
         'organization_invoice_date' => 'getOrganizationInvoiceDate',
@@ -638,6 +671,9 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_product_units' => 'getOrganizationProductUnits',
         'company_label_id' => 'getCompanyLabelId',
         'organization_id' => 'getOrganizationId',
+        'organization_organization_sub_type' => 'getOrganizationOrganizationSubType',
+        'organization_category' => 'getOrganizationCategory',
+        'organization_category_localized' => 'getOrganizationCategoryLocalized',
         'organization_reference' => 'getOrganizationReference',
         'organization_client_reference' => 'getOrganizationClientReference',
         'organization_origin_reference' => 'getOrganizationOriginReference',
@@ -653,6 +689,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_is_parent' => 'getOrganizationIsParent',
         'organization_is_daughter' => 'getOrganizationIsDaughter',
         'organization_parent_reference' => 'getOrganizationParentReference',
+        'organization_has_reseller' => 'getOrganizationHasReseller',
         'organization_person_gender_type' => 'getOrganizationPersonGenderType',
         'organization_person_first_name' => 'getOrganizationPersonFirstName',
         'organization_person_initials' => 'getOrganizationPersonInitials',
@@ -689,7 +726,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'organization_representative_correspondence_website' => 'getOrganizationRepresentativeCorrespondenceWebsite',
         'organization_productiemiddel_proposition_description' => 'getOrganizationProductiemiddelPropositionDescription',
         'organization_organization_property_preferred_contact_method' => 'getOrganizationOrganizationPropertyPreferredContactMethod',
-        'company_label' => 'getCompanyLabel'
+        'company_label' => 'getCompanyLabel',
+        'reseller' => 'getReseller',
+        'price_blocks' => 'getPriceBlocks',
+        'organization_properties' => 'getOrganizationProperties'
     ];
 
     /**
@@ -757,7 +797,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['organization_invoice_amount_advance_payments_total_amount'] = isset($data['organization_invoice_amount_advance_payments_total_amount']) ? $data['organization_invoice_amount_advance_payments_total_amount'] : null;
         $this->container['organization_invoice_advance_payments'] = isset($data['organization_invoice_advance_payments']) ? $data['organization_invoice_advance_payments'] : null;
         $this->container['organization_invoice_grid_operators'] = isset($data['organization_invoice_grid_operators']) ? $data['organization_invoice_grid_operators'] : null;
-        $this->container['organization_invoice_period_prices'] = isset($data['organization_invoice_period_prices']) ? $data['organization_invoice_period_prices'] : null;
+        $this->container['organization_invoice_termination_fees'] = isset($data['organization_invoice_termination_fees']) ? $data['organization_invoice_termination_fees'] : null;
         $this->container['organization_invoice_settlement_invoice_frequency'] = isset($data['organization_invoice_settlement_invoice_frequency']) ? $data['organization_invoice_settlement_invoice_frequency'] : null;
         $this->container['organization_invoice_meter_readings'] = isset($data['organization_invoice_meter_readings']) ? $data['organization_invoice_meter_readings'] : null;
         $this->container['organization_debtor_balance'] = isset($data['organization_debtor_balance']) ? $data['organization_debtor_balance'] : null;
@@ -765,6 +805,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['organization_invoice_sub_type'] = isset($data['organization_invoice_sub_type']) ? $data['organization_invoice_sub_type'] : null;
         $this->container['organization_invoice_collective_invoice_type'] = isset($data['organization_invoice_collective_invoice_type']) ? $data['organization_invoice_collective_invoice_type'] : null;
         $this->container['organization_invoice_collective_invoice_group'] = isset($data['organization_invoice_collective_invoice_group']) ? $data['organization_invoice_collective_invoice_group'] : null;
+        $this->container['organization_invoice_collective_invoice_group_description'] = isset($data['organization_invoice_collective_invoice_group_description']) ? $data['organization_invoice_collective_invoice_group_description'] : null;
         $this->container['organization_invoice_child_invoices_count'] = isset($data['organization_invoice_child_invoices_count']) ? $data['organization_invoice_child_invoices_count'] : null;
         $this->container['organization_invoice_number'] = isset($data['organization_invoice_number']) ? $data['organization_invoice_number'] : null;
         $this->container['organization_invoice_date'] = isset($data['organization_invoice_date']) ? $data['organization_invoice_date'] : null;
@@ -816,6 +857,9 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['organization_product_units'] = isset($data['organization_product_units']) ? $data['organization_product_units'] : null;
         $this->container['company_label_id'] = isset($data['company_label_id']) ? $data['company_label_id'] : null;
         $this->container['organization_id'] = isset($data['organization_id']) ? $data['organization_id'] : null;
+        $this->container['organization_organization_sub_type'] = isset($data['organization_organization_sub_type']) ? $data['organization_organization_sub_type'] : null;
+        $this->container['organization_category'] = isset($data['organization_category']) ? $data['organization_category'] : null;
+        $this->container['organization_category_localized'] = isset($data['organization_category_localized']) ? $data['organization_category_localized'] : null;
         $this->container['organization_reference'] = isset($data['organization_reference']) ? $data['organization_reference'] : null;
         $this->container['organization_client_reference'] = isset($data['organization_client_reference']) ? $data['organization_client_reference'] : null;
         $this->container['organization_origin_reference'] = isset($data['organization_origin_reference']) ? $data['organization_origin_reference'] : null;
@@ -831,6 +875,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['organization_is_parent'] = isset($data['organization_is_parent']) ? $data['organization_is_parent'] : null;
         $this->container['organization_is_daughter'] = isset($data['organization_is_daughter']) ? $data['organization_is_daughter'] : null;
         $this->container['organization_parent_reference'] = isset($data['organization_parent_reference']) ? $data['organization_parent_reference'] : null;
+        $this->container['organization_has_reseller'] = isset($data['organization_has_reseller']) ? $data['organization_has_reseller'] : null;
         $this->container['organization_person_gender_type'] = isset($data['organization_person_gender_type']) ? $data['organization_person_gender_type'] : null;
         $this->container['organization_person_first_name'] = isset($data['organization_person_first_name']) ? $data['organization_person_first_name'] : null;
         $this->container['organization_person_initials'] = isset($data['organization_person_initials']) ? $data['organization_person_initials'] : null;
@@ -868,6 +913,9 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['organization_productiemiddel_proposition_description'] = isset($data['organization_productiemiddel_proposition_description']) ? $data['organization_productiemiddel_proposition_description'] : null;
         $this->container['organization_organization_property_preferred_contact_method'] = isset($data['organization_organization_property_preferred_contact_method']) ? $data['organization_organization_property_preferred_contact_method'] : null;
         $this->container['company_label'] = isset($data['company_label']) ? $data['company_label'] : null;
+        $this->container['reseller'] = isset($data['reseller']) ? $data['reseller'] : null;
+        $this->container['price_blocks'] = isset($data['price_blocks']) ? $data['price_blocks'] : null;
+        $this->container['organization_properties'] = isset($data['organization_properties']) ? $data['organization_properties'] : null;
     }
 
     /**
@@ -1015,25 +1063,25 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     }
 
     /**
-     * Gets organization_invoice_period_prices
+     * Gets organization_invoice_termination_fees
      *
-     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoPeriodPrice[]
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoTerminationFee[]
      */
-    public function getOrganizationInvoicePeriodPrices()
+    public function getOrganizationInvoiceTerminationFees()
     {
-        return $this->container['organization_invoice_period_prices'];
+        return $this->container['organization_invoice_termination_fees'];
     }
 
     /**
-     * Sets organization_invoice_period_prices
+     * Sets organization_invoice_termination_fees
      *
-     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoPeriodPrice[] $organization_invoice_period_prices organization_invoice_period_prices
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoTerminationFee[] $organization_invoice_termination_fees organization_invoice_termination_fees
      *
      * @return $this
      */
-    public function setOrganizationInvoicePeriodPrices($organization_invoice_period_prices)
+    public function setOrganizationInvoiceTerminationFees($organization_invoice_termination_fees)
     {
-        $this->container['organization_invoice_period_prices'] = $organization_invoice_period_prices;
+        $this->container['organization_invoice_termination_fees'] = $organization_invoice_termination_fees;
 
         return $this;
     }
@@ -1202,6 +1250,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     public function setOrganizationInvoiceCollectiveInvoiceGroup($organization_invoice_collective_invoice_group)
     {
         $this->container['organization_invoice_collective_invoice_group'] = $organization_invoice_collective_invoice_group;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_invoice_collective_invoice_group_description
+     *
+     * @return string
+     */
+    public function getOrganizationInvoiceCollectiveInvoiceGroupDescription()
+    {
+        return $this->container['organization_invoice_collective_invoice_group_description'];
+    }
+
+    /**
+     * Sets organization_invoice_collective_invoice_group_description
+     *
+     * @param string $organization_invoice_collective_invoice_group_description organization_invoice_collective_invoice_group_description
+     *
+     * @return $this
+     */
+    public function setOrganizationInvoiceCollectiveInvoiceGroupDescription($organization_invoice_collective_invoice_group_description)
+    {
+        $this->container['organization_invoice_collective_invoice_group_description'] = $organization_invoice_collective_invoice_group_description;
 
         return $this;
     }
@@ -2431,6 +2503,78 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     }
 
     /**
+     * Gets organization_organization_sub_type
+     *
+     * @return string
+     */
+    public function getOrganizationOrganizationSubType()
+    {
+        return $this->container['organization_organization_sub_type'];
+    }
+
+    /**
+     * Sets organization_organization_sub_type
+     *
+     * @param string $organization_organization_sub_type organization_organization_sub_type
+     *
+     * @return $this
+     */
+    public function setOrganizationOrganizationSubType($organization_organization_sub_type)
+    {
+        $this->container['organization_organization_sub_type'] = $organization_organization_sub_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_category
+     *
+     * @return string
+     */
+    public function getOrganizationCategory()
+    {
+        return $this->container['organization_category'];
+    }
+
+    /**
+     * Sets organization_category
+     *
+     * @param string $organization_category organization_category
+     *
+     * @return $this
+     */
+    public function setOrganizationCategory($organization_category)
+    {
+        $this->container['organization_category'] = $organization_category;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_category_localized
+     *
+     * @return string
+     */
+    public function getOrganizationCategoryLocalized()
+    {
+        return $this->container['organization_category_localized'];
+    }
+
+    /**
+     * Sets organization_category_localized
+     *
+     * @param string $organization_category_localized organization_category_localized
+     *
+     * @return $this
+     */
+    public function setOrganizationCategoryLocalized($organization_category_localized)
+    {
+        $this->container['organization_category_localized'] = $organization_category_localized;
+
+        return $this;
+    }
+
+    /**
      * Gets organization_reference
      *
      * @return string
@@ -2786,6 +2930,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     public function setOrganizationParentReference($organization_parent_reference)
     {
         $this->container['organization_parent_reference'] = $organization_parent_reference;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_has_reseller
+     *
+     * @return bool
+     */
+    public function getOrganizationHasReseller()
+    {
+        return $this->container['organization_has_reseller'];
+    }
+
+    /**
+     * Sets organization_has_reseller
+     *
+     * @param bool $organization_has_reseller organization_has_reseller
+     *
+     * @return $this
+     */
+    public function setOrganizationHasReseller($organization_has_reseller)
+    {
+        $this->container['organization_has_reseller'] = $organization_has_reseller;
 
         return $this;
     }
@@ -3674,6 +3842,78 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     public function setCompanyLabel($company_label)
     {
         $this->container['company_label'] = $company_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets reseller
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationResellerDto
+     */
+    public function getReseller()
+    {
+        return $this->container['reseller'];
+    }
+
+    /**
+     * Sets reseller
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationResellerDto $reseller reseller
+     *
+     * @return $this
+     */
+    public function setReseller($reseller)
+    {
+        $this->container['reseller'] = $reseller;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_blocks
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[]
+     */
+    public function getPriceBlocks()
+    {
+        return $this->container['price_blocks'];
+    }
+
+    /**
+     * Sets price_blocks
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[] $price_blocks price_blocks
+     *
+     * @return $this
+     */
+    public function setPriceBlocks($price_blocks)
+    {
+        $this->container['price_blocks'] = $price_blocks;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_properties
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto
+     */
+    public function getOrganizationProperties()
+    {
+        return $this->container['organization_properties'];
+    }
+
+    /**
+     * Sets organization_properties
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto $organization_properties organization_properties
+     *
+     * @return $this
+     */
+    public function setOrganizationProperties($organization_properties)
+    {
+        $this->container['organization_properties'] = $organization_properties;
 
         return $this;
     }

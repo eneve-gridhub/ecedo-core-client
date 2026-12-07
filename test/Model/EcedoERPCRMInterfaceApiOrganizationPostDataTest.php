@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiOrganizationPostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiOrganizationPostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -87,6 +87,20 @@ class EcedoERPCRMInterfaceApiOrganizationPostDataTest extends \PHPUnit_Framework
      * Test attribute "organization_type"
      */
     public function testPropertyOrganizationType()
+    {
+    }
+
+    /**
+     * Test attribute "organization_sub_type"
+     */
+    public function testPropertyOrganizationSubType()
+    {
+    }
+
+    /**
+     * Test attribute "organization_category"
+     */
+    public function testPropertyOrganizationCategory()
     {
     }
 
@@ -259,6 +273,13 @@ class EcedoERPCRMInterfaceApiOrganizationPostDataTest extends \PHPUnit_Framework
     }
 
     /**
+     * Test attribute "energy_tax_group_reference"
+     */
+    public function testPropertyEnergyTaxGroupReference()
+    {
+    }
+
+    /**
      * Test attribute "mailing_address"
      */
     public function testPropertyMailingAddress()
@@ -318,6 +339,20 @@ class EcedoERPCRMInterfaceApiOrganizationPostDataTest extends \PHPUnit_Framework
      * Test attribute "company_label_id"
      */
     public function testPropertyCompanyLabelId()
+    {
+    }
+
+    /**
+     * Test attribute "reseller_organization_id"
+     */
+    public function testPropertyResellerOrganizationId()
+    {
+    }
+
+    /**
+     * Test attribute "entity_properties"
+     */
+    public function testPropertyEntityProperties()
     {
     }
 }

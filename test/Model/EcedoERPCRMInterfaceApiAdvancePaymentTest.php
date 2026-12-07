@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiAdvancePaymentTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiAdvancePaymentTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -129,83 +129,6 @@ class EcedoERPCRMInterfaceApiAdvancePaymentTest extends \PHPUnit_Framework_TestC
      * Test attribute "advance_payment_scheme_localized"
      */
     public function testPropertyAdvancePaymentSchemeLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "cluster_id"
-     */
-    public function testPropertyClusterId()
-    {
-    }
-
-    /**
-     * Test attribute "cluster_reference"
-     */
-    public function testPropertyClusterReference()
-    {
-    }
-
-    /**
-     * Test attribute "has_advance_payment"
-     */
-    public function testPropertyHasAdvancePayment()
-    {
-    }
-
-    /**
-     * Test attribute "amount"
-     */
-    public function testPropertyAmount()
-    {
-    }
-
-    /**
-     * Test attribute "agreed_amount"
-     */
-    public function testPropertyAgreedAmount()
-    {
-    }
-
-    /**
-     * Test attribute "calculated_amount"
-     */
-    public function testPropertyCalculatedAmount()
-    {
-    }
-
-    /**
-     * Test attribute "start_date"
-     */
-    public function testPropertyStartDate()
-    {
-    }
-
-    /**
-     * Test attribute "end_date"
-     */
-    public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "comment"
-     */
-    public function testPropertyComment()
-    {
-    }
-
-    /**
-     * Test attribute "advance_payment_rows"
-     */
-    public function testPropertyAdvancePaymentRows()
-    {
-    }
-
-    /**
-     * Test attribute "combined_advance_payment_rows"
-     */
-    public function testPropertyCombinedAdvancePaymentRows()
     {
     }
 }

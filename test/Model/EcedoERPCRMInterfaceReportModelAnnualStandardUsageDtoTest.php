@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceReportModelAnnualStandardUsageDtoTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceReportModelAnnualStandardUsageDtoTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -122,6 +122,34 @@ class EcedoERPCRMInterfaceReportModelAnnualStandardUsageDtoTest extends \PHPUnit
      * Test attribute "annual_standard_usage_gas_usage"
      */
     public function testPropertyAnnualStandardUsageGasUsage()
+    {
+    }
+
+    /**
+     * Test attribute "annual_standard_usage_has_electricity"
+     */
+    public function testPropertyAnnualStandardUsageHasElectricity()
+    {
+    }
+
+    /**
+     * Test attribute "annual_standard_usage_has_gas"
+     */
+    public function testPropertyAnnualStandardUsageHasGas()
+    {
+    }
+
+    /**
+     * Test attribute "annual_standard_usage_has_odn"
+     */
+    public function testPropertyAnnualStandardUsageHasOdn()
+    {
+    }
+
+    /**
+     * Test attribute "annual_standard_usage_usage_type"
+     */
+    public function testPropertyAnnualStandardUsageUsageType()
     {
     }
 }

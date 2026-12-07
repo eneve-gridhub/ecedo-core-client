@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiExtendedMeteringPointTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiExtendedMeteringPointTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -143,244 +143,6 @@ class EcedoERPCRMInterfaceApiExtendedMeteringPointTest extends \PHPUnit_Framewor
      * Test attribute "contracted_capacity"
      */
     public function testPropertyContractedCapacity()
-    {
-    }
-
-    /**
-     * Test attribute "profile"
-     */
-    public function testPropertyProfile()
-    {
-    }
-
-    /**
-     * Test attribute "cap_tar_code"
-     */
-    public function testPropertyCapTarCode()
-    {
-    }
-
-    /**
-     * Test attribute "cap_tar_day_tariff"
-     */
-    public function testPropertyCapTarDayTariff()
-    {
-    }
-
-    /**
-     * Test attribute "first_allowed_switch_date"
-     */
-    public function testPropertyFirstAllowedSwitchDate()
-    {
-    }
-
-    /**
-     * Test attribute "first_allowed_switch_date_message"
-     */
-    public function testPropertyFirstAllowedSwitchDateMessage()
-    {
-    }
-
-    /**
-     * Test attribute "cer_notice_period"
-     */
-    public function testPropertyCerNoticePeriod()
-    {
-    }
-
-    /**
-     * Test attribute "cer_end_date_contract"
-     */
-    public function testPropertyCerEndDateContract()
-    {
-    }
-
-    /**
-     * Test attribute "physical_status"
-     */
-    public function testPropertyPhysicalStatus()
-    {
-    }
-
-    /**
-     * Test attribute "physical_status_localized"
-     */
-    public function testPropertyPhysicalStatusLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "pap_ean"
-     */
-    public function testPropertyPapEan()
-    {
-    }
-
-    /**
-     * Test attribute "sap_eans"
-     */
-    public function testPropertySapEans()
-    {
-    }
-
-    /**
-     * Test attribute "annual_standard_usage"
-     */
-    public function testPropertyAnnualStandardUsage()
-    {
-    }
-
-    /**
-     * Test attribute "meter"
-     */
-    public function testPropertyMeter()
-    {
-    }
-
-    /**
-     * Test attribute "ean"
-     */
-    public function testPropertyEan()
-    {
-    }
-
-    /**
-     * Test attribute "market_segment"
-     */
-    public function testPropertyMarketSegment()
-    {
-    }
-
-    /**
-     * Test attribute "market_segment_localized"
-     */
-    public function testPropertyMarketSegmentLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "usage_type"
-     */
-    public function testPropertyUsageType()
-    {
-    }
-
-    /**
-     * Test attribute "usage_type_localized"
-     */
-    public function testPropertyUsageTypeLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "type_of_supply"
-     */
-    public function testPropertyTypeOfSupply()
-    {
-    }
-
-    /**
-     * Test attribute "type_of_supply_localized"
-     */
-    public function testPropertyTypeOfSupplyLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "grid_operator_ean"
-     */
-    public function testPropertyGridOperatorEan()
-    {
-    }
-
-    /**
-     * Test attribute "grid_operator_localized"
-     */
-    public function testPropertyGridOperatorLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "grid_area"
-     */
-    public function testPropertyGridArea()
-    {
-    }
-
-    /**
-     * Test attribute "gos"
-     */
-    public function testPropertyGos()
-    {
-    }
-
-    /**
-     * Test attribute "gos_tariff"
-     */
-    public function testPropertyGosTariff()
-    {
-    }
-
-    /**
-     * Test attribute "gos_region"
-     */
-    public function testPropertyGosRegion()
-    {
-    }
-
-    /**
-     * Test attribute "gos_region_localized"
-     */
-    public function testPropertyGosRegionLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "address"
-     */
-    public function testPropertyAddress()
-    {
-    }
-
-    /**
-     * Test attribute "is_secondary_allocation_point"
-     */
-    public function testPropertyIsSecondaryAllocationPoint()
-    {
-    }
-
-    /**
-     * Test attribute "primary_allocation_point_ean"
-     */
-    public function testPropertyPrimaryAllocationPointEan()
-    {
-    }
-
-    /**
-     * Test attribute "location_description"
-     */
-    public function testPropertyLocationDescription()
-    {
-    }
-
-    /**
-     * Test attribute "is_art"
-     */
-    public function testPropertyIsArt()
-    {
-    }
-
-    /**
-     * Test attribute "bag"
-     */
-    public function testPropertyBag()
-    {
-    }
-
-    /**
-     * Test attribute "meter_number_tail"
-     */
-    public function testPropertyMeterNumberTail()
     {
     }
 }

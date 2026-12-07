@@ -42,7 +42,7 @@ use \Swagger\Client\ObjectSerializer;
  */
 class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
 {
-    const DISCRIMINATOR = null;
+    const DISCRIMINATOR = '$type';
 
     /**
       * The original name of the model.
@@ -65,7 +65,10 @@ class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
         'meter_registers_direction_type' => 'string',
         'meter_registers_direction_type_localized' => 'string',
         'meter_dial_position_order_type' => 'string',
-        'meter_dial_position_order_type_localized' => 'string'
+        'meter_dial_position_order_type_localized' => 'string',
+        'communication_status_code' => 'object',
+        'factor' => 'double',
+        'type' => 'string'
     ];
 
     /**
@@ -82,7 +85,10 @@ class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
         'meter_registers_direction_type' => null,
         'meter_registers_direction_type_localized' => null,
         'meter_dial_position_order_type' => null,
-        'meter_dial_position_order_type_localized' => null
+        'meter_dial_position_order_type_localized' => null,
+        'communication_status_code' => null,
+        'factor' => 'double',
+        'type' => null
     ];
 
     /**
@@ -120,7 +126,10 @@ class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
         'meter_registers_direction_type' => 'MeterRegistersDirectionType',
         'meter_registers_direction_type_localized' => 'MeterRegistersDirectionTypeLocalized',
         'meter_dial_position_order_type' => 'MeterDialPositionOrderType',
-        'meter_dial_position_order_type_localized' => 'MeterDialPositionOrderTypeLocalized'
+        'meter_dial_position_order_type_localized' => 'MeterDialPositionOrderTypeLocalized',
+        'communication_status_code' => 'CommunicationStatusCode',
+        'factor' => 'Factor',
+        'type' => '$type'
     ];
 
     /**
@@ -137,7 +146,10 @@ class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
         'meter_registers_direction_type' => 'setMeterRegistersDirectionType',
         'meter_registers_direction_type_localized' => 'setMeterRegistersDirectionTypeLocalized',
         'meter_dial_position_order_type' => 'setMeterDialPositionOrderType',
-        'meter_dial_position_order_type_localized' => 'setMeterDialPositionOrderTypeLocalized'
+        'meter_dial_position_order_type_localized' => 'setMeterDialPositionOrderTypeLocalized',
+        'communication_status_code' => 'setCommunicationStatusCode',
+        'factor' => 'setFactor',
+        'type' => 'setType'
     ];
 
     /**
@@ -154,7 +166,10 @@ class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
         'meter_registers_direction_type' => 'getMeterRegistersDirectionType',
         'meter_registers_direction_type_localized' => 'getMeterRegistersDirectionTypeLocalized',
         'meter_dial_position_order_type' => 'getMeterDialPositionOrderType',
-        'meter_dial_position_order_type_localized' => 'getMeterDialPositionOrderTypeLocalized'
+        'meter_dial_position_order_type_localized' => 'getMeterDialPositionOrderTypeLocalized',
+        'communication_status_code' => 'getCommunicationStatusCode',
+        'factor' => 'getFactor',
+        'type' => 'getType'
     ];
 
     /**
@@ -287,6 +302,13 @@ class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
         $this->container['meter_registers_direction_type_localized'] = isset($data['meter_registers_direction_type_localized']) ? $data['meter_registers_direction_type_localized'] : null;
         $this->container['meter_dial_position_order_type'] = isset($data['meter_dial_position_order_type']) ? $data['meter_dial_position_order_type'] : null;
         $this->container['meter_dial_position_order_type_localized'] = isset($data['meter_dial_position_order_type_localized']) ? $data['meter_dial_position_order_type_localized'] : null;
+        $this->container['factor'] = isset($data['factor']) ? $data['factor'] : null;
+        $this->container['communication_status_code'] = isset($data['communication_status_code']) ? $data['communication_status_code'] : null;
+        $this->container['type'] = isset($data['type']) ? $data['type'] : null;
+
+        // Initialize discriminator property with the model name.
+        $discriminator = array_search('$type', self::$attributeMap, true);
+        $this->container[$discriminator] = static::$swaggerModelName;
     }
 
     /**
@@ -576,6 +598,77 @@ class EcedoERPCRMInterfaceApiMeter implements ModelInterface, ArrayAccess
     public function setMeterDialPositionOrderTypeLocalized($meter_dial_position_order_type_localized)
     {
         $this->container['meter_dial_position_order_type_localized'] = $meter_dial_position_order_type_localized;
+
+        return $this;
+    }
+
+    /**
+     * Gets factor
+     *
+     * @return double
+     */
+    public function getFactor()
+    {
+        return $this->container['factor'];
+    }
+
+    /**
+     * Sets factor
+     *
+     * @param double $factor Geeft de MultiplicationFactor van de meter weer
+     *
+     * @return $this
+     */
+    public function setFactor($factor)
+    {
+        $this->container['factor'] = $factor;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->container['type'] = $type;
+
+        return $this;
+    }
+    /**
+     * Gets communication_status_code
+     *
+     * @return object
+     */
+    public function getCommunicationStatusCode()
+    {
+        return $this->container['communication_status_code'];
+    }
+
+    /**
+     * Sets communication_status_code
+     *
+     * @param object $communication_status_code communication_status_code
+     *
+     * @return $this
+     */
+    public function setCommunicationStatusCode($communication_status_code)
+    {
+        $this->container['communication_status_code'] = $communication_status_code;
 
         return $this;
     }

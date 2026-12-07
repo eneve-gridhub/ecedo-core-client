@@ -33,39 +33,39 @@ namespace Swagger\Client;
  * EcedoERPCRMInterfaceApiPeriodicCostEventLogTest Class Doc Comment
  *
  * @category    Class
- * @description EcedoERPCRMInterfaceApiPeriodicCostEventLog
+ * @description The PeriodicCostEventLog class represents a comprehensive data structure for exchanging periodic cost event data.&lt;br /&gt;  The Dutch translation is VKO or verbruik- en kostenoverzicht.&lt;br /&gt;  The is class contains the data for a specific connection and a specific month.
  * @package     Swagger\Client
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiPeriodicCostEventLogTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiPeriodicCostEventLogTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 

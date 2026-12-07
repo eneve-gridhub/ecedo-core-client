@@ -62,12 +62,14 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
         'switch_balance_responsible_party_ean' => 'string',
         'switch_supplier_ean' => 'string',
         'cluster' => 'string',
+        'energy_tax_connection_group' => 'string',
         'description' => 'string',
         'comment' => 'string',
         'switch_type' => 'string',
         'contract' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiContractImportPostData',
         'is_residential' => 'bool',
-        'connection_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiConnectionPropertyPostData[]'
+        'connection_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiConnectionPropertyPostData[]',
+        'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[]'
     ];
 
     /**
@@ -81,12 +83,14 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
         'switch_balance_responsible_party_ean' => null,
         'switch_supplier_ean' => null,
         'cluster' => null,
+        'energy_tax_connection_group' => null,
         'description' => null,
         'comment' => null,
         'switch_type' => null,
         'contract' => null,
         'is_residential' => null,
-        'connection_properties' => null
+        'connection_properties' => null,
+        'entity_properties' => null
     ];
 
     /**
@@ -121,12 +125,14 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
         'switch_balance_responsible_party_ean' => 'SwitchBalanceResponsiblePartyEAN',
         'switch_supplier_ean' => 'SwitchSupplierEAN',
         'cluster' => 'Cluster',
+        'energy_tax_connection_group' => 'EnergyTaxConnectionGroup',
         'description' => 'Description',
         'comment' => 'Comment',
         'switch_type' => 'SwitchType',
         'contract' => 'Contract',
         'is_residential' => 'IsResidential',
-        'connection_properties' => 'ConnectionProperties'
+        'connection_properties' => 'ConnectionProperties',
+        'entity_properties' => 'EntityProperties'
     ];
 
     /**
@@ -140,12 +146,14 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
         'switch_balance_responsible_party_ean' => 'setSwitchBalanceResponsiblePartyEan',
         'switch_supplier_ean' => 'setSwitchSupplierEan',
         'cluster' => 'setCluster',
+        'energy_tax_connection_group' => 'setEnergyTaxConnectionGroup',
         'description' => 'setDescription',
         'comment' => 'setComment',
         'switch_type' => 'setSwitchType',
         'contract' => 'setContract',
         'is_residential' => 'setIsResidential',
-        'connection_properties' => 'setConnectionProperties'
+        'connection_properties' => 'setConnectionProperties',
+        'entity_properties' => 'setEntityProperties'
     ];
 
     /**
@@ -159,12 +167,14 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
         'switch_balance_responsible_party_ean' => 'getSwitchBalanceResponsiblePartyEan',
         'switch_supplier_ean' => 'getSwitchSupplierEan',
         'cluster' => 'getCluster',
+        'energy_tax_connection_group' => 'getEnergyTaxConnectionGroup',
         'description' => 'getDescription',
         'comment' => 'getComment',
         'switch_type' => 'getSwitchType',
         'contract' => 'getContract',
         'is_residential' => 'getIsResidential',
-        'connection_properties' => 'getConnectionProperties'
+        'connection_properties' => 'getConnectionProperties',
+        'entity_properties' => 'getEntityProperties'
     ];
 
     /**
@@ -262,12 +272,14 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
         $this->container['switch_balance_responsible_party_ean'] = isset($data['switch_balance_responsible_party_ean']) ? $data['switch_balance_responsible_party_ean'] : null;
         $this->container['switch_supplier_ean'] = isset($data['switch_supplier_ean']) ? $data['switch_supplier_ean'] : null;
         $this->container['cluster'] = isset($data['cluster']) ? $data['cluster'] : null;
+        $this->container['energy_tax_connection_group'] = isset($data['energy_tax_connection_group']) ? $data['energy_tax_connection_group'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         $this->container['comment'] = isset($data['comment']) ? $data['comment'] : null;
         $this->container['switch_type'] = isset($data['switch_type']) ? $data['switch_type'] : null;
         $this->container['contract'] = isset($data['contract']) ? $data['contract'] : null;
         $this->container['is_residential'] = isset($data['is_residential']) ? $data['is_residential'] : null;
         $this->container['connection_properties'] = isset($data['connection_properties']) ? $data['connection_properties'] : null;
+        $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
     }
 
     /**
@@ -440,6 +452,30 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
     }
 
     /**
+     * Gets energy_tax_connection_group
+     *
+     * @return string
+     */
+    public function getEnergyTaxConnectionGroup()
+    {
+        return $this->container['energy_tax_connection_group'];
+    }
+
+    /**
+     * Sets energy_tax_connection_group
+     *
+     * @param string $energy_tax_connection_group energy_tax_connection_group
+     *
+     * @return $this
+     */
+    public function setEnergyTaxConnectionGroup($energy_tax_connection_group)
+    {
+        $this->container['energy_tax_connection_group'] = $energy_tax_connection_group;
+
+        return $this;
+    }
+
+    /**
      * Gets description
      *
      * @return string
@@ -588,6 +624,30 @@ class EcedoERPCRMInterfaceApiConnectionPostData implements ModelInterface, Array
     public function setConnectionProperties($connection_properties)
     {
         $this->container['connection_properties'] = $connection_properties;
+
+        return $this;
+    }
+
+    /**
+     * Gets entity_properties
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[]
+     */
+    public function getEntityProperties()
+    {
+        return $this->container['entity_properties'];
+    }
+
+    /**
+     * Sets entity_properties
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[] $entity_properties entity_properties
+     *
+     * @return $this
+     */
+    public function setEntityProperties($entity_properties)
+    {
+        $this->container['entity_properties'] = $entity_properties;
 
         return $this;
     }

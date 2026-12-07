@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiFullPersonPostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiFullPersonPostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -122,55 +122,6 @@ class EcedoERPCRMInterfaceApiFullPersonPostDataTest extends \PHPUnit_Framework_T
      * Test attribute "roles_cc"
      */
     public function testPropertyRolesCc()
-    {
-    }
-
-    /**
-     * Test attribute "gender"
-     */
-    public function testPropertyGender()
-    {
-    }
-
-    /**
-     * Test attribute "initials"
-     */
-    public function testPropertyInitials()
-    {
-    }
-
-    /**
-     * Test attribute "first_name"
-     */
-    public function testPropertyFirstName()
-    {
-    }
-
-    /**
-     * Test attribute "infix"
-     */
-    public function testPropertyInfix()
-    {
-    }
-
-    /**
-     * Test attribute "last_name"
-     */
-    public function testPropertyLastName()
-    {
-    }
-
-    /**
-     * Test attribute "birth_date"
-     */
-    public function testPropertyBirthDate()
-    {
-    }
-
-    /**
-     * Test attribute "title"
-     */
-    public function testPropertyTitle()
     {
     }
 }

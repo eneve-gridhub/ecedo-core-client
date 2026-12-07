@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -77,58 +77,9 @@ class EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostDataTest exte
     }
 
     /**
-     * Test attribute "organization_type"
-     */
-    public function testPropertyOrganizationType()
-    {
-    }
-
-    /**
-     * Test attribute "agreement_date"
-     */
-    public function testPropertyAgreementDate()
-    {
-    }
-
-    /**
-     * Test attribute "month"
-     */
-    public function testPropertyMonth()
-    {
-    }
-
-    /**
-     * Test attribute "connections"
-     */
-    public function testPropertyConnections()
-    {
-    }
-
-    /**
      * Test attribute "do_combine_rows"
      */
     public function testPropertyDoCombineRows()
-    {
-    }
-
-    /**
-     * Test attribute "mandate_id"
-     */
-    public function testPropertyMandateId()
-    {
-    }
-
-    /**
-     * Test attribute "iban_key"
-     */
-    public function testPropertyIbanKey()
-    {
-    }
-
-    /**
-     * Test attribute "birth_day_key"
-     */
-    public function testPropertyBirthDayKey()
     {
     }
 }

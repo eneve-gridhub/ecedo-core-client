@@ -40,34 +40,44 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysOrganizationEventApiTest extends \PHPUnit_Framework_TestCase
+class SysOrganizationEventApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
+    {
+    }
+
+    /**
+     * Test case for sysOrganizationEventGetEnergyApplicationEvents
+     *
+     * Opvragen van EnergyApplication events voor een klant.
+     *
+     */
+    public function testSysOrganizationEventGetEnergyApplicationEvents()
     {
     }
 
@@ -88,6 +98,16 @@ class SysOrganizationEventApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysOrganizationEventGetMeterReadingCollectionEvents()
+    {
+    }
+
+    /**
+     * Test case for sysOrganizationEventGetMoveEvents
+     *
+     * Opvragen van Move events voor een klant.
+     *
+     */
+    public function testSysOrganizationEventGetMoveEvents()
     {
     }
 
@@ -118,6 +138,16 @@ class SysOrganizationEventApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysOrganizationEventGetSwitchEvents()
+    {
+    }
+
+    /**
+     * Test case for sysOrganizationEventGetSwitchOutEvents
+     *
+     * Opvragen van Switch Out (EndOfSupply en MoveOut) events voor een klant.
+     *
+     */
+    public function testSysOrganizationEventGetSwitchOutEvents()
     {
     }
 }

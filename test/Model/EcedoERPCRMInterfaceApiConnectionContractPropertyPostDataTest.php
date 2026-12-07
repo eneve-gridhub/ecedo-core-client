@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiConnectionContractPropertyPostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiConnectionContractPropertyPostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -80,20 +80,6 @@ class EcedoERPCRMInterfaceApiConnectionContractPropertyPostDataTest extends \PHP
      * Test attribute "connection_id"
      */
     public function testPropertyConnectionId()
-    {
-    }
-
-    /**
-     * Test attribute "contract_property_type"
-     */
-    public function testPropertyContractPropertyType()
-    {
-    }
-
-    /**
-     * Test attribute "contract_property_value"
-     */
-    public function testPropertyContractPropertyValue()
     {
     }
 }

@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysFlowsApiTest extends \PHPUnit_Framework_TestCase
+class SysFlowsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -92,9 +92,19 @@ class SysFlowsApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test case for sysFlowsCancelAdvancePaymentInvoiceFlow
+     *
+     * Annuleren van voorschotfactuurflows.
+     *
+     */
+    public function testSysFlowsCancelAdvancePaymentInvoiceFlow()
+    {
+    }
+
+    /**
      * Test case for sysFlowsCancelApplicationFlow
      *
-     * Aanmeldflow beëindigen.
+     * Aanmeldflow beëindigen.
      *
      */
     public function testSysFlowsCancelApplicationFlow()
@@ -124,7 +134,7 @@ class SysFlowsApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysFlowsCancelPurchaseFlow
      *
-     * Productaanschafflow afbreken.
+     * 'Overige facturen' flow afbreken.
      *
      */
     public function testSysFlowsCancelPurchaseFlow()
@@ -134,7 +144,7 @@ class SysFlowsApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysFlowsCancelPurchaseFlowDeposit
      *
-     * Productaanschafflow voor Borg afbreken.
+     * 'Overige facturen' flow voor Borg afbreken.
      *
      */
     public function testSysFlowsCancelPurchaseFlowDeposit()
@@ -144,7 +154,7 @@ class SysFlowsApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysFlowsCancelSwitchOutFlow
      *
-     * Uithuizingsflow afbreken.
+     * Uitswitch flow afbreken.
      *
      */
     public function testSysFlowsCancelSwitchOutFlow()
@@ -162,22 +172,72 @@ class SysFlowsApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
-     * Test case for sysFlowsGetAdvancePaymentInvoicesByStep
+     * Test case for sysFlowsGetAdvancePaymentInvoicesByStepV10
      *
-     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'.
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op..
      *
      */
-    public function testSysFlowsGetAdvancePaymentInvoicesByStep()
+    public function testSysFlowsGetAdvancePaymentInvoicesByStepV10()
     {
     }
 
     /**
-     * Test case for sysFlowsGetSettlementInvoicesByStep
+     * Test case for sysFlowsGetAdvancePaymentInvoicesByStepV11
      *
-     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'.
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op..
      *
      */
-    public function testSysFlowsGetSettlementInvoicesByStep()
+    public function testSysFlowsGetAdvancePaymentInvoicesByStepV11()
+    {
+    }
+
+    /**
+     * Test case for sysFlowsGetProductPurchaseInvoicesByStepV10
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op..
+     *
+     */
+    public function testSysFlowsGetProductPurchaseInvoicesByStepV10()
+    {
+    }
+
+    /**
+     * Test case for sysFlowsGetProductPurchaseInvoicesByStepV11
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op..
+     *
+     */
+    public function testSysFlowsGetProductPurchaseInvoicesByStepV11()
+    {
+    }
+
+    /**
+     * Test case for sysFlowsGetSettlementInvoiceByStepV11
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op..
+     *
+     */
+    public function testSysFlowsGetSettlementInvoiceByStepV11()
+    {
+    }
+
+    /**
+     * Test case for sysFlowsGetSettlementInvoicesByStepV10
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op..
+     *
+     */
+    public function testSysFlowsGetSettlementInvoicesByStepV10()
+    {
+    }
+
+    /**
+     * Test case for sysFlowsProductPurchaseInvoiceFlowModificationFinished
+     *
+     * 'Overige facturen' flow stap 'Wacht op aanpassingen' gereed melden voor {InvoiceId}.
+     *
+     */
+    public function testSysFlowsProductPurchaseInvoiceFlowModificationFinished()
     {
     }
 
@@ -224,7 +284,7 @@ class SysFlowsApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysFlowsStartApplicationFlow
      *
-     * Aanmeldflow starten.
+     * Aanmeldflow starten.
      *
      */
     public function testSysFlowsStartApplicationFlow()

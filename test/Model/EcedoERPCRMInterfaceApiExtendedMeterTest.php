@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiExtendedMeterTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiExtendedMeterTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -136,69 +136,6 @@ class EcedoERPCRMInterfaceApiExtendedMeterTest extends \PHPUnit_Framework_TestCa
      * Test attribute "end_date"
      */
     public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "meter_id"
-     */
-    public function testPropertyMeterId()
-    {
-    }
-
-    /**
-     * Test attribute "meter_type"
-     */
-    public function testPropertyMeterType()
-    {
-    }
-
-    /**
-     * Test attribute "meter_type_localized"
-     */
-    public function testPropertyMeterTypeLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "meter_number"
-     */
-    public function testPropertyMeterNumber()
-    {
-    }
-
-    /**
-     * Test attribute "no_digits"
-     */
-    public function testPropertyNoDigits()
-    {
-    }
-
-    /**
-     * Test attribute "meter_registers_direction_type"
-     */
-    public function testPropertyMeterRegistersDirectionType()
-    {
-    }
-
-    /**
-     * Test attribute "meter_registers_direction_type_localized"
-     */
-    public function testPropertyMeterRegistersDirectionTypeLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "meter_dial_position_order_type"
-     */
-    public function testPropertyMeterDialPositionOrderType()
-    {
-    }
-
-    /**
-     * Test attribute "meter_dial_position_order_type_localized"
-     */
-    public function testPropertyMeterDialPositionOrderTypeLocalized()
     {
     }
 }

@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiMeterReadingTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiMeterReadingTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -185,55 +185,6 @@ class EcedoERPCRMInterfaceApiMeterReadingTest extends \PHPUnit_Framework_TestCas
      * Test attribute "previous_meter_reading_id"
      */
     public function testPropertyPreviousMeterReadingId()
-    {
-    }
-
-    /**
-     * Test attribute "meter_number"
-     */
-    public function testPropertyMeterNumber()
-    {
-    }
-
-    /**
-     * Test attribute "reading_date"
-     */
-    public function testPropertyReadingDate()
-    {
-    }
-
-    /**
-     * Test attribute "odnt1"
-     */
-    public function testPropertyOdnt1()
-    {
-    }
-
-    /**
-     * Test attribute "odnt2"
-     */
-    public function testPropertyOdnt2()
-    {
-    }
-
-    /**
-     * Test attribute "ldnt1"
-     */
-    public function testPropertyLdnt1()
-    {
-    }
-
-    /**
-     * Test attribute "ldnt2"
-     */
-    public function testPropertyLdnt2()
-    {
-    }
-
-    /**
-     * Test attribute "comment"
-     */
-    public function testPropertyComment()
     {
     }
 }

@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiMeeliftContractTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiMeeliftContractTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -87,132 +87,6 @@ class EcedoERPCRMInterfaceApiMeeliftContractTest extends \PHPUnit_Framework_Test
      * Test attribute "energielevering_contract_id"
      */
     public function testPropertyEnergieleveringContractId()
-    {
-    }
-
-    /**
-     * Test attribute "contract_id"
-     */
-    public function testPropertyContractId()
-    {
-    }
-
-    /**
-     * Test attribute "reference"
-     */
-    public function testPropertyReference()
-    {
-    }
-
-    /**
-     * Test attribute "agreement_date"
-     */
-    public function testPropertyAgreementDate()
-    {
-    }
-
-    /**
-     * Test attribute "start_date"
-     */
-    public function testPropertyStartDate()
-    {
-    }
-
-    /**
-     * Test attribute "end_date"
-     */
-    public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "original_end_date"
-     */
-    public function testPropertyOriginalEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_id"
-     */
-    public function testPropertyPropositionId()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_reference"
-     */
-    public function testPropertyPropositionReference()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_description"
-     */
-    public function testPropertyPropositionDescription()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_duration"
-     */
-    public function testPropertyPropositionDuration()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_pricing_type"
-     */
-    public function testPropertyPropositionPricingType()
-    {
-    }
-
-    /**
-     * Test attribute "proposition_pricing_type_localized"
-     */
-    public function testPropertyPropositionPricingTypeLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "status"
-     */
-    public function testPropertyStatus()
-    {
-    }
-
-    /**
-     * Test attribute "status_localized"
-     */
-    public function testPropertyStatusLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "comment"
-     */
-    public function testPropertyComment()
-    {
-    }
-
-    /**
-     * Test attribute "proposal_valid_until"
-     */
-    public function testPropertyProposalValidUntil()
-    {
-    }
-
-    /**
-     * Test attribute "organization_id"
-     */
-    public function testPropertyOrganizationId()
-    {
-    }
-
-    /**
-     * Test attribute "contract_properties"
-     */
-    public function testPropertyContractProperties()
     {
     }
 }

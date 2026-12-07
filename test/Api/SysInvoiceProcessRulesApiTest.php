@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysInvoiceProcessRulesApiTest extends \PHPUnit_Framework_TestCase
+class SysInvoiceProcessRulesApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -92,12 +92,32 @@ class SysInvoiceProcessRulesApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test case for sysInvoiceProcessRulesGetInvoiceProcessRulesVersionOneDotOne
+     *
+     * Vraagt alle factuurblokkades op die bij een organisatie horen..
+     *
+     */
+    public function testSysInvoiceProcessRulesGetInvoiceProcessRulesVersionOneDotOne()
+    {
+    }
+
+    /**
      * Test case for sysInvoiceProcessRulesPostInvoiceProcessRule
      *
      * Voegt een nieuwe factuurblokkade toe bij een organisatie..
      *
      */
     public function testSysInvoiceProcessRulesPostInvoiceProcessRule()
+    {
+    }
+
+    /**
+     * Test case for sysInvoiceProcessRulesPostInvoiceProcessRuleVersionOneDotOne
+     *
+     * Voegt een nieuwe factuurblokkade toe bij een organisatie..
+     *
+     */
+    public function testSysInvoiceProcessRulesPostInvoiceProcessRuleVersionOneDotOne()
     {
     }
 }

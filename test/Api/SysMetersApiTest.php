@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysMetersApiTest extends \PHPUnit_Framework_TestCase
+class SysMetersApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -78,6 +78,16 @@ class SysMetersApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysMetersGet()
+    {
+    }
+
+    /**
+     * Test case for sysMetersGetIncidents
+     *
+     * Opvragen van storingsinformatie voor slimme meters (TS055).
+     *
+     */
+    public function testSysMetersGetIncidents()
     {
     }
 }

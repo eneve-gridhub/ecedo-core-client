@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoGridOperatorTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoGridOperatorTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -164,6 +164,27 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
      * Test attribute "grid_operator_address_city"
      */
     public function testPropertyGridOperatorAddressCity()
+    {
+    }
+
+    /**
+     * Test attribute "grid_operator_phone_number"
+     */
+    public function testPropertyGridOperatorPhoneNumber()
+    {
+    }
+
+    /**
+     * Test attribute "grid_operator_email_address"
+     */
+    public function testPropertyGridOperatorEmailAddress()
+    {
+    }
+
+    /**
+     * Test attribute "grid_operator_website"
+     */
+    public function testPropertyGridOperatorWebsite()
     {
     }
 }

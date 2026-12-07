@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiInvoiceRowSummaryDtoTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiInvoiceRowSummaryDtoTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -80,76 +80,6 @@ class EcedoERPCRMInterfaceApiInvoiceRowSummaryDtoTest extends \PHPUnit_Framework
      * Test attribute "row_description"
      */
     public function testPropertyRowDescription()
-    {
-    }
-
-    /**
-     * Test attribute "row_price_component_type"
-     */
-    public function testPropertyRowPriceComponentType()
-    {
-    }
-
-    /**
-     * Test attribute "row_usage"
-     */
-    public function testPropertyRowUsage()
-    {
-    }
-
-    /**
-     * Test attribute "row_price"
-     */
-    public function testPropertyRowPrice()
-    {
-    }
-
-    /**
-     * Test attribute "row_amount"
-     */
-    public function testPropertyRowAmount()
-    {
-    }
-
-    /**
-     * Test attribute "row_vat_amount"
-     */
-    public function testPropertyRowVatAmount()
-    {
-    }
-
-    /**
-     * Test attribute "row_total_amount"
-     */
-    public function testPropertyRowTotalAmount()
-    {
-    }
-
-    /**
-     * Test attribute "row_vat_percentage"
-     */
-    public function testPropertyRowVatPercentage()
-    {
-    }
-
-    /**
-     * Test attribute "row_price_unit_singular"
-     */
-    public function testPropertyRowPriceUnitSingular()
-    {
-    }
-
-    /**
-     * Test attribute "row_has_factor"
-     */
-    public function testPropertyRowHasFactor()
-    {
-    }
-
-    /**
-     * Test attribute "row_factor"
-     */
-    public function testPropertyRowFactor()
     {
     }
 }

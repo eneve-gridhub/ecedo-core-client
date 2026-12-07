@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiDebtorPostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiDebtorPostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -77,86 +77,9 @@ class EcedoERPCRMInterfaceApiDebtorPostDataTest extends \PHPUnit_Framework_TestC
     }
 
     /**
-     * Test attribute "payment_method"
-     */
-    public function testPropertyPaymentMethod()
-    {
-    }
-
-    /**
-     * Test attribute "payment_term"
-     */
-    public function testPropertyPaymentTerm()
-    {
-    }
-
-    /**
-     * Test attribute "debtor_name"
-     */
-    public function testPropertyDebtorName()
-    {
-    }
-
-    /**
-     * Test attribute "bank_account_type"
-     */
-    public function testPropertyBankAccountType()
-    {
-    }
-
-    /**
-     * Test attribute "bank_account_number"
-     */
-    public function testPropertyBankAccountNumber()
-    {
-    }
-
-    /**
-     * Test attribute "mandate_date"
-     */
-    public function testPropertyMandateDate()
-    {
-    }
-
-    /**
-     * Test attribute "mandate_reference"
-     */
-    public function testPropertyMandateReference()
-    {
-    }
-
-    /**
-     * Test attribute "bic"
-     */
-    public function testPropertyBic()
-    {
-    }
-
-    /**
      * Test attribute "print_advance_payment_invoice"
      */
     public function testPropertyPrintAdvancePaymentInvoice()
-    {
-    }
-
-    /**
-     * Test attribute "preferred_automatic_collection_day"
-     */
-    public function testPropertyPreferredAutomaticCollectionDay()
-    {
-    }
-
-    /**
-     * Test attribute "payment_reference"
-     */
-    public function testPropertyPaymentReference()
-    {
-    }
-
-    /**
-     * Test attribute "preferred_invoice_day"
-     */
-    public function testPropertyPreferredInvoiceDay()
     {
     }
 
@@ -182,23 +105,9 @@ class EcedoERPCRMInterfaceApiDebtorPostDataTest extends \PHPUnit_Framework_TestC
     }
 
     /**
-     * Test attribute "mandate_type"
-     */
-    public function testPropertyMandateType()
-    {
-    }
-
-    /**
      * Test attribute "generate_e_invoice"
      */
     public function testPropertyGenerateEInvoice()
-    {
-    }
-
-    /**
-     * Test attribute "client_reference"
-     */
-    public function testPropertyClientReference()
     {
     }
 }

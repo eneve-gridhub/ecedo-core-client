@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiCertiqDashboardDataPerPeriodTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiCertiqDashboardDataPerPeriodTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -87,76 +87,6 @@ class EcedoERPCRMInterfaceApiCertiqDashboardDataPerPeriodTest extends \PHPUnit_F
      * Test attribute "end_date"
      */
     public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_total_issued"
-     */
-    public function testPropertyCntTotalIssued()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_issued_own_usage"
-     */
-    public function testPropertyCntIssuedOwnUsage()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_used"
-     */
-    public function testPropertyCntUsed()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_expired"
-     */
-    public function testPropertyCntExpired()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_exported"
-     */
-    public function testPropertyCntExported()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_withdrawal_loss"
-     */
-    public function testPropertyCntWithdrawalLoss()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_imported"
-     */
-    public function testPropertyCntImported()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_incoming_transfers"
-     */
-    public function testPropertyCntIncomingTransfers()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_outgoing_transfers"
-     */
-    public function testPropertyCntOutgoingTransfers()
-    {
-    }
-
-    /**
-     * Test attribute "cnt_total_valid"
-     */
-    public function testPropertyCntTotalValid()
     {
     }
 }

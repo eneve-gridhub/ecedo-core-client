@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiBaseContractTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiBaseContractTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -112,13 +112,6 @@ class EcedoERPCRMInterfaceApiBaseContractTest extends \PHPUnit_Framework_TestCas
     }
 
     /**
-     * Test attribute "original_end_date"
-     */
-    public function testPropertyOriginalEndDate()
-    {
-    }
-
-    /**
      * Test attribute "proposition_id"
      */
     public function testPropertyPropositionId()
@@ -161,6 +154,20 @@ class EcedoERPCRMInterfaceApiBaseContractTest extends \PHPUnit_Framework_TestCas
     }
 
     /**
+     * Test attribute "proposition_market_price_source"
+     */
+    public function testPropertyPropositionMarketPriceSource()
+    {
+    }
+
+    /**
+     * Test attribute "proposition_market_price_source_localized"
+     */
+    public function testPropertyPropositionMarketPriceSourceLocalized()
+    {
+    }
+
+    /**
      * Test attribute "status"
      */
     public function testPropertyStatus()
@@ -199,6 +206,20 @@ class EcedoERPCRMInterfaceApiBaseContractTest extends \PHPUnit_Framework_TestCas
      * Test attribute "contract_properties"
      */
     public function testPropertyContractProperties()
+    {
+    }
+
+    /**
+     * Test attribute "entity_properties"
+     */
+    public function testPropertyEntityProperties()
+    {
+    }
+
+    /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
     {
     }
 }

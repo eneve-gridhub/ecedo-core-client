@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiEnergieleveringContractPutData extends EcedoERPCRMInterfaceApiContractPutData 
 {
     const DISCRIMINATOR = null;
 
@@ -58,7 +56,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
       */
     protected static $swaggerTypes = [
         'meelift_proposition_reference' => 'string',
-        'original_end_date' => '\DateTime',
         'start_reason' => 'string',
         'end_reason' => 'string',
         'previous_contract_id' => 'string',
@@ -67,11 +64,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
         'status' => 'string',
         'cancellation_reason' => 'string',
         'contract_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiContractPropertyPostData[]',
-        'start_date' => '\DateTime',
-        'end_date' => '\DateTime',
-        'agreement_date' => '\DateTime',
-        'proposition_reference' => 'string',
-        'comment' => 'string'
+        'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[]'
     ];
 
     /**
@@ -81,7 +74,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
       */
     protected static $swaggerFormats = [
         'meelift_proposition_reference' => null,
-        'original_end_date' => 'date',
         'start_reason' => null,
         'end_reason' => null,
         'previous_contract_id' => 'uuid',
@@ -90,11 +82,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
         'status' => null,
         'cancellation_reason' => null,
         'contract_properties' => null,
-        'start_date' => 'date',
-        'end_date' => 'date',
-        'agreement_date' => 'date',
-        'proposition_reference' => null,
-        'comment' => null
+        'entity_properties' => null
     ];
 
     /**
@@ -104,7 +92,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -114,7 +102,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -125,7 +113,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     protected static $attributeMap = [
         'meelift_proposition_reference' => 'MeeliftPropositionReference',
-        'original_end_date' => 'OriginalEndDate',
         'start_reason' => 'StartReason',
         'end_reason' => 'EndReason',
         'previous_contract_id' => 'PreviousContractId',
@@ -134,11 +121,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
         'status' => 'Status',
         'cancellation_reason' => 'CancellationReason',
         'contract_properties' => 'ContractProperties',
-        'start_date' => 'StartDate',
-        'end_date' => 'EndDate',
-        'agreement_date' => 'AgreementDate',
-        'proposition_reference' => 'PropositionReference',
-        'comment' => 'Comment'
+        'entity_properties' => 'EntityProperties'
     ];
 
     /**
@@ -148,7 +131,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     protected static $setters = [
         'meelift_proposition_reference' => 'setMeeliftPropositionReference',
-        'original_end_date' => 'setOriginalEndDate',
         'start_reason' => 'setStartReason',
         'end_reason' => 'setEndReason',
         'previous_contract_id' => 'setPreviousContractId',
@@ -157,11 +139,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
         'status' => 'setStatus',
         'cancellation_reason' => 'setCancellationReason',
         'contract_properties' => 'setContractProperties',
-        'start_date' => 'setStartDate',
-        'end_date' => 'setEndDate',
-        'agreement_date' => 'setAgreementDate',
-        'proposition_reference' => 'setPropositionReference',
-        'comment' => 'setComment'
+        'entity_properties' => 'setEntityProperties'
     ];
 
     /**
@@ -171,7 +149,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     protected static $getters = [
         'meelift_proposition_reference' => 'getMeeliftPropositionReference',
-        'original_end_date' => 'getOriginalEndDate',
         'start_reason' => 'getStartReason',
         'end_reason' => 'getEndReason',
         'previous_contract_id' => 'getPreviousContractId',
@@ -180,11 +157,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
         'status' => 'getStatus',
         'cancellation_reason' => 'getCancellationReason',
         'contract_properties' => 'getContractProperties',
-        'start_date' => 'getStartDate',
-        'end_date' => 'getEndDate',
-        'agreement_date' => 'getAgreementDate',
-        'proposition_reference' => 'getPropositionReference',
-        'comment' => 'getComment'
+        'entity_properties' => 'getEntityProperties'
     ];
 
     /**
@@ -195,7 +168,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -205,7 +178,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -215,7 +188,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -280,12 +253,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
     }
     
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -295,8 +262,9 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     public function __construct(array $data = null)
     {
+        parent::__construct($data);
+
         $this->container['meelift_proposition_reference'] = isset($data['meelift_proposition_reference']) ? $data['meelift_proposition_reference'] : null;
-        $this->container['original_end_date'] = isset($data['original_end_date']) ? $data['original_end_date'] : null;
         $this->container['start_reason'] = isset($data['start_reason']) ? $data['start_reason'] : null;
         $this->container['end_reason'] = isset($data['end_reason']) ? $data['end_reason'] : null;
         $this->container['previous_contract_id'] = isset($data['previous_contract_id']) ? $data['previous_contract_id'] : null;
@@ -305,11 +273,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
         $this->container['cancellation_reason'] = isset($data['cancellation_reason']) ? $data['cancellation_reason'] : null;
         $this->container['contract_properties'] = isset($data['contract_properties']) ? $data['contract_properties'] : null;
-        $this->container['start_date'] = isset($data['start_date']) ? $data['start_date'] : null;
-        $this->container['end_date'] = isset($data['end_date']) ? $data['end_date'] : null;
-        $this->container['agreement_date'] = isset($data['agreement_date']) ? $data['agreement_date'] : null;
-        $this->container['proposition_reference'] = isset($data['proposition_reference']) ? $data['proposition_reference'] : null;
-        $this->container['comment'] = isset($data['comment']) ? $data['comment'] : null;
+        $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
     }
 
     /**
@@ -319,7 +283,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
+        $invalidProperties = parent::listInvalidProperties();
 
         $allowedValues = $this->getStartReasonAllowableValues();
         if (!is_null($this->container['start_reason']) && !in_array($this->container['start_reason'], $allowedValues, true)) {
@@ -372,30 +336,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
     public function setMeeliftPropositionReference($meelift_proposition_reference)
     {
         $this->container['meelift_proposition_reference'] = $meelift_proposition_reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets original_end_date
-     *
-     * @return \DateTime
-     */
-    public function getOriginalEndDate()
-    {
-        return $this->container['original_end_date'];
-    }
-
-    /**
-     * Sets original_end_date
-     *
-     * @param \DateTime $original_end_date Optionele parameter (default null). Hiermee kan de originele einddatum van een contract worden aangepast. Gebruik dit alleen in zeer specifieke gevallen.
-     *
-     * @return $this
-     */
-    public function setOriginalEndDate($original_end_date)
-    {
-        $this->container['original_end_date'] = $original_end_date;
 
         return $this;
     }
@@ -611,121 +551,25 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPutData implements ModelInte
     }
 
     /**
-     * Gets start_date
+     * Gets entity_properties
      *
-     * @return \DateTime
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[]
      */
-    public function getStartDate()
+    public function getEntityProperties()
     {
-        return $this->container['start_date'];
+        return $this->container['entity_properties'];
     }
 
     /**
-     * Sets start_date
+     * Sets entity_properties
      *
-     * @param \DateTime $start_date Optionele parameter (default null). Hiermee kan de startdatum van een contract worden aangepast. Gebruik dit alleen in zeer specifieke gevallen.
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[] $entity_properties Optionele parameter (default null). Deze lijst kan gebruikt worden om de waarden van generieke kenmerken aan te passen of om bestaande generieke kenmerken weg te halen.
      *
      * @return $this
      */
-    public function setStartDate($start_date)
+    public function setEntityProperties($entity_properties)
     {
-        $this->container['start_date'] = $start_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets end_date
-     *
-     * @return \DateTime
-     */
-    public function getEndDate()
-    {
-        return $this->container['end_date'];
-    }
-
-    /**
-     * Sets end_date
-     *
-     * @param \DateTime $end_date Optionele parameter (default null). Hiermee kan de einddatum van een contract worden aangepast. Gebruik dit alleen in zeer specifieke gevallen.
-     *
-     * @return $this
-     */
-    public function setEndDate($end_date)
-    {
-        $this->container['end_date'] = $end_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets agreement_date
-     *
-     * @return \DateTime
-     */
-    public function getAgreementDate()
-    {
-        return $this->container['agreement_date'];
-    }
-
-    /**
-     * Sets agreement_date
-     *
-     * @param \DateTime $agreement_date Optionele parameter (default null). Hiermee kan de tekendatum van een contract worden aangepast. Gebruik dit alleen in zeer specifieke gevallen.
-     *
-     * @return $this
-     */
-    public function setAgreementDate($agreement_date)
-    {
-        $this->container['agreement_date'] = $agreement_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_reference
-     *
-     * @return string
-     */
-    public function getPropositionReference()
-    {
-        return $this->container['proposition_reference'];
-    }
-
-    /**
-     * Sets proposition_reference
-     *
-     * @param string $proposition_reference Optionele parameter (default null). Hiermee kan de propositie van een contract worden aangepast. Gebruik dit alleen in zeer specifieke gevallen.
-     *
-     * @return $this
-     */
-    public function setPropositionReference($proposition_reference)
-    {
-        $this->container['proposition_reference'] = $proposition_reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets comment
-     *
-     * @return string
-     */
-    public function getComment()
-    {
-        return $this->container['comment'];
-    }
-
-    /**
-     * Sets comment
-     *
-     * @param string $comment Optionele parameter (default null). De bestaande waarde wordt alleen bijgewerkt wanneer de nieuwe waarde niet null is. Geef een lege string mee om de bestaande waarde weg te halen.
-     *
-     * @return $this
-     */
-    public function setComment($comment)
-    {
-        $this->container['comment'] = $comment;
+        $this->container['entity_properties'] = $entity_properties;
 
         return $this;
     }

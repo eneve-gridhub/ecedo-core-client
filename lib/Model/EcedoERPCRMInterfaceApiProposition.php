@@ -42,7 +42,7 @@ use \Swagger\Client\ObjectSerializer;
  */
 class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
 {
-    const DISCRIMINATOR = null;
+    const DISCRIMINATOR = '$type';
 
     /**
       * The original name of the model.
@@ -69,9 +69,12 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
         'product_description_localized' => 'string',
         'proposition_group_id' => 'string',
         'proposition_group' => 'string',
-        'proposition_prices' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiPropositionPrice[]',
+        'is_model_contract' => 'bool',
+        'market_price_source' => 'string',
+        'market_price_source_localized' => 'string',
         'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityProperty[]',
-        'contract_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiContractProperty[]'
+        'contract_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiContractProperty[]',
+        'type' => 'string'
     ];
 
     /**
@@ -92,9 +95,12 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
         'product_description_localized' => null,
         'proposition_group_id' => null,
         'proposition_group' => null,
-        'proposition_prices' => null,
+        'is_model_contract' => null,
+        'market_price_source' => null,
+        'market_price_source_localized' => null,
         'entity_properties' => null,
-        'contract_properties' => null
+        'contract_properties' => null,
+        'type' => null
     ];
 
     /**
@@ -136,9 +142,12 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
         'product_description_localized' => 'ProductDescriptionLocalized',
         'proposition_group_id' => 'PropositionGroupId',
         'proposition_group' => 'PropositionGroup',
-        'proposition_prices' => 'PropositionPrices',
+        'is_model_contract' => 'IsModelContract',
+        'market_price_source' => 'MarketPriceSource',
+        'market_price_source_localized' => 'MarketPriceSourceLocalized',
         'entity_properties' => 'EntityProperties',
-        'contract_properties' => 'ContractProperties'
+        'contract_properties' => 'ContractProperties',
+        'type' => '$type'
     ];
 
     /**
@@ -159,9 +168,12 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
         'product_description_localized' => 'setProductDescriptionLocalized',
         'proposition_group_id' => 'setPropositionGroupId',
         'proposition_group' => 'setPropositionGroup',
-        'proposition_prices' => 'setPropositionPrices',
+        'is_model_contract' => 'setIsModelContract',
+        'market_price_source' => 'setMarketPriceSource',
+        'market_price_source_localized' => 'setMarketPriceSourceLocalized',
         'entity_properties' => 'setEntityProperties',
-        'contract_properties' => 'setContractProperties'
+        'contract_properties' => 'setContractProperties',
+        'type' => 'setType'
     ];
 
     /**
@@ -182,9 +194,12 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
         'product_description_localized' => 'getProductDescriptionLocalized',
         'proposition_group_id' => 'getPropositionGroupId',
         'proposition_group' => 'getPropositionGroup',
-        'proposition_prices' => 'getPropositionPrices',
+        'is_model_contract' => 'getIsModelContract',
+        'market_price_source' => 'getMarketPriceSource',
+        'market_price_source_localized' => 'getMarketPriceSourceLocalized',
         'entity_properties' => 'getEntityProperties',
-        'contract_properties' => 'getContractProperties'
+        'contract_properties' => 'getContractProperties',
+        'type' => 'getType'
     ];
 
     /**
@@ -228,8 +243,49 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
         return self::$swaggerModelName;
     }
 
+    const MARKET_PRICE_SOURCE_APX_DAY_AHEAD_HOUR = 'ApxDayAheadHour';
+    const MARKET_PRICE_SOURCE_TTF_DAY_AHEAD_DAY = 'TtfDayAheadDay';
+    const MARKET_PRICE_SOURCE_MEAN_APX_DAY = 'MeanApxDay';
+    const MARKET_PRICE_SOURCE_MEAN_APX_MONTH = 'MeanApxMonth';
+    const MARKET_PRICE_SOURCE_MEAN_TTF_DAY = 'MeanTtfDay';
+    const MARKET_PRICE_SOURCE_MEAN_TTF_MONTH = 'MeanTtfMonth';
+    const MARKET_PRICE_SOURCE_MEAN_APX_YEAR = 'MeanApxYear';
+    const MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_YEAR = 'UnweightedMeanApxYear';
+    const MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_MONTH = 'UnweightedMeanApxMonth';
+    const MARKET_PRICE_SOURCE_IMBALANCE_TAKE_FROM_SYSTEM = 'ImbalanceTakeFromSystem';
+    const MARKET_PRICE_SOURCE_IMBALANCE_FEED_INTO_SYSTEM = 'ImbalanceFeedIntoSystem';
+    const MARKET_PRICE_SOURCE_RECONCILIATION_PEAK = 'ReconciliationPeak';
+    const MARKET_PRICE_SOURCE_RECONCILIATION_OFF_PEAK = 'ReconciliationOffPeak';
+    const MARKET_PRICE_SOURCE_APX_DAY_AHEAD_QUARTER = 'ApxDayAheadQuarter';
+    const MARKET_PRICE_SOURCE_NONE = 'None';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getMarketPriceSourceAllowableValues()
+    {
+        return [
+            self::MARKET_PRICE_SOURCE_APX_DAY_AHEAD_HOUR,
+            self::MARKET_PRICE_SOURCE_TTF_DAY_AHEAD_DAY,
+            self::MARKET_PRICE_SOURCE_MEAN_APX_DAY,
+            self::MARKET_PRICE_SOURCE_MEAN_APX_MONTH,
+            self::MARKET_PRICE_SOURCE_MEAN_TTF_DAY,
+            self::MARKET_PRICE_SOURCE_MEAN_TTF_MONTH,
+            self::MARKET_PRICE_SOURCE_MEAN_APX_YEAR,
+            self::MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_YEAR,
+            self::MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_MONTH,
+            self::MARKET_PRICE_SOURCE_IMBALANCE_TAKE_FROM_SYSTEM,
+            self::MARKET_PRICE_SOURCE_IMBALANCE_FEED_INTO_SYSTEM,
+            self::MARKET_PRICE_SOURCE_RECONCILIATION_PEAK,
+            self::MARKET_PRICE_SOURCE_RECONCILIATION_OFF_PEAK,
+            self::MARKET_PRICE_SOURCE_APX_DAY_AHEAD_QUARTER,
+            self::MARKET_PRICE_SOURCE_NONE,
+        ];
+    }
     
 
     /**
@@ -259,9 +315,16 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
         $this->container['product_description_localized'] = isset($data['product_description_localized']) ? $data['product_description_localized'] : null;
         $this->container['proposition_group_id'] = isset($data['proposition_group_id']) ? $data['proposition_group_id'] : null;
         $this->container['proposition_group'] = isset($data['proposition_group']) ? $data['proposition_group'] : null;
-        $this->container['proposition_prices'] = isset($data['proposition_prices']) ? $data['proposition_prices'] : null;
+        $this->container['is_model_contract'] = isset($data['is_model_contract']) ? $data['is_model_contract'] : null;
+        $this->container['market_price_source'] = isset($data['market_price_source']) ? $data['market_price_source'] : null;
+        $this->container['market_price_source_localized'] = isset($data['market_price_source_localized']) ? $data['market_price_source_localized'] : null;
         $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
         $this->container['contract_properties'] = isset($data['contract_properties']) ? $data['contract_properties'] : null;
+        $this->container['type'] = isset($data['type']) ? $data['type'] : null;
+
+        // Initialize discriminator property with the model name.
+        $discriminator = array_search('$type', self::$attributeMap, true);
+        $this->container[$discriminator] = static::$swaggerModelName;
     }
 
     /**
@@ -272,6 +335,14 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getMarketPriceSourceAllowableValues();
+        if (!is_null($this->container['market_price_source']) && !in_array($this->container['market_price_source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'market_price_source', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -577,25 +648,82 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
     }
 
     /**
-     * Gets proposition_prices
+     * Gets is_model_contract
      *
-     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiPropositionPrice[]
+     * @return bool
      */
-    public function getPropositionPrices()
+    public function getIsModelContract()
     {
-        return $this->container['proposition_prices'];
+        return $this->container['is_model_contract'];
     }
 
     /**
-     * Sets proposition_prices
+     * Sets is_model_contract
      *
-     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiPropositionPrice[] $proposition_prices proposition_prices
+     * @param bool $is_model_contract is_model_contract
      *
      * @return $this
      */
-    public function setPropositionPrices($proposition_prices)
+    public function setIsModelContract($is_model_contract)
     {
-        $this->container['proposition_prices'] = $proposition_prices;
+        $this->container['is_model_contract'] = $is_model_contract;
+
+        return $this;
+    }
+
+    /**
+     * Gets market_price_source
+     *
+     * @return string
+     */
+    public function getMarketPriceSource()
+    {
+        return $this->container['market_price_source'];
+    }
+
+    /**
+     * Sets market_price_source
+     *
+     * @param string $market_price_source market_price_source
+     *
+     * @return $this
+     */
+    public function setMarketPriceSource($market_price_source)
+    {
+        $allowedValues = $this->getMarketPriceSourceAllowableValues();
+        if (!is_null($market_price_source) && !in_array($market_price_source, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'market_price_source', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['market_price_source'] = $market_price_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets market_price_source_localized
+     *
+     * @return string
+     */
+    public function getMarketPriceSourceLocalized()
+    {
+        return $this->container['market_price_source_localized'];
+    }
+
+    /**
+     * Sets market_price_source_localized
+     *
+     * @param string $market_price_source_localized market_price_source_localized
+     *
+     * @return $this
+     */
+    public function setMarketPriceSourceLocalized($market_price_source_localized)
+    {
+        $this->container['market_price_source_localized'] = $market_price_source_localized;
 
         return $this;
     }
@@ -644,6 +772,30 @@ class EcedoERPCRMInterfaceApiProposition implements ModelInterface, ArrayAccess
     public function setContractProperties($contract_properties)
     {
         $this->container['contract_properties'] = $contract_properties;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->container['type'] = $type;
 
         return $this;
     }

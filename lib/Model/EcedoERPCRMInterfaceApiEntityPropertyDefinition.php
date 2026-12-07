@@ -64,7 +64,8 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
         'property_description' => 'string',
         'value_type' => 'string',
         'list_of_values' => 'string[]',
-        'required' => 'bool'
+        'required' => 'bool',
+        'default_value' => 'string'
     ];
 
     /**
@@ -80,7 +81,8 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
         'property_description' => null,
         'value_type' => null,
         'list_of_values' => null,
-        'required' => null
+        'required' => null,
+        'default_value' => null
     ];
 
     /**
@@ -117,7 +119,8 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
         'property_description' => 'PropertyDescription',
         'value_type' => 'ValueType',
         'list_of_values' => 'ListOfValues',
-        'required' => 'Required'
+        'required' => 'Required',
+        'default_value' => 'DefaultValue'
     ];
 
     /**
@@ -133,7 +136,8 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
         'property_description' => 'setPropertyDescription',
         'value_type' => 'setValueType',
         'list_of_values' => 'setListOfValues',
-        'required' => 'setRequired'
+        'required' => 'setRequired',
+        'default_value' => 'setDefaultValue'
     ];
 
     /**
@@ -149,7 +153,8 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
         'property_description' => 'getPropertyDescription',
         'value_type' => 'getValueType',
         'list_of_values' => 'getListOfValues',
-        'required' => 'getRequired'
+        'required' => 'getRequired',
+        'default_value' => 'getDefaultValue'
     ];
 
     /**
@@ -198,12 +203,19 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
     const ENTITY_TYPE_MEANS_OF_PRODUCTION_CONNECTION = 'MeansOfProductionConnection';
     const ENTITY_TYPE_PROPOSITION = 'Proposition';
     const ENTITY_TYPE_INVOICE = 'Invoice';
+    const ENTITY_TYPE_RESELLER = 'Reseller';
+    const ENTITY_TYPE_BILLING_ITEM_GROUP = 'BillingItemGroup';
+    const ENTITY_TYPE_SMART_DEVICE = 'SmartDevice';
+    const ENTITY_TYPE_ORGANIZATION = 'Organization';
+    const ENTITY_TYPE_CONNECTION = 'Connection';
+    const ENTITY_TYPE_CONTRACT = 'Contract';
     const VALUE_TYPE_ENUM = 'Enum';
     const VALUE_TYPE_STRING = 'String';
     const VALUE_TYPE_INT = 'Int';
     const VALUE_TYPE_BOOL = 'Bool';
     const VALUE_TYPE_DATE_TIME = 'DateTime';
     const VALUE_TYPE_DECIMAL = 'Decimal';
+    const VALUE_TYPE_IMAGE = 'Image';
     
 
     
@@ -220,6 +232,12 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
             self::ENTITY_TYPE_MEANS_OF_PRODUCTION_CONNECTION,
             self::ENTITY_TYPE_PROPOSITION,
             self::ENTITY_TYPE_INVOICE,
+            self::ENTITY_TYPE_RESELLER,
+            self::ENTITY_TYPE_BILLING_ITEM_GROUP,
+            self::ENTITY_TYPE_SMART_DEVICE,
+            self::ENTITY_TYPE_ORGANIZATION,
+            self::ENTITY_TYPE_CONNECTION,
+            self::ENTITY_TYPE_CONTRACT,
         ];
     }
     
@@ -237,6 +255,7 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
             self::VALUE_TYPE_BOOL,
             self::VALUE_TYPE_DATE_TIME,
             self::VALUE_TYPE_DECIMAL,
+            self::VALUE_TYPE_IMAGE,
         ];
     }
     
@@ -264,6 +283,7 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
         $this->container['value_type'] = isset($data['value_type']) ? $data['value_type'] : null;
         $this->container['list_of_values'] = isset($data['list_of_values']) ? $data['list_of_values'] : null;
         $this->container['required'] = isset($data['required']) ? $data['required'] : null;
+        $this->container['default_value'] = isset($data['default_value']) ? $data['default_value'] : null;
     }
 
     /**
@@ -512,6 +532,30 @@ class EcedoERPCRMInterfaceApiEntityPropertyDefinition implements ModelInterface,
     public function setRequired($required)
     {
         $this->container['required'] = $required;
+
+        return $this;
+    }
+
+    /**
+     * Gets default_value
+     *
+     * @return string
+     */
+    public function getDefaultValue()
+    {
+        return $this->container['default_value'];
+    }
+
+    /**
+     * Sets default_value
+     *
+     * @param string $default_value default_value
+     *
+     * @return $this
+     */
+    public function setDefaultValue($default_value)
+    {
+        $this->container['default_value'] = $default_value;
 
         return $this;
     }
