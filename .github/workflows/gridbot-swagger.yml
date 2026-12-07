@@ -61,6 +61,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           path: repo
+          persist-credentials: true # Required to push the generated branch and delete the temporary spec ref
 
       - name: Check out Gridbot (rules and runner script)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
