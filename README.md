@@ -20,11 +20,11 @@ To install the bindings via [Composer](http://getcomposer.org/), add the followi
   "repositories": [
     {
       "type": "git",
-      "url": "https://github.com//.git"
+      "url": "https://github.com/GIT_USER_ID/GIT_REPO_ID.git"
     }
   ],
   "require": {
-    "/": "*@dev"
+    "GIT_USER_ID/GIT_REPO_ID": "*@dev"
   }
 }
 ```
@@ -48,6 +48,8 @@ composer install
 ./vendor/bin/phpunit
 ```
 
+**Note:** Running tests requires PHP 7.2 or later, while the runtime library supports PHP 5.5 and later.
+
 ## Getting Started
 
 Please follow the [installation procedure](#installation--usage) and then run the following:
@@ -56,24 +58,30 @@ Please follow the [installation procedure](#installation--usage) and then run th
 <?php
 require_once(__DIR__ . '/vendor/autoload.php');
 
-// Configure HTTP basic authorization: basic
-$config = Swagger\Client\Configuration::getDefaultConfiguration()
-    ->setUsername('YOUR_USERNAME')
-    ->setPassword('YOUR_PASSWORD');
+// Configure API key authorization: Authorization
+$config = Swagger\Client\Configuration::getDefaultConfiguration()->setApiKey('Authorization', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Swagger\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Authorization', 'Bearer');
+// Configure API key authorization: Ocp-Apim-Subscription-Key
+$config = Swagger\Client\Configuration::getDefaultConfiguration()->setApiKey('Ocp-Apim-Subscription-Key', 'YOUR_API_KEY');
+// Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+// $config = Swagger\Client\Configuration::getDefaultConfiguration()->setApiKeyPrefix('Ocp-Apim-Subscription-Key', 'Bearer');
 
-$apiInstance = new Swagger\Client\Api\SysAPIProcessLogsApi(
+$apiInstance = new Swagger\Client\Api\SysAdvancePaymentsApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
     new GuzzleHttp\Client(),
     $config
 );
-$api_process_log = new \Swagger\Client\Model\EcedoERPCRMInterfaceApiAPIProcessLogPostData(); // \Swagger\Client\Model\EcedoERPCRMInterfaceApiAPIProcessLogPostData | 
+$organization_id = "organization_id_example"; // string | Guid van de klant (Organization)
+$advance_payment_id = "advance_payment_id_example"; // string | Guid van het voorschot (AdvancePayment)
+$reactivate_previous_advance_payment = true; // bool | Geeft aan of het voorgaande voorschot opnieuw geactiveerd moet worden (alleen voorgesteld voorschot)
 
 try {
-    $result = $apiInstance->sysAPIProcessLogsPost($api_process_log);
+    $result = $apiInstance->sysAdvancePaymentsDelete($organization_id, $advance_payment_id, $reactivate_previous_advance_payment);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling SysAPIProcessLogsApi->sysAPIProcessLogsPost: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling SysAdvancePaymentsApi->sysAdvancePaymentsDelete: ', $e->getMessage(), PHP_EOL;
 }
 
 ?>
@@ -81,20 +89,32 @@ try {
 
 ## Documentation for API Endpoints
 
-All URIs are relative to *https://test.ecedo.com*
+All URIs are relative to *https://easyenergy.ecedo.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
-*SysAPIProcessLogsApi* | [**sysAPIProcessLogsPost**](docs/Api/SysAPIProcessLogsApi.md#sysapiprocesslogspost) | **POST** /sysapi/v1.0/processlogs | Algemene wijziging insturen
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsDelete**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsdelete) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{advancePaymentId} | Voorschot verwijderen
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetAgreedAmountSupported**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetagreedamountsupported) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{clusterReference}/agreedamountsupported | Opvragen of het is toegestaan om een afgesproken voorschot bedrag in te stellen
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetByAdvancePaymentId**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetbyadvancepaymentid) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{advancePaymentId} | Haal specifiek voorschot op
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetByOrganizationId**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetbyorganizationid) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments | Haal voorschotten van een specifieke klant op
+*SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMinimumMonth**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetminimummonth) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{clusterReference}/minimummonth | Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden
+*SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMinimumMonth_0**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetminimummonth_0) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/minimummonth | Haal de eerste maand op waarvoor een voorschot aangemaakt kan worden
+*SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMostRecent**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetmostrecent) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{clusterReference}/mostrecent | Haal het meest recente voorschot op
+*SysAdvancePaymentsApi* | [**sysAdvancePaymentsGetMostRecent_0**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsgetmostrecent_0) | **GET** /sysapi/v1.0/organizations/{organizationId}/advancepayments/mostrecent | Haal het meest recente voorschot op
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsPost**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentspost) | **POST** /sysapi/v1.0/organizations/{organizationId}/advancepayments | Nieuw voorschot aanmaken
 *SysAdvancePaymentsApi* | [**sysAdvancePaymentsPut**](docs/Api/SysAdvancePaymentsApi.md#sysadvancepaymentsput) | **PUT** /sysapi/v1.0/organizations/{organizationId}/advancepayments/{advancePaymentId} | Voorschot wijzigen
 *SysAnnualStandardUsagesApi* | [**sysAnnualStandardUsagesDeleteExpectedAnnualStandardUsage**](docs/Api/SysAnnualStandardUsagesApi.md#sysannualstandardusagesdeleteexpectedannualstandardusage) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/expectedannualstandardusages | Verwijderen verwacht jaarverbruik
+*SysAnnualStandardUsagesApi* | [**sysAnnualStandardUsagesGetAnnualStandardUsages**](docs/Api/SysAnnualStandardUsagesApi.md#sysannualstandardusagesgetannualstandardusages) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/annualstandardusages | Opvragen standaard jaarverbruiken.
+*SysAnnualStandardUsagesApi* | [**sysAnnualStandardUsagesPostAnnualStandardUsage**](docs/Api/SysAnnualStandardUsagesApi.md#sysannualstandardusagespostannualstandardusage) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/profiledannualstandardusage | Bepaling geprofileerd standaard jaarverbruik. Voor bekende organisaties.
+*SysAnnualStandardUsagesApi* | [**sysAnnualStandardUsagesPostAnnualStandardUsageElectricity**](docs/Api/SysAnnualStandardUsagesApi.md#sysannualstandardusagespostannualstandardusageelectricity) | **POST** /sysapi/v1.0/profiledannualstandardusage/electricity | Bepaling geprofileerd standaard jaarverbruik voor elektriciteit. Voor onbekende organisaties.
+*SysAnnualStandardUsagesApi* | [**sysAnnualStandardUsagesPostAnnualStandardUsageGas**](docs/Api/SysAnnualStandardUsagesApi.md#sysannualstandardusagespostannualstandardusagegas) | **POST** /sysapi/v1.0/profiledannualstandardusage/gas | Bepaling geprofileerd standaard jaarverbruik voor gas. Voor onbekende organisaties.
 *SysAnnualStandardUsagesApi* | [**sysAnnualStandardUsagesPostExpectedAnnualStandardUsage**](docs/Api/SysAnnualStandardUsagesApi.md#sysannualstandardusagespostexpectedannualstandardusage) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/expectedannualstandardusages | Aanpassen verwacht jaarverbruik
 *SysAnnualStandardUsagesApi* | [**sysAnnualStandardUsagesSetActiveAnnualStandardUsageType**](docs/Api/SysAnnualStandardUsagesApi.md#sysannualstandardusagessetactiveannualstandardusagetype) | **PUT** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/annualstandardusages/setactiveannualstandardusagetype | Aanpassen actief verbruikstype
+*SysBillingItemGroupsApi* | [**sysBillingItemGroupsDelete**](docs/Api/SysBillingItemGroupsApi.md#sysbillingitemgroupsdelete) | **DELETE** /sysapi/v1.0/billingitemgroups/{billingItemGroupId} | Verwijdert een factuuritemgroep
+*SysBillingItemGroupsApi* | [**sysBillingItemGroupsGet**](docs/Api/SysBillingItemGroupsApi.md#sysbillingitemgroupsget) | **GET** /sysapi/v1.1/billingitemgroups | Haalt factuuritemgroepen op
+*SysBillingItemGroupsApi* | [**sysBillingItemGroupsPost**](docs/Api/SysBillingItemGroupsApi.md#sysbillingitemgroupspost) | **POST** /sysapi/v1.0/billingitemgroups | Maak een factuuritemgroep aan
+*SysBillingItemGroupsApi* | [**sysBillingItemGroupsPutActiveBillingItemGroup**](docs/Api/SysBillingItemGroupsApi.md#sysbillingitemgroupsputactivebillingitemgroup) | **PUT** /sysapi/v1.0/billingitemgroups/{billingItemGroupId}/active | Wijzigt een actieve factuuritemgroep
+*SysBillingItemGroupsApi* | [**sysBillingItemGroupsPutBillingItemGroup**](docs/Api/SysBillingItemGroupsApi.md#sysbillingitemgroupsputbillingitemgroup) | **PUT** /sysapi/v1.0/billingitemgroups/{billingItemGroupId} | Wijzigt een factuuritemgroep
 *SysBillingItemsApi* | [**sysBillingItemsActivate**](docs/Api/SysBillingItemsApi.md#sysbillingitemsactivate) | **POST** /sysapi/v1.0/organizations/{organizationId}/billingitems/{billingItemId}/activate | Markeer factuuritem als geactiveerd
 *SysBillingItemsApi* | [**sysBillingItemsCancel**](docs/Api/SysBillingItemsApi.md#sysbillingitemscancel) | **POST** /sysapi/v1.0/organizations/{organizationId}/billingitems/{billingItemId}/cancel | Markeer factuuritem als gedeactiveerd
 *SysBillingItemsApi* | [**sysBillingItemsDelete**](docs/Api/SysBillingItemsApi.md#sysbillingitemsdelete) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/billingitems/{billingItemId} | Markeer factuuritem als verwijderd
@@ -106,25 +126,38 @@ Class | Method | HTTP request | Description
 *SysCertiQApi* | [**sysCertiQGetCurrentCertiQReport**](docs/Api/SysCertiQApi.md#syscertiqgetcurrentcertiqreport) | **GET** /sysapi/v1.0/certiq/report | Geeft het actuele CertiQ rapport
 *SysCertiQApi* | [**sysCertiQGetMeansOfProductionCertiqDashboardData**](docs/Api/SysCertiQApi.md#syscertiqgetmeansofproductioncertiqdashboarddata) | **GET** /sysapi/v1.0/organizations/{organizationId}/certiqstatistics | Verkrijg certificaat statistieken
 *SysCertiQApi* | [**sysCertiQGetMeansOfProductionCertiqTransactions**](docs/Api/SysCertiQApi.md#syscertiqgetmeansofproductioncertiqtransactions) | **GET** /sysapi/v1.0/organizations/{organizationId}/meansofproductions/{meansOfProductionId}/certiqtransactions | Verkrijg transacties per periode en CertiqEAN
-*SysClientMandateApi* | [**sysClientMandatePost**](docs/Api/SysClientMandateApi.md#sysclientmandatepost) | **POST** /sysapi/v1.0/clientmandate | ClientMandate opslaan
+*SysCertificatesApi* | [**sysCertificatesDeleteCertificate**](docs/Api/SysCertificatesApi.md#syscertificatesdeletecertificate) | **DELETE** /sysapi/v1.0/certificates/{certificateId} | Verwijdert een certificaat.
+*SysCertificatesApi* | [**sysCertificatesGetCertificates**](docs/Api/SysCertificatesApi.md#syscertificatesgetcertificates) | **GET** /sysapi/v1.0/certificates/{certificateGroup}/{certificateType} | Haal alle certificaten op die voldoen aan de gegeven parameters.
+*SysCertificatesApi* | [**sysCertificatesPostPrivateCertificate**](docs/Api/SysCertificatesApi.md#syscertificatespostprivatecertificate) | **POST** /sysapi/v1.0/certificates/private | Voeg een nieuw privaat certificaat toe.
+*SysCertificatesApi* | [**sysCertificatesPostPublicCertificate**](docs/Api/SysCertificatesApi.md#syscertificatespostpubliccertificate) | **POST** /sysapi/v1.0/certificates/public | Voeg een nieuw publiek certificaat toe.
+*SysClickDealApi* | [**sysClickDealPost**](docs/Api/SysClickDealApi.md#sysclickdealpost) | **POST** /sysapi/v1.0/deals/click | Register a click deal.
 *SysCommandsApi* | [**sysCommandsSendCommand**](docs/Api/SysCommandsApi.md#syscommandssendcommand) | **POST** /sysapi/v1.0/sendCommand | 
+*SysCompanyLabelsApi* | [**sysCompanyLabelsGet**](docs/Api/SysCompanyLabelsApi.md#syscompanylabelsget) | **GET** /sysapi/v1.0/companylabels | Get all company labels
 *SysConnectionGroupApi* | [**sysConnectionGroupGet**](docs/Api/SysConnectionGroupApi.md#sysconnectiongroupget) | **GET** /sysapi/v1.0/organizations/{organizationId}/connectiongroups | 
 *SysConnectionGroupApi* | [**sysConnectionGroupPost**](docs/Api/SysConnectionGroupApi.md#sysconnectiongrouppost) | **POST** /sysapi/v1.0/organizations/{organizationId}/connectiongroups | 
 *SysConnectionGroupApi* | [**sysConnectionGroupPutClusterContractChange**](docs/Api/SysConnectionGroupApi.md#sysconnectiongroupputclustercontractchange) | **POST** /sysapi/v1.0/organizations/{organizationId}/connectiongroups/{clusterReference}/ClusterContractChange | 
+*SysConnectionUsagesApi* | [**sysConnectionUsagesDeleteConnectionUsage**](docs/Api/SysConnectionUsagesApi.md#sysconnectionusagesdeleteconnectionusage) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionUsageGroups/{connectionUsageGroupId}/connectionUsage/{connectionUsageId} | Verwijder een ConnectionUsage
+*SysConnectionUsagesApi* | [**sysConnectionUsagesDeleteConnectionUsageGroup**](docs/Api/SysConnectionUsagesApi.md#sysconnectionusagesdeleteconnectionusagegroup) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionUsageGroups/{connectionUsageGroupId} | Verwijder een ConnectionUsageGroup
+*SysConnectionUsagesApi* | [**sysConnectionUsagesGetConnectionUsageGroup**](docs/Api/SysConnectionUsagesApi.md#sysconnectionusagesgetconnectionusagegroup) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionUsageGroups | Haal de ConnectionUsageGroups van een specifieke aansluiting op
+*SysConnectionUsagesApi* | [**sysConnectionUsagesGetConnectionUsages**](docs/Api/SysConnectionUsagesApi.md#sysconnectionusagesgetconnectionusages) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionUsageGroups/{connectionUsageGroupId}/connectionUsage | Haal de ConnectionUsages van een specifieke ConnectionUsageGroup op
+*SysConnectionUsagesApi* | [**sysConnectionUsagesPatchConnectionUsageGroup**](docs/Api/SysConnectionUsagesApi.md#sysconnectionusagespatchconnectionusagegroup) | **PUT** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionUsageGroups/{connectionUsageGroupId} | Wijzig een ConnectionUsageGroup
+*SysConnectionUsagesApi* | [**sysConnectionUsagesPostConnectionUsage**](docs/Api/SysConnectionUsagesApi.md#sysconnectionusagespostconnectionusage) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionUsageGroups/{connectionUsageGroupId}/connectionUsage | Nieuwe ConnectionUsage aanmaken
+*SysConnectionUsagesApi* | [**sysConnectionUsagesPostConnectionUsageGroup**](docs/Api/SysConnectionUsagesApi.md#sysconnectionusagespostconnectionusagegroup) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionUsageGroups | Nieuwe ConnectionUsageGroup aanmaken
 *SysConnectionsApi* | [**sysConnectionsCancel**](docs/Api/SysConnectionsApi.md#sysconnectionscancel) | **PUT** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/status/cancel | De status van de aansluiting op &#39;Aanmelding afgebroken&#39; zetten
 *SysConnectionsApi* | [**sysConnectionsChangeAllocationMethod**](docs/Api/SysConnectionsApi.md#sysconnectionschangeallocationmethod) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/changeallocationmethod | Wijzig allocatiemethode
 *SysConnectionsApi* | [**sysConnectionsConnectionProperties**](docs/Api/SysConnectionsApi.md#sysconnectionsconnectionproperties) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectionproperties | Wijzig aansluitinggegevens
 *SysConnectionsApi* | [**sysConnectionsGetByConnectionId**](docs/Api/SysConnectionsApi.md#sysconnectionsgetbyconnectionid) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId} | Haal specifieke aansluiting op
 *SysConnectionsApi* | [**sysConnectionsGetByOrganizationId**](docs/Api/SysConnectionsApi.md#sysconnectionsgetbyorganizationid) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections | Haal aansluitingen van een specifieke klant op
+*SysConnectionsApi* | [**sysConnectionsGetSwitchPeriodsForConnection**](docs/Api/SysConnectionsApi.md#sysconnectionsgetswitchperiodsforconnection) | **GET** /sysapi/v1.0/connections/{connectionId}/switchperiods | Haal switchperiodes op voor specifieke aansluiting
 *SysConnectionsApi* | [**sysConnectionsHasContractInPeriod**](docs/Api/SysConnectionsApi.md#sysconnectionshascontractinperiod) | **GET** /sysapi/v1.0/connections/{ean}/hascontractinperiod | Controleer of EAN in gevraagde periode reeds een contract heeft
 *SysConnectionsApi* | [**sysConnectionsPost**](docs/Api/SysConnectionsApi.md#sysconnectionspost) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections | Nieuwe aansluiting(en) aanmaken
 *SysConnectionsApi* | [**sysConnectionsPut**](docs/Api/SysConnectionsApi.md#sysconnectionsput) | **PUT** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId} | Wijzig een specifiek aansluiting
 *SysConnectionsApi* | [**sysConnectionsReset**](docs/Api/SysConnectionsApi.md#sysconnectionsreset) | **PUT** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/status/reset | De status van de aansluiting terugzetten naar de vorige status
-*SysConnectionsApi* | [**sysConnectionsUpdateMeteringPoint**](docs/Api/SysConnectionsApi.md#sysconnectionsupdatemeteringpoint) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meteringpoint | Aansluiting bijwerken met EDSN gegevens
 *SysConnectionsMoveApi* | [**sysConnectionsMoveMove**](docs/Api/SysConnectionsMoveApi.md#sysconnectionsmovemove) | **POST** /sysapi/v1.0/organizations/{organizationId}/moveconnections | Verhuisflow starten
 *SysContractPricesApi* | [**sysContractPricesGet**](docs/Api/SysContractPricesApi.md#syscontractpricesget) | **GET** /sysapi/v1.0/organizations/{organizationId}/contracts/{contractId}/prices | Opvragen contract prijzen
 *SysContractPricesApi* | [**sysContractPricesPost**](docs/Api/SysContractPricesApi.md#syscontractpricespost) | **POST** /sysapi/v1.0/organizations/{organizationId}/contracts/{contractId}/prices | Toevoegen contract prijzen
-*SysContractsApi* | [**sysContractsCreateOnbalansFlexContract**](docs/Api/SysContractsApi.md#syscontractscreateonbalansflexcontract) | **POST** /sysapi/v1.0/organizations/{organizationId}/onbalansflexcontracts | Toevoegen van een onbalansflex contract
+*SysContractPricesApi* | [**sysContractPricesPostV11**](docs/Api/SysContractPricesApi.md#syscontractpricespostv11) | **POST** /sysapi/v1.1/organizations/{organizationId}/contracts/{contractId}/prices | Toevoegen (of wijzigen) van contractprijzen
+*SysContractsApi* | [**sysContractsCreateOnbalansFlexContract**](docs/Api/SysContractsApi.md#syscontractscreateonbalansflexcontract) | **POST** /sysapi/v1.0/organizations/{organizationId}/onbalansflexcontracts | Toevoegen van een SmartDevice met onbalansflex contract
 *SysContractsApi* | [**sysContractsDeleteContract**](docs/Api/SysContractsApi.md#syscontractsdeletecontract) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/contracts/{contractId} | Verwijderen van een contract
 *SysContractsApi* | [**sysContractsDeleteContractProperties**](docs/Api/SysContractsApi.md#syscontractsdeletecontractproperties) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/contracts/{contractId}/contractproperties/{contractPropertyType} | Verwijder een contract property
 *SysContractsApi* | [**sysContractsEditOnbalansFlexContract**](docs/Api/SysContractsApi.md#syscontractseditonbalansflexcontract) | **PUT** /sysapi/v1.0/organizations/{organizationId}/onbalansflexcontracts/{contractId} | Wijzigen van een onbalansflex contract
@@ -132,8 +165,10 @@ Class | Method | HTTP request | Description
 *SysContractsApi* | [**sysContractsGetConnectionContracts**](docs/Api/SysContractsApi.md#syscontractsgetconnectioncontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/connectioncontracts | Aansluitingcontracten ophalen van een aansluiting
 *SysContractsApi* | [**sysContractsGetContracts**](docs/Api/SysContractsApi.md#syscontractsgetcontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/contracts | Energieleveringcontracten ophalen van een aansluiting
 *SysContractsApi* | [**sysContractsGetEnergieInkoopContract**](docs/Api/SysContractsApi.md#syscontractsgetenergieinkoopcontract) | **GET** /sysapi/v1.0/organizations/{organizationId}/energieinkoopcontracts/{contractId} | Ophalen van een energieinkoopcontract op basis van contractId
+*SysContractsApi* | [**sysContractsGetEnergieInkoopContracts**](docs/Api/SysContractsApi.md#syscontractsgetenergieinkoopcontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/meansofproductionconnections/{meansOfProductionConnectionId}/contracts | Opvragen energie inkoop contracten voor productiemiddelaansluiting op basis van meansOfProductionConnectionId
 *SysContractsApi* | [**sysContractsGetEnergieleveringConnectionContractForContract**](docs/Api/SysContractsApi.md#syscontractsgetenergieleveringconnectioncontractforcontract) | **GET** /sysapi/v1.0/organizations/{organizationId}/energieleveringconnectioncontracts/{contractId} | Ophalen van energieleveringconnectioncontract op basis van contractId
 *SysContractsApi* | [**sysContractsGetEnergieleveringConnectionContracts**](docs/Api/SysContractsApi.md#syscontractsgetenergieleveringconnectioncontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/energieleveringconnectioncontracts | Energieleveringaansluitingcontracten ophalen van een aansluiting
+*SysContractsApi* | [**sysContractsGetFirstPossibleContractStartDate**](docs/Api/SysContractsApi.md#syscontractsgetfirstpossiblecontractstartdate) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/firstpossiblecontractstartdate | Bepaalt de eerstmogelijke contract startdatum voor een aansluiting.
 *SysContractsApi* | [**sysContractsGetMeeliftConnectionContractForContract**](docs/Api/SysContractsApi.md#syscontractsgetmeeliftconnectioncontractforcontract) | **GET** /sysapi/v1.0/organizations/{organizationId}/meeliftconnectioncontracts/{contractId} | Ophalen van meeliftconnectioncontract op basis van contractId
 *SysContractsApi* | [**sysContractsGetMeeliftConnectionContracts**](docs/Api/SysContractsApi.md#syscontractsgetmeeliftconnectioncontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meeliftconnectioncontracts | Meeliftaansluitingcontracten ophalen van een aansluiting
 *SysContractsApi* | [**sysContractsGetMeeliftContracts**](docs/Api/SysContractsApi.md#syscontractsgetmeeliftcontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meeliftcontracts | Meeliftcontracten ophalen van een aansluiting
@@ -141,6 +176,7 @@ Class | Method | HTTP request | Description
 *SysContractsApi* | [**sysContractsInvoiceContracts**](docs/Api/SysContractsApi.md#syscontractsinvoicecontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/contracts | Verkrijg de energielevering contracten die in een factuur zijn gefactureerd.  Een niet energielevering factuur zal een lege lijst retourneren.  Eventuele Meeliftcontracten worden niet geretourneerd
 *SysContractsApi* | [**sysContractsPostContractProperties**](docs/Api/SysContractsApi.md#syscontractspostcontractproperties) | **POST** /sysapi/v1.0/organizations/{organizationId}/contracts/{contractId}/contractproperties | Pas een contract property aan of voeg een contract property toe
 *SysContractsApi* | [**sysContractsPostContracts**](docs/Api/SysContractsApi.md#syscontractspostcontracts) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/contracts | Energieleveringcontract aanmaken
+*SysContractsApi* | [**sysContractsPostEnergieInkoopContract**](docs/Api/SysContractsApi.md#syscontractspostenergieinkoopcontract) | **POST** /sysapi/v1.0/organizations/{organizationId}/meansofproductionconnections/{meansOfProductionConnectionId}/contracts | Aanmaken van een energieinkoopcontract voor een productiemiddelaansluiting
 *SysContractsApi* | [**sysContractsPostSwitchProducer**](docs/Api/SysContractsApi.md#syscontractspostswitchproducer) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/switchproducer | Veranderen van producent op een aansluiting
 *SysContractsApi* | [**sysContractsPutContracts**](docs/Api/SysContractsApi.md#syscontractsputcontracts) | **PUT** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/contracts/{contractId} | Energieleveringcontract wijzigen
 *SysCustomInvoicesApi* | [**sysCustomInvoicesCreateCustomInvoice**](docs/Api/SysCustomInvoicesApi.md#syscustominvoicescreatecustominvoice) | **POST** /sysapi/v1.0/organizations/{organizationId}/custominvoices | Aanmaken van een handmatige factuur
@@ -159,34 +195,43 @@ Class | Method | HTTP request | Description
 *SysDocumentsApi* | [**sysDocumentsStoreNexusBallNotification**](docs/Api/SysDocumentsApi.md#sysdocumentsstorenexusballnotification) | **POST** /sysapi/v1.0/documents/nexus/allocation | Uploaden van BALLNotificationEnvelopes (Nexus)
 *SysDocumentsApi* | [**sysDocumentsStorePVNEDTimeSeriesDocument**](docs/Api/SysDocumentsApi.md#sysdocumentsstorepvnedtimeseriesdocument) | **POST** /sysapi/v1.0/documents/pvned/timeseriesdocument | Upload and process PVNED&#39;s Time Series Document
 *SysDocumentsApi* | [**sysDocumentsUploadUserDocument**](docs/Api/SysDocumentsApi.md#sysdocumentsuploaduserdocument) | **POST** /sysapi/v1.0/documents/UploadUserDocument/{organizationId}/{userDocumentType} | Upload document
-*SysDraftAdvancePaymentsApi* | [**sysDraftAdvancePaymentsCalculateDraftAdvancePayment**](docs/Api/SysDraftAdvancePaymentsApi.md#sysdraftadvancepaymentscalculatedraftadvancepayment) | **POST** /sysapi/v1.0/organizations/{organizationId}/draftadvancepayments | Aanmaken proefvoorschot
-*SysDraftAdvancePaymentsApi* | [**sysDraftAdvancePaymentsCalculateDraftAdvancePaymentForNonOrganization**](docs/Api/SysDraftAdvancePaymentsApi.md#sysdraftadvancepaymentscalculatedraftadvancepaymentfornonorganization) | **POST** /sysapi/v1.0/draftadvancepayments | Aanmaken proefvoorschot
-*SysEmailsApi* | [**sysEmailsGet**](docs/Api/SysEmailsApi.md#sysemailsget) | **GET** /sysapi/v1.0/organizations/{organizationId}/emails | Retourneert een lijst van e-mails die bij een organisatie horen aan de hand van de meegegeven parameters
-*SysEmailsApi* | [**sysEmailsSendEmail**](docs/Api/SysEmailsApi.md#sysemailssendemail) | **POST** /sysapi/v1.0/organizations/{organizationId}/emails/{emailId}/send | Een e-mail versturen
+*SysDraftAdvancePaymentsApi* | [**sysDraftAdvancePaymentsCalculateAnnualPriceBreakdownForNonOrganization**](docs/Api/SysDraftAdvancePaymentsApi.md#sysdraftadvancepaymentscalculateannualpricebreakdownfornonorganization) | **POST** /sysapi/v1.0/annualpricebreakdown | Berekenen van de jaarlijkse kosten obv aangegeven verbruik
+*SysDraftAdvancePaymentsApi* | [**sysDraftAdvancePaymentsCalculateAnnualPriceBreakdownForNonOrganizationWithSplits**](docs/Api/SysDraftAdvancePaymentsApi.md#sysdraftadvancepaymentscalculateannualpricebreakdownfornonorganizationwithsplits) | **POST** /sysapi/v1.1/annualpricebreakdown | Berekenen van de jaarlijkse kosten obv aangegeven verbruik
+*SysDraftAdvancePaymentsApi* | [**sysDraftAdvancePaymentsCalculateDraftAdvancePayment**](docs/Api/SysDraftAdvancePaymentsApi.md#sysdraftadvancepaymentscalculatedraftadvancepayment) | **POST** /sysapi/v1.0/organizations/{organizationId}/draftadvancepayments | Aanmaken proefvoorschot voor bestaande klant
+*SysDraftAdvancePaymentsApi* | [**sysDraftAdvancePaymentsCalculateDraftAdvancePaymentForNonOrganization**](docs/Api/SysDraftAdvancePaymentsApi.md#sysdraftadvancepaymentscalculatedraftadvancepaymentfornonorganization) | **POST** /sysapi/v1.0/draftadvancepayments | Aanmaken proefvoorschot voor een nieuwe klant
+*SysEmailsApi* | [**sysEmailsGet**](docs/Api/SysEmailsApi.md#sysemailsget) | **GET** /sysapi/v1.0/organizations/{organizationId}/emails | Haal e-mails van een specifieke klant
+*SysEmailsApi* | [**sysEmailsSendEmail**](docs/Api/SysEmailsApi.md#sysemailssendemail) | **POST** /sysapi/v1.0/organizations/{organizationId}/emails/{emailId}/send | Een bestaande e-mail (opnieuw) oversturen
 *SysEntityPropertyApi* | [**sysEntityPropertyGetEntityPropertyDefinitions**](docs/Api/SysEntityPropertyApi.md#sysentitypropertygetentitypropertydefinitions) | **GET** /sysapi/v1.0/entitypropertydefinitions | Opvragen Entity Property Definitions
 *SysEntityRevisionApi* | [**sysEntityRevisionGetEntityRevisions**](docs/Api/SysEntityRevisionApi.md#sysentityrevisiongetentityrevisions) | **GET** /sysapi/v1.0/entityrevisions | Verkrijg Entiteiten die gewijzigd zijn na opgegeven datum
 *SysFlowsApi* | [**sysFlowsAcceptProposedAdvancePayment**](docs/Api/SysFlowsApi.md#sysflowsacceptproposedadvancepayment) | **POST** /sysapi/v1.0/flows/advancepaymentcalculation/accept | 
 *SysFlowsApi* | [**sysFlowsAdvancePaymentInvoiceFlowModificationFinished**](docs/Api/SysFlowsApi.md#sysflowsadvancepaymentinvoiceflowmodificationfinished) | **POST** /sysapi/v1.0/flows/advancepaymentinvoiceflow/modificationfinished | AdvancePayment factuur stap &#39;Wacht op aanpassingen&#39; gereed melden voor {InvoiceId}
-*SysFlowsApi* | [**sysFlowsCancelApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowscancelapplicationflow) | **POST** /sysapi/v1.0/flows/application/cancel | Aanmeldflow beëindigen
+*SysFlowsApi* | [**sysFlowsCancelAdvancePaymentInvoiceFlow**](docs/Api/SysFlowsApi.md#sysflowscanceladvancepaymentinvoiceflow) | **POST** /sysapi/v1.0/flows/advancepaymentinvoiceflow/cancel | Annuleren van voorschotfactuurflows
+*SysFlowsApi* | [**sysFlowsCancelApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowscancelapplicationflow) | **POST** /sysapi/v1.0/flows/application/cancel | Aanmeldflow beëindigen
 *SysFlowsApi* | [**sysFlowsCancelCoolingDownPeriodApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowscancelcoolingdownperiodapplicationflow) | **POST** /sysapi/v1.0/flows/application/cancelcoolingdownperiod | 
 *SysFlowsApi* | [**sysFlowsCancelMoveFlow**](docs/Api/SysFlowsApi.md#sysflowscancelmoveflow) | **POST** /sysapi/v1.0/flows/move/cancel | Verhuisflow afbreken
-*SysFlowsApi* | [**sysFlowsCancelPurchaseFlow**](docs/Api/SysFlowsApi.md#sysflowscancelpurchaseflow) | **POST** /sysapi/v1.0/flows/productpurchase/cancel | Productaanschafflow afbreken
-*SysFlowsApi* | [**sysFlowsCancelPurchaseFlowDeposit**](docs/Api/SysFlowsApi.md#sysflowscancelpurchaseflowdeposit) | **POST** /sysapi/v1.0/flows/productpurchase/canceldeposit | Productaanschafflow voor Borg afbreken
-*SysFlowsApi* | [**sysFlowsCancelSwitchOutFlow**](docs/Api/SysFlowsApi.md#sysflowscancelswitchoutflow) | **POST** /sysapi/v1.0/flows/switchout/cancel | Uithuizingsflow afbreken
+*SysFlowsApi* | [**sysFlowsCancelPurchaseFlow**](docs/Api/SysFlowsApi.md#sysflowscancelpurchaseflow) | **POST** /sysapi/v1.0/flows/productpurchase/cancel | &#39;Overige facturen&#39; flow afbreken
+*SysFlowsApi* | [**sysFlowsCancelPurchaseFlowDeposit**](docs/Api/SysFlowsApi.md#sysflowscancelpurchaseflowdeposit) | **POST** /sysapi/v1.0/flows/productpurchase/canceldeposit | &#39;Overige facturen&#39; flow voor Borg afbreken
+*SysFlowsApi* | [**sysFlowsCancelSwitchOutFlow**](docs/Api/SysFlowsApi.md#sysflowscancelswitchoutflow) | **POST** /sysapi/v1.0/flows/switchout/cancel | Uitswitch flow afbreken
 *SysFlowsApi* | [**sysFlowsEditMoveFlow**](docs/Api/SysFlowsApi.md#sysflowseditmoveflow) | **PUT** /sysapi/v1.0/flows/move/edit | Aanpassen van verhuisflow datums
-*SysFlowsApi* | [**sysFlowsGetAdvancePaymentInvoicesByStep**](docs/Api/SysFlowsApi.md#sysflowsgetadvancepaymentinvoicesbystep) | **GET** /sysapi/v1.0/flows/advancepaymentinvoiceflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn &#39;WaitForModification&#39;
-*SysFlowsApi* | [**sysFlowsGetSettlementInvoicesByStep**](docs/Api/SysFlowsApi.md#sysflowsgetsettlementinvoicesbystep) | **GET** /sysapi/v1.0/flows/settlementinvoiceflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn &#39;WaitForModification&#39;
+*SysFlowsApi* | [**sysFlowsGetAdvancePaymentInvoicesByStepV10**](docs/Api/SysFlowsApi.md#sysflowsgetadvancepaymentinvoicesbystepv10) | **GET** /sysapi/v1.0/flows/advancepaymentinvoiceflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
+*SysFlowsApi* | [**sysFlowsGetAdvancePaymentInvoicesByStepV11**](docs/Api/SysFlowsApi.md#sysflowsgetadvancepaymentinvoicesbystepv11) | **GET** /sysapi/v1.1/flows/advancepaymentinvoiceflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
+*SysFlowsApi* | [**sysFlowsGetProductPurchaseInvoicesByStepV10**](docs/Api/SysFlowsApi.md#sysflowsgetproductpurchaseinvoicesbystepv10) | **GET** /sysapi/v1.0/flows/productpurchaseflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde &#39;Overige facturen&#39; flow stap staan op.
+*SysFlowsApi* | [**sysFlowsGetProductPurchaseInvoicesByStepV11**](docs/Api/SysFlowsApi.md#sysflowsgetproductpurchaseinvoicesbystepv11) | **GET** /sysapi/v1.1/flows/productpurchaseflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde &#39;Overige facturen&#39; flow stap staan op.
+*SysFlowsApi* | [**sysFlowsGetSettlementInvoiceByStepV11**](docs/Api/SysFlowsApi.md#sysflowsgetsettlementinvoicebystepv11) | **GET** /sysapi/v1.1/flows/settlementinvoiceflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+*SysFlowsApi* | [**sysFlowsGetSettlementInvoicesByStepV10**](docs/Api/SysFlowsApi.md#sysflowsgetsettlementinvoicesbystepv10) | **GET** /sysapi/v1.0/flows/settlementinvoiceflow/invoices/getByStep/{stepType} | Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+*SysFlowsApi* | [**sysFlowsProductPurchaseInvoiceFlowModificationFinished**](docs/Api/SysFlowsApi.md#sysflowsproductpurchaseinvoiceflowmodificationfinished) | **POST** /sysapi/v1.0/flows/productpurchaseflow/modificationfinished | &#39;Overige facturen&#39; flow stap &#39;Wacht op aanpassingen&#39; gereed melden voor {InvoiceId}
 *SysFlowsApi* | [**sysFlowsPushThroughApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowspushthroughapplicationflow) | **POST** /sysapi/v1.0/flows/application/pushthrough | 
 *SysFlowsApi* | [**sysFlowsSendSwitchOut**](docs/Api/SysFlowsApi.md#sysflowssendswitchout) | **POST** /sysapi/v1.0/flows/switchout/sendswitchout | Uitswitch flow starten
 *SysFlowsApi* | [**sysFlowsSettlementInvoiceFlowModificationFinished**](docs/Api/SysFlowsApi.md#sysflowssettlementinvoiceflowmodificationfinished) | **POST** /sysapi/v1.0/flows/settlementinvoiceflow/modificationfinished | Settlement factuur stap &#39;Wacht op aanpassingen&#39; gereed melden voor {InvoiceId}
 *SysFlowsApi* | [**sysFlowsStartAdvancePaymentCalculationFlow**](docs/Api/SysFlowsApi.md#sysflowsstartadvancepaymentcalculationflow) | **POST** /sysapi/v1.0/flows/advancepaymentcalculation/start | 
-*SysFlowsApi* | [**sysFlowsStartApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowsstartapplicationflow) | **POST** /sysapi/v1.0/flows/application/start | Aanmeldflow starten
+*SysFlowsApi* | [**sysFlowsStartApplicationFlow**](docs/Api/SysFlowsApi.md#sysflowsstartapplicationflow) | **POST** /sysapi/v1.0/flows/application/start | Aanmeldflow starten
 *SysFlowsApi* | [**sysFlowsStartEnergyPVSwitchFlow**](docs/Api/SysFlowsApi.md#sysflowsstartenergypvswitchflow) | **POST** /sysapi/v1.0/flows/pvswitch/start | Start PV switchflow
 *SysFlowsApi* | [**sysFlowsStartProductPurchaseFlow**](docs/Api/SysFlowsApi.md#sysflowsstartproductpurchaseflow) | **POST** /sysapi/v1.0/flows/productpurchase/start | Product purchase event starten voor organizationId en clusterReference  toegestane waarde voor eventType: DepositSettlement
 *SysFlowsApi* | [**sysFlowsStartSettlementFlowForProduct**](docs/Api/SysFlowsApi.md#sysflowsstartsettlementflowforproduct) | **POST** /sysapi/v1.0/flows/product/startsettlement | Starten van de afrekening flow voor een product
 *SysGdprApi* | [**sysGdprDelete**](docs/Api/SysGdprApi.md#sysgdprdelete) | **DELETE** /sysapi/v1.0/gdpr/organizations/{organizationId} | Verwijder opgeslagen gegevens van een organization
 *SysGdprApi* | [**sysGdprGet**](docs/Api/SysGdprApi.md#sysgdprget) | **GET** /sysapi/v1.0/gdpr/organizations/{organizationId} | Zoek opgeslagen gegevens van een organization
 *SysGreeningOptionsApi* | [**sysGreeningOptionsGetGreeningOptions**](docs/Api/SysGreeningOptionsApi.md#sysgreeningoptionsgetgreeningoptions) | **GET** /sysapi/v1.0/greeningoptions | Verkrijg de Vergroeningstypes
+*SysGridOperatorApi* | [**sysGridOperatorGet**](docs/Api/SysGridOperatorApi.md#sysgridoperatorget) | **GET** /sysapi/v1.0/gridoperators/{ean} | Netbeheerder gegevens ophalen op basis van EAN
 *SysInvoiceDataSetsApi* | [**sysInvoiceDataSetsGet**](docs/Api/SysInvoiceDataSetsApi.md#sysinvoicedatasetsget) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoicetypes/{invoiceType}/invoicedatasets | Verkrijg een geaggregeerde dataset van facturen over een bepaalde periode
 *SysInvoiceDataSetsApi* | [**sysInvoiceDataSetsGetAnyType**](docs/Api/SysInvoiceDataSetsApi.md#sysinvoicedatasetsgetanytype) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoicedatasets/{invoiceId} | Verkrijg alle data van een specifieke factuur
 *SysInvoiceDataSetsApi* | [**sysInvoiceDataSetsGetForAdvancePayment**](docs/Api/SysInvoiceDataSetsApi.md#sysinvoicedatasetsgetforadvancepayment) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoicedatasets/forAdvancePayment/{invoiceId} | Verkrijg alle data van een voorschotfactuur
@@ -199,20 +244,24 @@ Class | Method | HTTP request | Description
 *SysInvoiceDataSetsApi* | [**sysInvoiceDataSetsGetForSettlement**](docs/Api/SysInvoiceDataSetsApi.md#sysinvoicedatasetsgetforsettlement) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoicedatasets/forSettlement/{invoiceId} | Verkrijg alle data van een afrekenfactuur
 *SysInvoiceProcessRulesApi* | [**sysInvoiceProcessRulesDeleteInvoiceProcessRule**](docs/Api/SysInvoiceProcessRulesApi.md#sysinvoiceprocessrulesdeleteinvoiceprocessrule) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/invoiceprocessrules/{invoiceProcessRuleId} | Verwijdert een factuurblokkade.
 *SysInvoiceProcessRulesApi* | [**sysInvoiceProcessRulesGetInvoiceProcessRules**](docs/Api/SysInvoiceProcessRulesApi.md#sysinvoiceprocessrulesgetinvoiceprocessrules) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoiceprocessrules | Vraagt alle factuurblokkades op die bij een organisatie horen.
+*SysInvoiceProcessRulesApi* | [**sysInvoiceProcessRulesGetInvoiceProcessRulesVersionOneDotOne**](docs/Api/SysInvoiceProcessRulesApi.md#sysinvoiceprocessrulesgetinvoiceprocessrulesversiononedotone) | **GET** /sysapi/v1.1/organizations/{organizationId}/invoiceprocessrules | Vraagt alle factuurblokkades op die bij een organisatie horen.
 *SysInvoiceProcessRulesApi* | [**sysInvoiceProcessRulesPostInvoiceProcessRule**](docs/Api/SysInvoiceProcessRulesApi.md#sysinvoiceprocessrulespostinvoiceprocessrule) | **POST** /sysapi/v1.0/organizations/{organizationId}/invoiceprocessrules | Voegt een nieuwe factuurblokkade toe bij een organisatie.
+*SysInvoiceProcessRulesApi* | [**sysInvoiceProcessRulesPostInvoiceProcessRuleVersionOneDotOne**](docs/Api/SysInvoiceProcessRulesApi.md#sysinvoiceprocessrulespostinvoiceprocessruleversiononedotone) | **POST** /sysapi/v1.1/organizations/{organizationId}/invoiceprocessrules | Voegt een nieuwe factuurblokkade toe bij een organisatie.
 *SysInvoicesApi* | [**sysInvoicesAddInvoiceRows**](docs/Api/SysInvoicesApi.md#sysinvoicesaddinvoicerows) | **POST** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/invoicerows | Toevoegen factuurregels aan een factuur
 *SysInvoicesApi* | [**sysInvoicesByNumber**](docs/Api/SysInvoicesApi.md#sysinvoicesbynumber) | **GET** /sysapi/v1.0/invoices/bynumber/{invoiceNumber} | Haal een specifieke factuur op (op basis van factuurnummer)
-*SysInvoicesApi* | [**sysInvoicesCalculateExpectedSettlementInvoice**](docs/Api/SysInvoicesApi.md#sysinvoicescalculateexpectedsettlementinvoice) | **POST** /sysapi/v1.0/organizations/{organizationId}/invoices/calculateexpectedsettlement | Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op
-*SysInvoicesApi* | [**sysInvoicesCredit**](docs/Api/SysInvoicesApi.md#sysinvoicescredit) | **POST** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/credit | Voorschot-, borg- of afrekenfactuur crediteren
-*SysInvoicesApi* | [**sysInvoicesDownloadRemitReport**](docs/Api/SysInvoicesApi.md#sysinvoicesdownloadremitreport) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/downloadremitreport | Download Remit Report voor een factuur
+*SysInvoicesApi* | [**sysInvoicesCalculateExpectedSettlementInvoice**](docs/Api/SysInvoicesApi.md#sysinvoicescalculateexpectedsettlementinvoice) | **POST** /sysapi/v1.0/organizations/{organizationId}/invoices/calculateexpectedsettlement | Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op. Deze jaarafrekening bevat ook de factuurregels.
+*SysInvoicesApi* | [**sysInvoicesCredit**](docs/Api/SysInvoicesApi.md#sysinvoicescredit) | **POST** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/credit | Opzegvergoedingen, algemene facturen, voorschot-, borg- of afrekenfactuur crediteren
+*SysInvoicesApi* | [**sysInvoicesDownloadRemitReport**](docs/Api/SysInvoicesApi.md#sysinvoicesdownloadremitreport) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/downloadremitreport/{reportType} | Download Remit Report voor een factuur
 *SysInvoicesApi* | [**sysInvoicesDownloadSingleInvoice**](docs/Api/SysInvoicesApi.md#sysinvoicesdownloadsingleinvoice) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/download | Download factuurdocument van een specifieke factuur
-*SysInvoicesApi* | [**sysInvoicesGet**](docs/Api/SysInvoicesApi.md#sysinvoicesget) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices | Haal facturen van een specifieke klant op (op basis van InvoiceId)
+*SysInvoicesApi* | [**sysInvoicesGet**](docs/Api/SysInvoicesApi.md#sysinvoicesget) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices | Haal facturen van een specifieke klant op.
+*SysInvoicesApi* | [**sysInvoicesGetFinancialDetails**](docs/Api/SysInvoicesApi.md#sysinvoicesgetfinancialdetails) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/financialdetails | Haal betaalstatus van een factuur op bij extern financieel systeem.  Niet elk financieel systeem ondersteunt dit.
 *SysInvoicesApi* | [**sysInvoicesGetInvoice**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoice) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId} | Haal een specifieke factuur op
 *SysInvoicesApi* | [**sysInvoicesGetInvoiceReason**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoicereason) | **GET** /sysapi/v1.0/invoices/{invoiceId}/invoicereason | Vraag de reden op waarom de factuur is aangemaakt
-*SysInvoicesApi* | [**sysInvoicesGetInvoicesByCompany**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoicesbycompany) | **GET** /sysapi/v1.0/invoices/afternumber/{invoiceNumber} | Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer&lt;br&gt;&lt;/br&gt;  Fetch invoices with invoice number greater than \&quot;invoiceNumber\&quot; for a company label: \&quot;companyLabelId\&quot;&lt;br&gt;&lt;/br&gt;      Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
-*SysInvoicesApi* | [**sysInvoicesGetInvoicesWithPrettySmaUsages**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoiceswithprettysmausages) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/prettyinvoiceusages | Haal verbruiksregels van een factuur op
+*SysInvoicesApi* | [**sysInvoicesGetInvoicesByCompany**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoicesbycompany) | **GET** /sysapi/v1.0/invoices/afternumber/{invoiceNumber} | Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer&lt;br&gt;&lt;/br&gt;  Fetch invoices with invoice number greater than \&quot;invoiceNumber\&quot; for a company label: \&quot;companyLabelId\&quot;&lt;br&gt;&lt;/br&gt;                 Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned
+*SysInvoicesApi* | [**sysInvoicesGetInvoicesPaginated**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoicespaginated) | **GET** /sysapi/v1.1/organizations/{organizationId}/invoices | Haal facturen van een specifieke klant op
 *SysInvoicesApi* | [**sysInvoicesGetInvoicesWithSmaUsages**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoiceswithsmausages) | **GET** /sysapi/v1.0/organizations/{organizationId}/invoices/{invoiceId}/invoiceusages | Haal verbruiksregels van een factuur op
-*SysInvoicesApi* | [**sysInvoicesGetInvoicesWithSmaUsagesV11**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoiceswithsmausagesv11) | **GET** /sysapi/v1.1/organizations/{organizationId}/invoices/{invoiceId}/invoiceusages | Haal verbruiksregels van een factuur op
+*SysInvoicesApi* | [**sysInvoicesGetInvoicesWithSmaUsagesV11**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoiceswithsmausagesv11) | **GET** /sysapi/v1.1/organizations/{organizationId}/invoices/{invoiceId}/invoiceusages | Haal verbruiksregels van een factuur op. Dit zijn altijd niet-gesaldeerde regels ook al is er in de bijbehorende factuur wel gesaldeerd. Dus voor elektriciteit komen er regels per kwartier terug en voor gas per uur.
+*SysInvoicesApi* | [**sysInvoicesGetInvoicesWithSmaUsagesV12**](docs/Api/SysInvoicesApi.md#sysinvoicesgetinvoiceswithsmausagesv12) | **GET** /sysapi/v1.2/organizations/{organizationId}/invoices/{invoiceId}/invoiceusages | Haal verbruiksregels van een factuur op. De regels zijn gesaldeerd als er in de bijbehorende factuur gesaldeerd is. Als er gesaldeerd is komen er voor elektriciteit regels per uur terug en voor gas ook. Als er niet gesaldeerd is komen er voor elektriciteit regels per kwartier terug en voor gas per uur.
 *SysMarketPricesApi* | [**sysMarketPricesGet**](docs/Api/SysMarketPricesApi.md#sysmarketpricesget) | **GET** /sysapi/v1.0/marketprices/{startDate}/{endDate}/{marketPriceType} | Haal marktprijzen (excl. btw) op voor periode en marktprijstype
 *SysMarketPricesApi* | [**sysMarketPricesPostMarketPrices**](docs/Api/SysMarketPricesApi.md#sysmarketpricespostmarketprices) | **POST** /sysapi/v1.0/marketprices/{marketPriceType} | Marktprijzen toevoegen voor marktprijstype
 *SysMeansOfProductionExpectedYieldApi* | [**sysMeansOfProductionExpectedYieldGet**](docs/Api/SysMeansOfProductionExpectedYieldApi.md#sysmeansofproductionexpectedyieldget) | **GET** /sysapi/v1.0/meansofproductionexpectedyield/{meansOfProductionId} | Verkrijg verwacht af te rekenen verbruik en aantal contracten op basis van MeansOfProductionId
@@ -223,25 +272,37 @@ Class | Method | HTTP request | Description
 *SysMeansOfProductionsApi* | [**sysMeansOfProductionsGetContractPropsal**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsgetcontractpropsal) | **GET** /sysapi/v1.0/meansofproductions/{meansOfProductionId}/contractproposal | Genereer een contract voorstel voor een productiemiddel
 *SysMeansOfProductionsApi* | [**sysMeansOfProductionsGetMeansOfProduction**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsgetmeansofproduction) | **GET** /sysapi/v1.0/organizations/{organizationId}/meansofproductions/{meansOfProductionId} | Opvragen van een productiemiddel aan de hand van het productiemiddel id
 *SysMeansOfProductionsApi* | [**sysMeansOfProductionsGetMeansOfProductionConnection**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsgetmeansofproductionconnection) | **GET** /sysapi/v1.0/meansofproductionconnections/{meansOfProductionConnectionId} | Opvragen van een productiemiddelaansluiting aan de hand van een productiemiddelaansluiting id
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsGetMeansOfProductionConnectionServiceContract**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsgetmeansofproductionconnectionservicecontract) | **GET** /sysapi/v1.0/meansofproductionconnectionservicecontracts/{contractId} | Ophalen van een productiemiddelaansluiting service contract op basis van contractId
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsGetMeansOfProductionConnectionServiceContracts**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsgetmeansofproductionconnectionservicecontracts) | **GET** /sysapi/v1.0/meansofproductionconnections/{meansOfProductionConnectionId}/servicecontracts | Ophalen van alle service contracten voor een productiemiddelaansluiting op basis van meansOfProductionConnectionId
 *SysMeansOfProductionsApi* | [**sysMeansOfProductionsGetMeansOfProductionConnections**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsgetmeansofproductionconnections) | **GET** /sysapi/v1.0/meansofproductions/{meansOfProductionId}/connections | Opvragen productiemiddelaansluitingen van een klant
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsPost**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionspost) | **POST** /sysapi/v1.0/organizations/{organizationId}/meansofproductions | Aanmaken van een productiemiddel op basis van verbruik
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsPostMeansOfProductionCertiQEan**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionspostmeansofproductioncertiqean) | **POST** /sysapi/v1.0/organizations/{organizationId}/meansofproductions/{meansOfProductionId}/certiqeans | Aanmaken van een CertiQEan voor een productiemiddel
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsPostMeansOfProductionConnection**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionspostmeansofproductionconnection) | **POST** /sysapi/v1.0/organizations/{organizationId}/meansofproductions/{meansOfProductionId}/connections | Aanmaken van een aansluiting voor een productiemiddel
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsPutMeansOfProduction**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsputmeansofproduction) | **PUT** /sysapi/v1.0/organizations/{organizationId}/meansofproductions/{meansOfProductionId} | Wijzigen van een productiemiddel
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsPutMeansOfProductionCertiqEan**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsputmeansofproductioncertiqean) | **PUT** /sysapi/v1.0/organizations/{organizationId}/meansofproductions/{meansOfProductionId}/certiqeans/{certiqEanId} | Wijzigen van een CertiQEan voor een productiemiddel
+*SysMeansOfProductionsApi* | [**sysMeansOfProductionsPutMeansOfProductionConnection**](docs/Api/SysMeansOfProductionsApi.md#sysmeansofproductionsputmeansofproductionconnection) | **PUT** /sysapi/v1.0/organizations/{organizationId}/meansofproductionconnections/{meansOfProductionConnectionId} | Wijzigen van een aansluiting voor een productiemiddel
 *SysMeterReadingsApi* | [**sysMeterReadingsCalculateAnnualStandardUsage**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingscalculateannualstandardusage) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/calculateannualstandardusage | Bereken het standaard jaarverbruik (SJV) / Annual Standard Usage
 *SysMeterReadingsApi* | [**sysMeterReadingsCalculatedMeterReading**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingscalculatedmeterreading) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/calculatedmeterreading | Meterstand berekenen voor een bepaalde datum
 *SysMeterReadingsApi* | [**sysMeterReadingsDeleteUsableMeterReading**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingsdeleteusablemeterreading) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meterreadings/{meterReadingId} | Verwijderen van een meteropname/meterstand behorende bij een aansluiting
 *SysMeterReadingsApi* | [**sysMeterReadingsGetMeterReadingById**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingsgetmeterreadingbyid) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meterreadings/{meterReadingId} | Meteropname opvragen aan de hand van een meter reading Id.
 *SysMeterReadingsApi* | [**sysMeterReadingsGetUsableMeterReadings**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingsgetusablemeterreadings) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meterreadings | Meerdere (bruikbare) meteropnames/meterstanden opvragen gerelateerd aan een aansluiting.  De niet bruikbare meteropnames zijn in de GUI zichtbaar als &#39;Niet gebruikt&#39;.
+*SysMeterReadingsApi* | [**sysMeterReadingsPost**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingspost) | **POST** /sysapi/v1.0/validatemeterreading | Valideert een meterstand. Het resultaat van de vallidatie wordt gereturnd.
 *SysMeterReadingsApi* | [**sysMeterReadingsPostNewMeterReading**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingspostnewmeterreading) | **POST** /sysapi/v1.0/meterreadings | Meteropname insturen.
+*SysMeterReadingsApi* | [**sysMeterReadingsPostNewMeterReadingByEventId**](docs/Api/SysMeterReadingsApi.md#sysmeterreadingspostnewmeterreadingbyeventid) | **POST** /sysapi/v1.1/meterreadings | Meteropname insturen.
 *SysMeteringPointsApi* | [**sysMeteringPointsCERPreNotifyContract**](docs/Api/SysMeteringPointsApi.md#sysmeteringpointscerprenotifycontract) | **POST** /sysapi/v1.0/meteringpoints/{ean}/cerprenotifycontract | Contract in CER aanmelden
-*SysMeteringPointsApi* | [**sysMeteringPointsCreateClientKey**](docs/Api/SysMeteringPointsApi.md#sysmeteringpointscreateclientkey) | **POST** /sysapi/v1.0/meteringpoints/{ean}/clientkeys | Toevoegen van klantsleutels  aan het C-AR
 *SysMeteringPointsApi* | [**sysMeteringPointsGet**](docs/Api/SysMeteringPointsApi.md#sysmeteringpointsget) | **GET** /sysapi/v1.0/meteringpoints/{ean} | Opvragen van aansluitingdetails uit het C-AR
-*SysMeteringPointsApi* | [**sysMeteringPointsGetProposalMeteringPoint**](docs/Api/SysMeteringPointsApi.md#sysmeteringpointsgetproposalmeteringpoint) | **GET** /sysapi/v1.0/proposalmeteringpoints/{ean} | Opvragen van aansluitingdetails uit het C-AR tijdens het offerte-traject
 *SysMeteringPointsApi* | [**sysMeteringPointsSearch**](docs/Api/SysMeteringPointsApi.md#sysmeteringpointssearch) | **GET** /sysapi/v1.0/meteringpoints/search | Zoeken van aansluitingen in het C-AR
 *SysMetersApi* | [**sysMetersGet**](docs/Api/SysMetersApi.md#sysmetersget) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meters | Haal alle meters op van een aansluiting
+*SysMetersApi* | [**sysMetersGetIncidents**](docs/Api/SysMetersApi.md#sysmetersgetincidents) | **GET** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/meterIncidents | Opvragen van storingsinformatie voor slimme meters (TS055)
 *SysOpenMeasurementDataApi* | [**sysOpenMeasurementDataGet**](docs/Api/SysOpenMeasurementDataApi.md#sysopenmeasurementdataget) | **GET** /sysapi/v1.0/OpenMeasurementData/{ean} | 
+*SysOrganizationEventApi* | [**sysOrganizationEventGetEnergyApplicationEvents**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetenergyapplicationevents) | **GET** /sysapi/v1.0/organizations/{organizationId}/energyapplicationevents | Opvragen van EnergyApplication events voor een klant
 *SysOrganizationEventApi* | [**sysOrganizationEventGetFirstPossibleEventDate**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetfirstpossibleeventdate) | **GET** /sysapi/v1.0/events/minimumeventdate | Bepaal eerst mogelijke eventdatum op basis van een gewenste eventdatum
 *SysOrganizationEventApi* | [**sysOrganizationEventGetMeterReadingCollectionEvents**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetmeterreadingcollectionevents) | **GET** /sysapi/v1.0/organizations/{organizationId}/meterreadingcollectionevents | Opvragen van Meteropname opvraag events voor een klant
+*SysOrganizationEventApi* | [**sysOrganizationEventGetMoveEvents**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetmoveevents) | **GET** /sysapi/v1.0/organizations/{organizationId}/moveevents | Opvragen van Move events voor een klant
 *SysOrganizationEventApi* | [**sysOrganizationEventGetOrganizationEventData**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetorganizationeventdata) | **GET** /sysapi/v1.0/organizations/{organizationId}/events | Opvragen van actieve events voor een klant
 *SysOrganizationEventApi* | [**sysOrganizationEventGetSettlementEvents**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetsettlementevents) | **GET** /sysapi/v1.0/organizations/{organizationId}/settlementevents | Opvragen van Energie Afrekening events voor een klant
 *SysOrganizationEventApi* | [**sysOrganizationEventGetSwitchEvents**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetswitchevents) | **GET** /sysapi/v1.0/organizations/{organizationId}/switchevents | Opvragen van Switch (ChangeOfSupplier en MoveIn) events voor een klant
+*SysOrganizationEventApi* | [**sysOrganizationEventGetSwitchOutEvents**](docs/Api/SysOrganizationEventApi.md#sysorganizationeventgetswitchoutevents) | **GET** /sysapi/v1.0/organizations/{organizationId}/switchoutevents | Opvragen van Switch Out (EndOfSupply en MoveOut) events voor een klant
 *SysOrganizationsApi* | [**sysOrganizationsDelete**](docs/Api/SysOrganizationsApi.md#sysorganizationsdelete) | **DELETE** /sysapi/v1.0/organizations/{organizationId} | Verwijdert een organisatie.
 *SysOrganizationsApi* | [**sysOrganizationsGetByClientReference**](docs/Api/SysOrganizationsApi.md#sysorganizationsgetbyclientreference) | **GET** /sysapi/v1.0/organizations/byClientReference/{clientReference} | Verkrijg klantgegevens op basis van een klantreferentie
 *SysOrganizationsApi* | [**sysOrganizationsGetByIdOrReference**](docs/Api/SysOrganizationsApi.md#sysorganizationsgetbyidorreference) | **GET** /sysapi/v1.0/organizations/{organizationId} | Haal specifieke klant op (op basis van OrganizationId)
@@ -253,17 +314,20 @@ Class | Method | HTTP request | Description
 *SysP4MeterReadingsApi* | [**sysP4MeterReadingsGetByEan**](docs/Api/SysP4MeterReadingsApi.md#sysp4meterreadingsgetbyean) | **GET** /sysapi/v1.0/P4MeterReadings | Get readings voor ean, type en periode.
 *SysP4MeterReadingsApi* | [**sysP4MeterReadingsGetByReadingIds**](docs/Api/SysP4MeterReadingsApi.md#sysp4meterreadingsgetbyreadingids) | **GET** /sysapi/v1.0/P4MeterReadings/readingIds/{type} | Get readings op basis van p4readingIds.
 *SysP4MeterReadingsApi* | [**sysP4MeterReadingsGetHistoricalDayP4MeterReadingsFromEdsn**](docs/Api/SysP4MeterReadingsApi.md#sysp4meterreadingsgethistoricaldayp4meterreadingsfromedsn) | **GET** /sysapi/v1.0/HistoricalDayReadings/{connectionId} | Verkrijg historische dagstanden van EDSN. De klant moet toestemming hebben gegeven om dit op te mogen vragen
-*SysPeriodicCostEventLogsApi* | [**sysPeriodicCostEventLogsGet**](docs/Api/SysPeriodicCostEventLogsApi.md#sysperiodiccosteventlogsget) | **GET** /sysapi/v1.0/organizations/{organizationId}/periodiccosteventlogs | 
+*SysPeriodicCostEventLogsApi* | [**sysPeriodicCostEventLogsGet**](docs/Api/SysPeriodicCostEventLogsApi.md#sysperiodiccosteventlogsget) | **GET** /sysapi/v1.0/organizations/{organizationId}/periodiccosteventlogs | Haal VKO-records van een specifieke klant op
 *SysPersonsApi* | [**sysPersonsDeleteFullPerson**](docs/Api/SysPersonsApi.md#syspersonsdeletefullperson) | **DELETE** /sysapi/v1.0/organizations/{organizationId}/persons/{personId} | Verwijdert een contactpersoon.
 *SysPersonsApi* | [**sysPersonsGetFullPerson**](docs/Api/SysPersonsApi.md#syspersonsgetfullperson) | **GET** /sysapi/v1.0/organizations/{organizationId}/persons/{personId} | Vraagt een contactpersoon op.
 *SysPersonsApi* | [**sysPersonsGetFullPersons**](docs/Api/SysPersonsApi.md#syspersonsgetfullpersons) | **GET** /sysapi/v1.0/organizations/{organizationId}/persons | Vraagt alle contactpersonen op die bij een organisatie horen.
 *SysPersonsApi* | [**sysPersonsGetFullPersonsByInvoice**](docs/Api/SysPersonsApi.md#syspersonsgetfullpersonsbyinvoice) | **GET** /sysapi/v1.0/organizations/{organizationId}/persons/byInvoice/{invoiceId} | Vraagt de contactpersonen op die bij een factuur horen.
 *SysPersonsApi* | [**sysPersonsPostFullPerson**](docs/Api/SysPersonsApi.md#syspersonspostfullperson) | **POST** /sysapi/v1.0/organizations/{organizationId}/persons | Voegt een nieuw contactpersoon toe bij een organisatie.
 *SysPersonsApi* | [**sysPersonsUpdateFullPerson**](docs/Api/SysPersonsApi.md#syspersonsupdatefullperson) | **PUT** /sysapi/v1.0/organizations/{organizationId}/persons/{personId} | Wijzigt een bestaande contactpersoon.
-*SysPricesApi* | [**sysPricesGetByConnection**](docs/Api/SysPricesApi.md#syspricesgetbyconnection) | **GET** /sysapi/v1.0/prices/energielevering/connections/{connectionId} | Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting.
-*SysPricesApi* | [**sysPricesGetByContract**](docs/Api/SysPricesApi.md#syspricesgetbycontract) | **GET** /sysapi/v1.0/prices/energielevering/contracts/{contractId} | Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
-*SysPricesApi* | [**sysPricesGetByPropositionId**](docs/Api/SysPricesApi.md#syspricesgetbypropositionid) | **GET** /sysapi/v1.0/prices/energielevering/propositions/{propositionId} | Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie.
-*SysPricesApi* | [**sysPricesGetByPropositionReference**](docs/Api/SysPricesApi.md#syspricesgetbypropositionreference) | **GET** /sysapi/v1.0/prices/energielevering/propositions/byReference/{propositionReference} | Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
+*SysPriceBlocksApi* | [**sysPriceBlocksGetPriceBlock**](docs/Api/SysPriceBlocksApi.md#syspriceblocksgetpriceblock) | **GET** /sysapi/v1.0/priceblocks/{priceBlockId} | Haalt een specifiek prijsblok op
+*SysPriceBlocksApi* | [**sysPriceBlocksGetPriceBlockGroup**](docs/Api/SysPriceBlocksApi.md#syspriceblocksgetpriceblockgroup) | **GET** /sysapi/v1.0/priceblockgroups/{priceBlockGroupId} | Haalt een specifieke prijsblokgroep op
+*SysPriceBlocksApi* | [**sysPriceBlocksGetPriceBlockGroups**](docs/Api/SysPriceBlocksApi.md#syspriceblocksgetpriceblockgroups) | **GET** /sysapi/v1.0/priceblockgroups | Haalt prijsblokgroepen op
+*SysPricesApi* | [**sysPricesGetByConnection**](docs/Api/SysPricesApi.md#syspricesgetbyconnection) | **GET** /sysapi/v1.0/prices/energielevering/connections/{connectionId} | Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting.
+*SysPricesApi* | [**sysPricesGetByContract**](docs/Api/SysPricesApi.md#syspricesgetbycontract) | **GET** /sysapi/v1.0/prices/energielevering/contracts/{contractId} | Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
+*SysPricesApi* | [**sysPricesGetByPropositionId**](docs/Api/SysPricesApi.md#syspricesgetbypropositionid) | **GET** /sysapi/v1.0/prices/energielevering/propositions/{propositionId} | Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie.
+*SysPricesApi* | [**sysPricesGetByPropositionReference**](docs/Api/SysPricesApi.md#syspricesgetbypropositionreference) | **GET** /sysapi/v1.0/prices/energielevering/propositions/byReference/{propositionReference} | Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
 *SysProductGroupsApi* | [**sysProductGroupsGet**](docs/Api/SysProductGroupsApi.md#sysproductgroupsget) | **GET** /sysapi/v1.0/organizations/{organizationId}/productGroups | 
 *SysProductUnitUsagesApi* | [**sysProductUnitUsagesDeleteProductUnitUsages**](docs/Api/SysProductUnitUsagesApi.md#sysproductunitusagesdeleteproductunitusages) | **DELETE** /sysapi/v1.0/productunits/{productUnitId}/usages/startdate/{startDate}/enddate/{endDate} | Verwijderen verbruik/opwek voor productunit
 *SysProductUnitUsagesApi* | [**sysProductUnitUsagesGetProductUnitUsages**](docs/Api/SysProductUnitUsagesApi.md#sysproductunitusagesgetproductunitusages) | **GET** /sysapi/v1.0/productunits/{productUnitId}/usages/startdate/{startDate}/enddate/{endDate} | Opvragen verbruik/opwek voor productunit
@@ -277,82 +341,124 @@ Class | Method | HTTP request | Description
 *SysProfilesApi* | [**sysProfilesCreateCustomProfile**](docs/Api/SysProfilesApi.md#sysprofilescreatecustomprofile) | **POST** /sysapi/v1.0/customprofiles | Aanmaken van een nieuw maatwerkprofiel
 *SysProfilesApi* | [**sysProfilesGetActiveProfiles**](docs/Api/SysProfilesApi.md#sysprofilesgetactiveprofiles) | **GET** /sysapi/v1.0/customprofiles | Haal alle actieve maatwerkprofielen op
 *SysProfilesApi* | [**sysProfilesGetCustomProfile**](docs/Api/SysProfilesApi.md#sysprofilesgetcustomprofile) | **GET** /sysapi/v1.0/customprofiles/{profileId} | Haal een maatwerkprofiel op op basis van een id
+*SysProfilesApi* | [**sysProfilesGetProfileFractionsSummedPerMonth**](docs/Api/SysProfilesApi.md#sysprofilesgetprofilefractionssummedpermonth) | **GET** /sysapi/v1.0/profilefractions/electricity/groupedByMonth | Haal de som van de peak en offpeak profielfracties per maand op op basis van profieleigenschappen.
 *SysPropositionGroupsApi* | [**sysPropositionGroupsDelete**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupsdelete) | **DELETE** /sysapi/v1.0/propositiongroups/{propositionGroupId} | 
 *SysPropositionGroupsApi* | [**sysPropositionGroupsGetPropositionGroups**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupsgetpropositiongroups) | **GET** /sysapi/v1.0/propositiongroups | Haal alle propositiegroepen op
 *SysPropositionGroupsApi* | [**sysPropositionGroupsPost**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupspost) | **POST** /sysapi/v1.0/propositiongroups | Aanmaken van een propositiegroep
-*SysPropositionGroupsApi* | [**sysPropositionGroupsPut**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupsput) | **PUT** /sysapi/v1.0/propositiongroups/{propositionGroupId} | 
+*SysPropositionGroupsApi* | [**sysPropositionGroupsPut**](docs/Api/SysPropositionGroupsApi.md#syspropositiongroupsput) | **PUT** /sysapi/v1.0/propositiongroups/{propositionGroupId} | Wijzigen van een propositiegroep
 *SysPropositionsApi* | [**sysPropositionsEnd**](docs/Api/SysPropositionsApi.md#syspropositionsend) | **PUT** /sysapi/v1.0/propositions/{propositionId}/end | Set de einddatum zodat de propositie beeindigd wordt.
 *SysPropositionsApi* | [**sysPropositionsFilter**](docs/Api/SysPropositionsApi.md#syspropositionsfilter) | **GET** /sysapi/v1.0/propositions/filter | Opvragen van proposities op basis van productid
-*SysPropositionsApi* | [**sysPropositionsGet**](docs/Api/SysPropositionsApi.md#syspropositionsget) | **GET** /sysapi/v1.0/meansofproductions/{meansOfProductionId}/propositions | Opvragen Meelift proposities van een productiemiddel.
+*SysPropositionsApi* | [**sysPropositionsFilterV11**](docs/Api/SysPropositionsApi.md#syspropositionsfilterv11) | **GET** /sysapi/v1.1/propositions/filter | Opvragen van proposities op basis van product met paging en filtering ondersteuning
+*SysPropositionsApi* | [**sysPropositionsGet**](docs/Api/SysPropositionsApi.md#syspropositionsget) | **GET** /sysapi/v1.0/propositions/{propositionId} | Opvragen van een propositie op basis van PropositionId
+*SysPropositionsApi* | [**sysPropositionsGetByMeansOfProduction**](docs/Api/SysPropositionsApi.md#syspropositionsgetbymeansofproduction) | **GET** /sysapi/v1.0/meansofproductions/{meansOfProductionId}/propositions | Opvragen Meelift proposities van een productiemiddel.
 *SysPropositionsApi* | [**sysPropositionsGetPropositionPrices**](docs/Api/SysPropositionsApi.md#syspropositionsgetpropositionprices) | **GET** /sysapi/v1.0/propositionprices | Opvragen alle prijzen behorend bij een propositie
 *SysPropositionsApi* | [**sysPropositionsPost**](docs/Api/SysPropositionsApi.md#syspropositionspost) | **POST** /sysapi/v1.0/propositions | Aanmaken van een propositie
 *SysPropositionsApi* | [**sysPropositionsPrices**](docs/Api/SysPropositionsApi.md#syspropositionsprices) | **POST** /sysapi/v1.0/propositions/{propositionId}/prices | Aanmaken van de prijzen behorend bij een propositie
+*SysPropositionsApi* | [**sysPropositionsUpsertPropositionPrices**](docs/Api/SysPropositionsApi.md#syspropositionsupsertpropositionprices) | **PUT** /sysapi/v2.0/propositions/{propositionId}/prices | Aanmaken of wijzigen van één of meerdere propositieprijzen
 *SysRepresentativeApi* | [**sysRepresentativeDelete**](docs/Api/SysRepresentativeApi.md#sysrepresentativedelete) | **DELETE** /sysapi/v1.0/representatives/{representativeId} | Verwijderen van een verkoper
 *SysRepresentativeApi* | [**sysRepresentativeGet**](docs/Api/SysRepresentativeApi.md#sysrepresentativeget) | **GET** /sysapi/v1.0/representatives | Opvragen verkopers
 *SysRepresentativeApi* | [**sysRepresentativePost**](docs/Api/SysRepresentativeApi.md#sysrepresentativepost) | **POST** /sysapi/v1.0/representatives | Aanmaken van een verkoper
 *SysRepresentativeApi* | [**sysRepresentativePut**](docs/Api/SysRepresentativeApi.md#sysrepresentativeput) | **PUT** /sysapi/v1.0/representatives/{representativeId} | Wijzigen van een verkoper
+*SysResellerApi* | [**sysResellerDeleteResellerDetail**](docs/Api/SysResellerApi.md#sysresellerdeleteresellerdetail) | **DELETE** /sysapi/v1.0/resellers/{resellerOrganizationId}/details | Verwijder de details van een wederverkoper
+*SysResellerApi* | [**sysResellerDeleteResellerImage**](docs/Api/SysResellerApi.md#sysresellerdeleteresellerimage) | **DELETE** /sysapi/v1.0/resellers/{resellerOrganizationId}/image/{imageReference} | Verwijder een afbeelding va de wederverkoper.
 *SysResellerApi* | [**sysResellerGetContractPrices**](docs/Api/SysResellerApi.md#sysresellergetcontractprices) | **GET** /sysapi/v1.0/reseller/organizations/{organizationId}/proposedcontracts/{contractId}/prices | Verkrijg de prijzen van alle prijscomponenten van offertes
 *SysResellerApi* | [**sysResellerGetContracts**](docs/Api/SysResellerApi.md#sysresellergetcontracts) | **GET** /sysapi/v1.0/reseller/{resellerOrganizationId}/contracts | Verkrijg de contracten van een wederverkoper
 *SysResellerApi* | [**sysResellerGetOrganizations**](docs/Api/SysResellerApi.md#sysresellergetorganizations) | **GET** /sysapi/v1.0/reseller/resellerorganizations/{resellerOrganizationId}/organizations | Verkrijg de klanten van een wederverkoper
 *SysResellerApi* | [**sysResellerGetProposedContracts**](docs/Api/SysResellerApi.md#sysresellergetproposedcontracts) | **GET** /sysapi/v1.0/reseller/resellerorganizations/{resellerOrganizationId}/proposedcontracts | Verkrijg offerte contracten
+*SysResellerApi* | [**sysResellerGetResellerDetail**](docs/Api/SysResellerApi.md#sysresellergetresellerdetail) | **GET** /sysapi/v1.0/resellers/{resellerOrganizationId}/details | Verkrijg de details van een wederverkoper
+*SysResellerApi* | [**sysResellerGetResellerImage**](docs/Api/SysResellerApi.md#sysresellergetresellerimage) | **GET** /sysapi/v1.0/resellers/{resellerOrganizationId}/image/{imageReference} | Haal een afbeelding van een wederverkoper op
 *SysResellerApi* | [**sysResellerPostContract**](docs/Api/SysResellerApi.md#sysresellerpostcontract) | **POST** /sysapi/v1.0/organizations/{organizationId}/connections/{connectionId}/proposedcontracts | Post contract
 *SysResellerApi* | [**sysResellerPostContractPrices**](docs/Api/SysResellerApi.md#sysresellerpostcontractprices) | **POST** /sysapi/v1.0/reseller/contracts/{contractId}/addresellerprices | Toevoegen van reseller prijzen per contract
 *SysResellerApi* | [**sysResellerPostContractProposalApproved**](docs/Api/SysResellerApi.md#sysresellerpostcontractproposalapproved) | **POST** /sysapi/v1.0/reseller/contracts/{contractId}/approveproposal | Post contract proposal approved
+*SysResellerApi* | [**sysResellerPutResellerDetail**](docs/Api/SysResellerApi.md#sysresellerputresellerdetail) | **PUT** /sysapi/v1.0/resellers/{resellerOrganizationId}/details | Wijzig de details van een wederverkoper
+*SysResellerApi* | [**sysResellerPutResellerImageAsync**](docs/Api/SysResellerApi.md#sysresellerputresellerimageasync) | **PUT** /sysapi/v1.0/resellers/{resellerOrganizationId}/image | Upload één of meerdere afbeeldingen voor een wederverkoper
 *SysResellerApi* | [**sysResellerSearch**](docs/Api/SysResellerApi.md#sysresellersearch) | **GET** /sysapi/v1.0/reseller/search | Verkrijg de wederverkopers
 *SysReservationApi* | [**sysReservationGetAnnualStandardUsageReservationResults**](docs/Api/SysReservationApi.md#sysreservationgetannualstandardusagereservationresults) | **GET** /sysapi/v1.0/propositions/{propositionReference}/reservations | Ophalen van SJV voor alle aansluitingen behorend bij een propositie referentie
-*SysServiceContractApi* | [**sysServiceContractGetServiceContract**](docs/Api/SysServiceContractApi.md#sysservicecontractgetservicecontract) | **GET** /sysapi/v1.0/organizations/{organizationId}/servicecontracts/{contractId} | 
+*SysServiceContractApi* | [**sysServiceContractGetServiceContract**](docs/Api/SysServiceContractApi.md#sysservicecontractgetservicecontract) | **GET** /sysapi/v1.0/organizations/{organizationId}/servicecontracts/{contractId} | Deze API wordt niet langer actief ondersteund, gebruik evchargerservicecontracts/{contractId} om een laadpaal service contract op te halen
+*SysSmartDevicesApi* | [**sysSmartDevicesAddServiceContract**](docs/Api/SysSmartDevicesApi.md#syssmartdevicesaddservicecontract) | **POST** /sysapi/v1.0/organizations/{organizationId}/smartdevices/{smartDeviceId}/servicecontracts | Toevoegen van een servicecontract aan een slim apparaat
 *SysSmartDevicesApi* | [**sysSmartDevicesGetSmartChargingSessions**](docs/Api/SysSmartDevicesApi.md#syssmartdevicesgetsmartchargingsessions) | **GET** /sysapi/v1.0/organizations/{organizationId}/smartdevices/{deviceId}/smartchargingsessions | Verkrijg slimme laadsessies per apparaat
+*SysSmartDevicesApi* | [**sysSmartDevicesGetSmartDevice**](docs/Api/SysSmartDevicesApi.md#syssmartdevicesgetsmartdevice) | **GET** /sysapi/v1.0/organizations/{organizationId}/smartdevices/{smartDeviceId} | Verkrijg slimme apparaten van organisatie
+*SysSmartDevicesApi* | [**sysSmartDevicesGetSmartDeviceServiceContract**](docs/Api/SysSmartDevicesApi.md#syssmartdevicesgetsmartdeviceservicecontract) | **GET** /sysapi/v1.0/organizations/{organizationId}/smartdeviceservicecontracts/{contractId} | Ophalen van een slim apparaat service contract op basis van contractId
+*SysSmartDevicesApi* | [**sysSmartDevicesGetSmartDeviceServiceContracts**](docs/Api/SysSmartDevicesApi.md#syssmartdevicesgetsmartdeviceservicecontracts) | **GET** /sysapi/v1.0/organizations/{organizationId}/smartdevices/{smartDeviceId}/servicecontracts | Ophalen van alle service contracten van een slim apparaat op basis van smartDeviceId
 *SysSmartDevicesApi* | [**sysSmartDevicesGetSmartDevices**](docs/Api/SysSmartDevicesApi.md#syssmartdevicesgetsmartdevices) | **GET** /sysapi/v1.0/organizations/{organizationId}/smartdevices | Verkrijg slimme apparaten van organisatie
 *SysTelemetryApi* | [**sysTelemetryGetMeansOfProductionTelemetryById**](docs/Api/SysTelemetryApi.md#systelemetrygetmeansofproductiontelemetrybyid) | **GET** /sysapi/v1.0/telemetryreadings/meansofproductionconnection/{id} | Opvragen telemetrie van productiemiddel door middel van het ID van de aansluiting
 *SysTelemetryApi* | [**sysTelemetryGetTelemetry**](docs/Api/SysTelemetryApi.md#systelemetrygettelemetry) | **GET** /sysapi/v1.0/telemetryreadings/{ean} | Opvragen telemetrie aan de hand van een EAN
 *SysTelemetryApi* | [**sysTelemetryPostTelemetryReadings**](docs/Api/SysTelemetryApi.md#systelemetryposttelemetryreadings) | **POST** /sysapi/v1.0/telemetryreadings/{ean} | Inladen telemetrie voor een EAN
-*SysTerminationFeesApi* | [**sysTerminationFeesCalculateTerminationFeeForContract**](docs/Api/SysTerminationFeesApi.md#systerminationfeescalculateterminationfeeforcontract) | **GET** /sysapi/v1.0/terminationfees/calculateForContract/{contractId} | Berekent de opzegvergoeding voor een contract op de opzegdatum
-*SysTerminationFeesApi* | [**sysTerminationFeesCalculateTerminationFeesForConnection**](docs/Api/SysTerminationFeesApi.md#systerminationfeescalculateterminationfeesforconnection) | **GET** /sysapi/v1.0/terminationfees/calculateForConnection/{connectionId} | Berekent de opzegvergoedingen voor een aansluiting op de opzegdatum
-*SysTerminationFeesApi* | [**sysTerminationFeesGetCalculationTypeForContract**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetcalculationtypeforcontract) | **GET** /sysapi/v1.0/terminationfees/calculationTypeByContract/{contractId} | Haalt het type TerminationFee berekening op voor een energielevering- of meeliftcontract.
-*SysTerminationFeesApi* | [**sysTerminationFeesGetCalculationTypesForConnection**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetcalculationtypesforconnection) | **GET** /sysapi/v1.0/terminationfees/calculationTypesByConnection/{connectionId} | Haalt de type TerminationFee berekeningen op voor een aansluiting.
+*SysTerminationFeesApi* | [**sysTerminationFeesCalculateTerminationFeeForContract**](docs/Api/SysTerminationFeesApi.md#systerminationfeescalculateterminationfeeforcontract) | **GET** /sysapi/v1.0/terminationfees/calculateForContract/{contractId} | Berekent een indicatieve opzegvergoeding voor een contract
+*SysTerminationFeesApi* | [**sysTerminationFeesCalculateTerminationFeesForConnection**](docs/Api/SysTerminationFeesApi.md#systerminationfeescalculateterminationfeesforconnection) | **GET** /sysapi/v1.0/terminationfees/calculateForConnection/{connectionId} | Berekent een indicatieve opzegvergoeding voor een aansluiting
+*SysTerminationFeesApi* | [**sysTerminationFeesGetCalculationTypeForContract**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetcalculationtypeforcontract) | **GET** /sysapi/v1.0/terminationfees/calculationTypeByContract/{contractId} | Geeft het type opzegvergoeding terug voor een energielevering- of meeliftcontract
+*SysTerminationFeesApi* | [**sysTerminationFeesGetCalculationTypesForConnection**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetcalculationtypesforconnection) | **GET** /sysapi/v1.0/terminationfees/calculationTypesByConnection/{connectionId} | Geeft het type opzegvergoeding terug voor een aansluiting
 *SysTerminationFeesApi* | [**sysTerminationFeesGetReferenceProposition**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetreferenceproposition) | **GET** /sysapi/v1.0/terminationfees/referencePropositionsByContract/{contractId} | Haalt de referentiepropositie voor een energieleveringcontract op en een eventuele referentiepropositie voor een bijbehorende meeliftpropositie.
 *SysTerminationFeesApi* | [**sysTerminationFeesGetTerminationFeesByConnection**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetterminationfeesbyconnection) | **GET** /sysapi/v1.0/terminationfees/byConnection/{connectionId} | Haalt de opzegvergoedingen op die bij een aansluiting horen
-*SysTerminationFeesApi* | [**sysTerminationFeesGetTerminationFeesByInvoice**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetterminationfeesbyinvoice) | **GET** /sysapi/v1.0/terminationfees/byInvoice/{invoiceId} | Haalt de opzegvergoedingen op die bij een factuur horen
-*SysValidateMeterReadingApi* | [**sysValidateMeterReadingPost**](docs/Api/SysValidateMeterReadingApi.md#sysvalidatemeterreadingpost) | **POST** /sysapi/v1.0/validatemeterreading | 
+*SysTerminationFeesApi* | [**sysTerminationFeesGetTerminationFeesByInvoice**](docs/Api/SysTerminationFeesApi.md#systerminationfeesgetterminationfeesbyinvoice) | **GET** /sysapi/v1.0/terminationfees/byInvoice/{invoiceId} | Haalt de gefactureerde opzegvergoedingen op voor een specifieke factuur
+*SysZipAreaTaxCreditProjectApi* | [**sysZipAreaTaxCreditProjectDeleteZipAreaEnergyTaxCreditProject**](docs/Api/SysZipAreaTaxCreditProjectApi.md#syszipareataxcreditprojectdeletezipareaenergytaxcreditproject) | **DELETE** /sysapi/v1.0/zipareaenergytaxcreditprojects/{zipAreaEnergyTaxCreditProjectId} | Verwijder een postcoderoosproject
+*SysZipAreaTaxCreditProjectApi* | [**sysZipAreaTaxCreditProjectGetZipAreaEnergyTaxCreditProjects**](docs/Api/SysZipAreaTaxCreditProjectApi.md#syszipareataxcreditprojectgetzipareaenergytaxcreditprojects) | **GET** /sysapi/v1.0/zipareaenergytaxcreditprojects | Verkrijg een lijst van postcoderoosprojecten.
+*SysZipAreaTaxCreditProjectApi* | [**sysZipAreaTaxCreditProjectPostZipAreaEnergyTaxCreditProject**](docs/Api/SysZipAreaTaxCreditProjectApi.md#syszipareataxcreditprojectpostzipareaenergytaxcreditproject) | **POST** /sysapi/v1.0/zipareaenergytaxcreditprojects | Voeg een nieuw postcoderoosproject toe.
+*SysZipAreaTaxCreditProjectApi* | [**sysZipAreaTaxCreditProjectPutZipAreaEnergyTaxCreditProject**](docs/Api/SysZipAreaTaxCreditProjectApi.md#syszipareataxcreditprojectputzipareaenergytaxcreditproject) | **PUT** /sysapi/v1.0/zipareaenergytaxcreditprojects/{zipAreaEnergyTaxCreditProjectId} | Wijzig een postcoderoosproject
 
 
 ## Documentation For Models
 
- - [EcedoERPCRMInterfaceApiAPIProcessLogPostData](docs/Model/EcedoERPCRMInterfaceApiAPIProcessLogPostData.md)
+ - [EcedoERPCRMInterfaceApiActiveBillingItemGroupPutData](docs/Model/EcedoERPCRMInterfaceApiActiveBillingItemGroupPutData.md)
+ - [EcedoERPCRMInterfaceApiAddRenewedEvChargeCardContractPostData](docs/Model/EcedoERPCRMInterfaceApiAddRenewedEvChargeCardContractPostData.md)
  - [EcedoERPCRMInterfaceApiAddress](docs/Model/EcedoERPCRMInterfaceApiAddress.md)
  - [EcedoERPCRMInterfaceApiAddressPostData](docs/Model/EcedoERPCRMInterfaceApiAddressPostData.md)
+ - [EcedoERPCRMInterfaceApiAddressPutData](docs/Model/EcedoERPCRMInterfaceApiAddressPutData.md)
  - [EcedoERPCRMInterfaceApiAdvanceAgreedPaymentPerConnection](docs/Model/EcedoERPCRMInterfaceApiAdvanceAgreedPaymentPerConnection.md)
  - [EcedoERPCRMInterfaceApiAdvancePayment](docs/Model/EcedoERPCRMInterfaceApiAdvancePayment.md)
+ - [EcedoERPCRMInterfaceApiAdvancePaymentBase](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentBase.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentPerConnection](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentPerConnection.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentPostData](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentPostData.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentPutData](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentPutData.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentRow](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentRow.md)
  - [EcedoERPCRMInterfaceApiAgreedAmountSupportedResult](docs/Model/EcedoERPCRMInterfaceApiAgreedAmountSupportedResult.md)
+ - [EcedoERPCRMInterfaceApiAnnualPriceBreakdown](docs/Model/EcedoERPCRMInterfaceApiAnnualPriceBreakdown.md)
+ - [EcedoERPCRMInterfaceApiAnnualPriceBreakdownAdvancePayment](docs/Model/EcedoERPCRMInterfaceApiAnnualPriceBreakdownAdvancePayment.md)
+ - [EcedoERPCRMInterfaceApiAnnualPriceBreakdownBase](docs/Model/EcedoERPCRMInterfaceApiAnnualPriceBreakdownBase.md)
+ - [EcedoERPCRMInterfaceApiAnnualPriceBreakdownPerConnection](docs/Model/EcedoERPCRMInterfaceApiAnnualPriceBreakdownPerConnection.md)
+ - [EcedoERPCRMInterfaceApiAnnualPriceBreakdownPerConnectionBase](docs/Model/EcedoERPCRMInterfaceApiAnnualPriceBreakdownPerConnectionBase.md)
+ - [EcedoERPCRMInterfaceApiAnnualPriceBreakdownPerConnectionV11](docs/Model/EcedoERPCRMInterfaceApiAnnualPriceBreakdownPerConnectionV11.md)
+ - [EcedoERPCRMInterfaceApiAnnualPriceBreakdownV11](docs/Model/EcedoERPCRMInterfaceApiAnnualPriceBreakdownV11.md)
  - [EcedoERPCRMInterfaceApiAnnualStandardUsage](docs/Model/EcedoERPCRMInterfaceApiAnnualStandardUsage.md)
+ - [EcedoERPCRMInterfaceApiAnnualStandardUsagePostData](docs/Model/EcedoERPCRMInterfaceApiAnnualStandardUsagePostData.md)
  - [EcedoERPCRMInterfaceApiBaseContract](docs/Model/EcedoERPCRMInterfaceApiBaseContract.md)
+ - [EcedoERPCRMInterfaceApiBaseImbalanceFdrPostData](docs/Model/EcedoERPCRMInterfaceApiBaseImbalanceFdrPostData.md)
+ - [EcedoERPCRMInterfaceApiBaseInvoiceRowPostData](docs/Model/EcedoERPCRMInterfaceApiBaseInvoiceRowPostData.md)
  - [EcedoERPCRMInterfaceApiBillingItem](docs/Model/EcedoERPCRMInterfaceApiBillingItem.md)
  - [EcedoERPCRMInterfaceApiBillingItemGroup](docs/Model/EcedoERPCRMInterfaceApiBillingItemGroup.md)
+ - [EcedoERPCRMInterfaceApiBillingItemGroupPostData](docs/Model/EcedoERPCRMInterfaceApiBillingItemGroupPostData.md)
+ - [EcedoERPCRMInterfaceApiBillingItemGroupPostResult](docs/Model/EcedoERPCRMInterfaceApiBillingItemGroupPostResult.md)
+ - [EcedoERPCRMInterfaceApiBillingItemGroupPutData](docs/Model/EcedoERPCRMInterfaceApiBillingItemGroupPutData.md)
  - [EcedoERPCRMInterfaceApiBillingItemPostData](docs/Model/EcedoERPCRMInterfaceApiBillingItemPostData.md)
  - [EcedoERPCRMInterfaceApiBillingItemPostResult](docs/Model/EcedoERPCRMInterfaceApiBillingItemPostResult.md)
  - [EcedoERPCRMInterfaceApiBillingItemPrice](docs/Model/EcedoERPCRMInterfaceApiBillingItemPrice.md)
  - [EcedoERPCRMInterfaceApiBillingItemPutData](docs/Model/EcedoERPCRMInterfaceApiBillingItemPutData.md)
+ - [EcedoERPCRMInterfaceApiBusinessCalculatedTerminationFee](docs/Model/EcedoERPCRMInterfaceApiBusinessCalculatedTerminationFee.md)
  - [EcedoERPCRMInterfaceApiCalculateAnnualStandardUsagePostData](docs/Model/EcedoERPCRMInterfaceApiCalculateAnnualStandardUsagePostData.md)
  - [EcedoERPCRMInterfaceApiCalculatedMeterReading](docs/Model/EcedoERPCRMInterfaceApiCalculatedMeterReading.md)
  - [EcedoERPCRMInterfaceApiCalculatedTerminationFee](docs/Model/EcedoERPCRMInterfaceApiCalculatedTerminationFee.md)
+ - [EcedoERPCRMInterfaceApiCancelAdvancePaymentInvoicesResult](docs/Model/EcedoERPCRMInterfaceApiCancelAdvancePaymentInvoicesResult.md)
  - [EcedoERPCRMInterfaceApiCancelFlowPostData](docs/Model/EcedoERPCRMInterfaceApiCancelFlowPostData.md)
+ - [EcedoERPCRMInterfaceApiCdrPostData](docs/Model/EcedoERPCRMInterfaceApiCdrPostData.md)
  - [EcedoERPCRMInterfaceApiCertiQEan](docs/Model/EcedoERPCRMInterfaceApiCertiQEan.md)
  - [EcedoERPCRMInterfaceApiCertiQReport](docs/Model/EcedoERPCRMInterfaceApiCertiQReport.md)
+ - [EcedoERPCRMInterfaceApiCertificate](docs/Model/EcedoERPCRMInterfaceApiCertificate.md)
+ - [EcedoERPCRMInterfaceApiCertificatePostData](docs/Model/EcedoERPCRMInterfaceApiCertificatePostData.md)
+ - [EcedoERPCRMInterfaceApiCertificatePostResult](docs/Model/EcedoERPCRMInterfaceApiCertificatePostResult.md)
  - [EcedoERPCRMInterfaceApiCertiqDashboardData](docs/Model/EcedoERPCRMInterfaceApiCertiqDashboardData.md)
  - [EcedoERPCRMInterfaceApiCertiqDashboardDataPerPeriod](docs/Model/EcedoERPCRMInterfaceApiCertiqDashboardDataPerPeriod.md)
  - [EcedoERPCRMInterfaceApiCertiqStatisticsPerEan](docs/Model/EcedoERPCRMInterfaceApiCertiqStatisticsPerEan.md)
  - [EcedoERPCRMInterfaceApiChangeAllocationMethodPostData](docs/Model/EcedoERPCRMInterfaceApiChangeAllocationMethodPostData.md)
  - [EcedoERPCRMInterfaceApiChargeSessionInvoiceLetter](docs/Model/EcedoERPCRMInterfaceApiChargeSessionInvoiceLetter.md)
- - [EcedoERPCRMInterfaceApiClientKeyCreateData](docs/Model/EcedoERPCRMInterfaceApiClientKeyCreateData.md)
- - [EcedoERPCRMInterfaceApiClientMandate](docs/Model/EcedoERPCRMInterfaceApiClientMandate.md)
- - [EcedoERPCRMInterfaceApiClientMandateResult](docs/Model/EcedoERPCRMInterfaceApiClientMandateResult.md)
+ - [EcedoERPCRMInterfaceApiClickDealFixationPeriodPostData](docs/Model/EcedoERPCRMInterfaceApiClickDealFixationPeriodPostData.md)
+ - [EcedoERPCRMInterfaceApiClickDealPostData](docs/Model/EcedoERPCRMInterfaceApiClickDealPostData.md)
+ - [EcedoERPCRMInterfaceApiClickDealPricePostData](docs/Model/EcedoERPCRMInterfaceApiClickDealPricePostData.md)
+ - [EcedoERPCRMInterfaceApiClickDealVolumePeriodPostData](docs/Model/EcedoERPCRMInterfaceApiClickDealVolumePeriodPostData.md)
+ - [EcedoERPCRMInterfaceApiClickDealVolumePostData](docs/Model/EcedoERPCRMInterfaceApiClickDealVolumePostData.md)
  - [EcedoERPCRMInterfaceApiCombinedPriceComponentPrice](docs/Model/EcedoERPCRMInterfaceApiCombinedPriceComponentPrice.md)
  - [EcedoERPCRMInterfaceApiCombinedPricesResult](docs/Model/EcedoERPCRMInterfaceApiCombinedPricesResult.md)
  - [EcedoERPCRMInterfaceApiCompactInvoiceUsageCalculationRow](docs/Model/EcedoERPCRMInterfaceApiCompactInvoiceUsageCalculationRow.md)
+ - [EcedoERPCRMInterfaceApiCompanyLabel](docs/Model/EcedoERPCRMInterfaceApiCompanyLabel.md)
  - [EcedoERPCRMInterfaceApiConnection](docs/Model/EcedoERPCRMInterfaceApiConnection.md)
  - [EcedoERPCRMInterfaceApiConnectionContract](docs/Model/EcedoERPCRMInterfaceApiConnectionContract.md)
  - [EcedoERPCRMInterfaceApiConnectionContractGroupPostResult](docs/Model/EcedoERPCRMInterfaceApiConnectionContractGroupPostResult.md)
@@ -370,13 +476,23 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiConnectionPropertyPostData](docs/Model/EcedoERPCRMInterfaceApiConnectionPropertyPostData.md)
  - [EcedoERPCRMInterfaceApiConnectionPutData](docs/Model/EcedoERPCRMInterfaceApiConnectionPutData.md)
  - [EcedoERPCRMInterfaceApiConnectionTerminationFeeTypes](docs/Model/EcedoERPCRMInterfaceApiConnectionTerminationFeeTypes.md)
+ - [EcedoERPCRMInterfaceApiConnectionUsage](docs/Model/EcedoERPCRMInterfaceApiConnectionUsage.md)
+ - [EcedoERPCRMInterfaceApiConnectionUsageGroup](docs/Model/EcedoERPCRMInterfaceApiConnectionUsageGroup.md)
+ - [EcedoERPCRMInterfaceApiConnectionUsageGroupPostData](docs/Model/EcedoERPCRMInterfaceApiConnectionUsageGroupPostData.md)
+ - [EcedoERPCRMInterfaceApiConnectionUsageGroupPostResult](docs/Model/EcedoERPCRMInterfaceApiConnectionUsageGroupPostResult.md)
+ - [EcedoERPCRMInterfaceApiConnectionUsageGroupPutData](docs/Model/EcedoERPCRMInterfaceApiConnectionUsageGroupPutData.md)
+ - [EcedoERPCRMInterfaceApiConnectionUsagePostData](docs/Model/EcedoERPCRMInterfaceApiConnectionUsagePostData.md)
  - [EcedoERPCRMInterfaceApiConnectionsConnectionGroupPostData](docs/Model/EcedoERPCRMInterfaceApiConnectionsConnectionGroupPostData.md)
  - [EcedoERPCRMInterfaceApiConnectionsConnectionGroupPostDataProcessSettingsPostData](docs/Model/EcedoERPCRMInterfaceApiConnectionsConnectionGroupPostDataProcessSettingsPostData.md)
  - [EcedoERPCRMInterfaceApiContract](docs/Model/EcedoERPCRMInterfaceApiContract.md)
  - [EcedoERPCRMInterfaceApiContractImportPostData](docs/Model/EcedoERPCRMInterfaceApiContractImportPostData.md)
+ - [EcedoERPCRMInterfaceApiContractPostData](docs/Model/EcedoERPCRMInterfaceApiContractPostData.md)
  - [EcedoERPCRMInterfaceApiContractPostResult](docs/Model/EcedoERPCRMInterfaceApiContractPostResult.md)
  - [EcedoERPCRMInterfaceApiContractProperty](docs/Model/EcedoERPCRMInterfaceApiContractProperty.md)
  - [EcedoERPCRMInterfaceApiContractPropertyPostData](docs/Model/EcedoERPCRMInterfaceApiContractPropertyPostData.md)
+ - [EcedoERPCRMInterfaceApiContractPutData](docs/Model/EcedoERPCRMInterfaceApiContractPutData.md)
+ - [EcedoERPCRMInterfaceApiContractStartDateResult](docs/Model/EcedoERPCRMInterfaceApiContractStartDateResult.md)
+ - [EcedoERPCRMInterfaceApiContractTerminationFee](docs/Model/EcedoERPCRMInterfaceApiContractTerminationFee.md)
  - [EcedoERPCRMInterfaceApiContractTerminationFeeBase](docs/Model/EcedoERPCRMInterfaceApiContractTerminationFeeBase.md)
  - [EcedoERPCRMInterfaceApiContractTerminationFeeType](docs/Model/EcedoERPCRMInterfaceApiContractTerminationFeeType.md)
  - [EcedoERPCRMInterfaceApiCreditInvoicePostData](docs/Model/EcedoERPCRMInterfaceApiCreditInvoicePostData.md)
@@ -393,6 +509,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiDayP4MeterReadings](docs/Model/EcedoERPCRMInterfaceApiDayP4MeterReadings.md)
  - [EcedoERPCRMInterfaceApiDeal](docs/Model/EcedoERPCRMInterfaceApiDeal.md)
  - [EcedoERPCRMInterfaceApiDebtor](docs/Model/EcedoERPCRMInterfaceApiDebtor.md)
+ - [EcedoERPCRMInterfaceApiDebtorBasePostData](docs/Model/EcedoERPCRMInterfaceApiDebtorBasePostData.md)
  - [EcedoERPCRMInterfaceApiDebtorPostData](docs/Model/EcedoERPCRMInterfaceApiDebtorPostData.md)
  - [EcedoERPCRMInterfaceApiDebtorProperty](docs/Model/EcedoERPCRMInterfaceApiDebtorProperty.md)
  - [EcedoERPCRMInterfaceApiDebtorPropertyPostData](docs/Model/EcedoERPCRMInterfaceApiDebtorPropertyPostData.md)
@@ -405,12 +522,26 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiDraftAnnualStandardUsageForConnection](docs/Model/EcedoERPCRMInterfaceApiDraftAnnualStandardUsageForConnection.md)
  - [EcedoERPCRMInterfaceApiDraftBillingItem](docs/Model/EcedoERPCRMInterfaceApiDraftBillingItem.md)
  - [EcedoERPCRMInterfaceApiDraftBillingItemsForConnection](docs/Model/EcedoERPCRMInterfaceApiDraftBillingItemsForConnection.md)
+ - [EcedoERPCRMInterfaceApiDtoBillingItemGroupBillingItemGroup](docs/Model/EcedoERPCRMInterfaceApiDtoBillingItemGroupBillingItemGroup.md)
+ - [EcedoERPCRMInterfaceApiDtoGridOperatorGridOperatorApiResponse](docs/Model/EcedoERPCRMInterfaceApiDtoGridOperatorGridOperatorApiResponse.md)
+ - [EcedoERPCRMInterfaceApiDtoPriceBlockPriceBlock](docs/Model/EcedoERPCRMInterfaceApiDtoPriceBlockPriceBlock.md)
+ - [EcedoERPCRMInterfaceApiDtoPriceBlockPriceBlockGroup](docs/Model/EcedoERPCRMInterfaceApiDtoPriceBlockPriceBlockGroup.md)
+ - [EcedoERPCRMInterfaceApiDtoPriceBlockPriceBlockTimeSpan](docs/Model/EcedoERPCRMInterfaceApiDtoPriceBlockPriceBlockTimeSpan.md)
+ - [EcedoERPCRMInterfaceApiDtoServiceContractEvChargerServiceContractApiDto](docs/Model/EcedoERPCRMInterfaceApiDtoServiceContractEvChargerServiceContractApiDto.md)
+ - [EcedoERPCRMInterfaceApiDtoServiceContractMeansOfProductionConnectionServiceContractApiDto](docs/Model/EcedoERPCRMInterfaceApiDtoServiceContractMeansOfProductionConnectionServiceContractApiDto.md)
+ - [EcedoERPCRMInterfaceApiDtoServiceContractServiceContractApiDto](docs/Model/EcedoERPCRMInterfaceApiDtoServiceContractServiceContractApiDto.md)
+ - [EcedoERPCRMInterfaceApiDtoServiceContractServiceContractPostData](docs/Model/EcedoERPCRMInterfaceApiDtoServiceContractServiceContractPostData.md)
+ - [EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto](docs/Model/EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto.md)
  - [EcedoERPCRMInterfaceApiEditMoveFlow](docs/Model/EcedoERPCRMInterfaceApiEditMoveFlow.md)
+ - [EcedoERPCRMInterfaceApiElectricityPriceData](docs/Model/EcedoERPCRMInterfaceApiElectricityPriceData.md)
  - [EcedoERPCRMInterfaceApiEmailResponse](docs/Model/EcedoERPCRMInterfaceApiEmailResponse.md)
  - [EcedoERPCRMInterfaceApiEnergieInkoopContract](docs/Model/EcedoERPCRMInterfaceApiEnergieInkoopContract.md)
+ - [EcedoERPCRMInterfaceApiEnergieInkoopContractPostData](docs/Model/EcedoERPCRMInterfaceApiEnergieInkoopContractPostData.md)
+ - [EcedoERPCRMInterfaceApiEnergieInkoopContractPostResult](docs/Model/EcedoERPCRMInterfaceApiEnergieInkoopContractPostResult.md)
  - [EcedoERPCRMInterfaceApiEnergieleveringConnectionContract](docs/Model/EcedoERPCRMInterfaceApiEnergieleveringConnectionContract.md)
  - [EcedoERPCRMInterfaceApiEnergieleveringContractPostData](docs/Model/EcedoERPCRMInterfaceApiEnergieleveringContractPostData.md)
  - [EcedoERPCRMInterfaceApiEnergieleveringContractPutData](docs/Model/EcedoERPCRMInterfaceApiEnergieleveringContractPutData.md)
+ - [EcedoERPCRMInterfaceApiEnergyApplicationEvent](docs/Model/EcedoERPCRMInterfaceApiEnergyApplicationEvent.md)
  - [EcedoERPCRMInterfaceApiEntityProperty](docs/Model/EcedoERPCRMInterfaceApiEntityProperty.md)
  - [EcedoERPCRMInterfaceApiEntityPropertyDefinition](docs/Model/EcedoERPCRMInterfaceApiEntityPropertyDefinition.md)
  - [EcedoERPCRMInterfaceApiEntityPropertyPostData](docs/Model/EcedoERPCRMInterfaceApiEntityPropertyPostData.md)
@@ -418,28 +549,61 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiEntityPropertyValuePostData](docs/Model/EcedoERPCRMInterfaceApiEntityPropertyValuePostData.md)
  - [EcedoERPCRMInterfaceApiErrorMessage400](docs/Model/EcedoERPCRMInterfaceApiErrorMessage400.md)
  - [EcedoERPCRMInterfaceApiErrorMessage401](docs/Model/EcedoERPCRMInterfaceApiErrorMessage401.md)
+ - [EcedoERPCRMInterfaceApiErrorMessage404](docs/Model/EcedoERPCRMInterfaceApiErrorMessage404.md)
  - [EcedoERPCRMInterfaceApiErrorMessageObject400](docs/Model/EcedoERPCRMInterfaceApiErrorMessageObject400.md)
  - [EcedoERPCRMInterfaceApiErrorMessageObject401](docs/Model/EcedoERPCRMInterfaceApiErrorMessageObject401.md)
+ - [EcedoERPCRMInterfaceApiErrorMessageObject404](docs/Model/EcedoERPCRMInterfaceApiErrorMessageObject404.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardActivatePostData](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardActivatePostData.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardActivateReplacementPostData](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardActivateReplacementPostData.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardCdrPostData](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardCdrPostData.md)
  - [EcedoERPCRMInterfaceApiEvChargeCardContract](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardContract.md)
- - [EcedoERPCRMInterfaceApiEvChargerServiceContractData](docs/Model/EcedoERPCRMInterfaceApiEvChargerServiceContractData.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardContractPostDataEvChargeCardContract](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardContractPostDataEvChargeCardContract.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardCreditBase](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardCreditBase.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardCreditGetData](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardCreditGetData.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardCreditPostData](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardCreditPostData.md)
+ - [EcedoERPCRMInterfaceApiEvChargeCardCreditPutData](docs/Model/EcedoERPCRMInterfaceApiEvChargeCardCreditPutData.md)
+ - [EcedoERPCRMInterfaceApiEvChargerAddress](docs/Model/EcedoERPCRMInterfaceApiEvChargerAddress.md)
+ - [EcedoERPCRMInterfaceApiEvChargerCdrData](docs/Model/EcedoERPCRMInterfaceApiEvChargerCdrData.md)
+ - [EcedoERPCRMInterfaceApiEvChargerLocationPutData](docs/Model/EcedoERPCRMInterfaceApiEvChargerLocationPutData.md)
+ - [EcedoERPCRMInterfaceApiEvChargerPostData](docs/Model/EcedoERPCRMInterfaceApiEvChargerPostData.md)
+ - [EcedoERPCRMInterfaceApiEvChargerPutData](docs/Model/EcedoERPCRMInterfaceApiEvChargerPutData.md)
+ - [EcedoERPCRMInterfaceApiEvchargerContractData](docs/Model/EcedoERPCRMInterfaceApiEvchargerContractData.md)
+ - [EcedoERPCRMInterfaceApiEvseContractPostData](docs/Model/EcedoERPCRMInterfaceApiEvseContractPostData.md)
+ - [EcedoERPCRMInterfaceApiEvsePostData](docs/Model/EcedoERPCRMInterfaceApiEvsePostData.md)
  - [EcedoERPCRMInterfaceApiExpectedAnnualStandardUsage](docs/Model/EcedoERPCRMInterfaceApiExpectedAnnualStandardUsage.md)
  - [EcedoERPCRMInterfaceApiExpectedAnnualStandardUsagePostData](docs/Model/EcedoERPCRMInterfaceApiExpectedAnnualStandardUsagePostData.md)
  - [EcedoERPCRMInterfaceApiExpectedSettlementInvoicePostData](docs/Model/EcedoERPCRMInterfaceApiExpectedSettlementInvoicePostData.md)
  - [EcedoERPCRMInterfaceApiExpectedSettlementInvoiceResult](docs/Model/EcedoERPCRMInterfaceApiExpectedSettlementInvoiceResult.md)
  - [EcedoERPCRMInterfaceApiExpectedYield](docs/Model/EcedoERPCRMInterfaceApiExpectedYield.md)
+ - [EcedoERPCRMInterfaceApiExpectedYieldBase](docs/Model/EcedoERPCRMInterfaceApiExpectedYieldBase.md)
+ - [EcedoERPCRMInterfaceApiExtendedElectricityMeter](docs/Model/EcedoERPCRMInterfaceApiExtendedElectricityMeter.md)
+ - [EcedoERPCRMInterfaceApiExtendedGasMeter](docs/Model/EcedoERPCRMInterfaceApiExtendedGasMeter.md)
  - [EcedoERPCRMInterfaceApiExtendedMeter](docs/Model/EcedoERPCRMInterfaceApiExtendedMeter.md)
  - [EcedoERPCRMInterfaceApiExtendedMeteringPoint](docs/Model/EcedoERPCRMInterfaceApiExtendedMeteringPoint.md)
+ - [EcedoERPCRMInterfaceApiExterneOpwekContract](docs/Model/EcedoERPCRMInterfaceApiExterneOpwekContract.md)
+ - [EcedoERPCRMInterfaceApiExterneOpwekContractConnection](docs/Model/EcedoERPCRMInterfaceApiExterneOpwekContractConnection.md)
+ - [EcedoERPCRMInterfaceApiExterneOpwekContractPostData](docs/Model/EcedoERPCRMInterfaceApiExterneOpwekContractPostData.md)
+ - [EcedoERPCRMInterfaceApiExterneOpwekContractPutData](docs/Model/EcedoERPCRMInterfaceApiExterneOpwekContractPutData.md)
+ - [EcedoERPCRMInterfaceApiFinancialDetails](docs/Model/EcedoERPCRMInterfaceApiFinancialDetails.md)
  - [EcedoERPCRMInterfaceApiFullPerson](docs/Model/EcedoERPCRMInterfaceApiFullPerson.md)
  - [EcedoERPCRMInterfaceApiFullPersonPostData](docs/Model/EcedoERPCRMInterfaceApiFullPersonPostData.md)
  - [EcedoERPCRMInterfaceApiFullPersonPostResult](docs/Model/EcedoERPCRMInterfaceApiFullPersonPostResult.md)
+ - [EcedoERPCRMInterfaceApiGasPriceData](docs/Model/EcedoERPCRMInterfaceApiGasPriceData.md)
  - [EcedoERPCRMInterfaceApiGdprOrganization](docs/Model/EcedoERPCRMInterfaceApiGdprOrganization.md)
  - [EcedoERPCRMInterfaceApiGenerateDocumentPostData](docs/Model/EcedoERPCRMInterfaceApiGenerateDocumentPostData.md)
  - [EcedoERPCRMInterfaceApiGreeningOption](docs/Model/EcedoERPCRMInterfaceApiGreeningOption.md)
+ - [EcedoERPCRMInterfaceApiGridAreaConnectionProperty](docs/Model/EcedoERPCRMInterfaceApiGridAreaConnectionProperty.md)
  - [EcedoERPCRMInterfaceApiHasContractInPeriodResponse](docs/Model/EcedoERPCRMInterfaceApiHasContractInPeriodResponse.md)
+ - [EcedoERPCRMInterfaceApiHistoricalAnnualStandardUsage](docs/Model/EcedoERPCRMInterfaceApiHistoricalAnnualStandardUsage.md)
+ - [EcedoERPCRMInterfaceApiImbalanceFdrPostData](docs/Model/EcedoERPCRMInterfaceApiImbalanceFdrPostData.md)
+ - [EcedoERPCRMInterfaceApiIntP4MeterReading](docs/Model/EcedoERPCRMInterfaceApiIntP4MeterReading.md)
+ - [EcedoERPCRMInterfaceApiIntP4MeterReadings](docs/Model/EcedoERPCRMInterfaceApiIntP4MeterReadings.md)
  - [EcedoERPCRMInterfaceApiInvoice](docs/Model/EcedoERPCRMInterfaceApiInvoice.md)
  - [EcedoERPCRMInterfaceApiInvoiceProcessRule](docs/Model/EcedoERPCRMInterfaceApiInvoiceProcessRule.md)
  - [EcedoERPCRMInterfaceApiInvoiceProcessRulePostData](docs/Model/EcedoERPCRMInterfaceApiInvoiceProcessRulePostData.md)
  - [EcedoERPCRMInterfaceApiInvoiceReasonResult](docs/Model/EcedoERPCRMInterfaceApiInvoiceReasonResult.md)
+ - [EcedoERPCRMInterfaceApiInvoiceRow](docs/Model/EcedoERPCRMInterfaceApiInvoiceRow.md)
+ - [EcedoERPCRMInterfaceApiInvoiceRowBase](docs/Model/EcedoERPCRMInterfaceApiInvoiceRowBase.md)
  - [EcedoERPCRMInterfaceApiInvoiceRowPostData](docs/Model/EcedoERPCRMInterfaceApiInvoiceRowPostData.md)
  - [EcedoERPCRMInterfaceApiInvoiceRowSummaryDto](docs/Model/EcedoERPCRMInterfaceApiInvoiceRowSummaryDto.md)
  - [EcedoERPCRMInterfaceApiInvoiceRowTotalsDto](docs/Model/EcedoERPCRMInterfaceApiInvoiceRowTotalsDto.md)
@@ -452,27 +616,52 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiMarketPricesPostData](docs/Model/EcedoERPCRMInterfaceApiMarketPricesPostData.md)
  - [EcedoERPCRMInterfaceApiMeansOfProduction](docs/Model/EcedoERPCRMInterfaceApiMeansOfProduction.md)
  - [EcedoERPCRMInterfaceApiMeansOfProductionCertiqDashboardData](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionCertiqDashboardData.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionCertiqEanPostData](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionCertiqEanPostData.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionCertiqEanPostResult](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionCertiqEanPostResult.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionCertiqEanPutData](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionCertiqEanPutData.md)
  - [EcedoERPCRMInterfaceApiMeansOfProductionCertiqTransactions](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionCertiqTransactions.md)
  - [EcedoERPCRMInterfaceApiMeansOfProductionConnection](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionConnection.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionConnectionPostData](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionConnectionPostData.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionConnectionPostResult](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionConnectionPostResult.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionConnectionPutData](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionConnectionPutData.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionPostData](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionPostData.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionPostResult](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionPostResult.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionProposition](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionProposition.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionPutData](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionPutData.md)
+ - [EcedoERPCRMInterfaceApiMeansOfProductionTelemetryApiDto](docs/Model/EcedoERPCRMInterfaceApiMeansOfProductionTelemetryApiDto.md)
  - [EcedoERPCRMInterfaceApiMeeliftConnectionContract](docs/Model/EcedoERPCRMInterfaceApiMeeliftConnectionContract.md)
  - [EcedoERPCRMInterfaceApiMeeliftContract](docs/Model/EcedoERPCRMInterfaceApiMeeliftContract.md)
+ - [EcedoERPCRMInterfaceApiMeeliftProposition](docs/Model/EcedoERPCRMInterfaceApiMeeliftProposition.md)
  - [EcedoERPCRMInterfaceApiMeter](docs/Model/EcedoERPCRMInterfaceApiMeter.md)
+ - [EcedoERPCRMInterfaceApiMeterIncident](docs/Model/EcedoERPCRMInterfaceApiMeterIncident.md)
+ - [EcedoERPCRMInterfaceApiMeterIncidentAccountingPoint](docs/Model/EcedoERPCRMInterfaceApiMeterIncidentAccountingPoint.md)
+ - [EcedoERPCRMInterfaceApiMeterIncidentActivityRecord](docs/Model/EcedoERPCRMInterfaceApiMeterIncidentActivityRecord.md)
+ - [EcedoERPCRMInterfaceApiMeterIncidentCollection](docs/Model/EcedoERPCRMInterfaceApiMeterIncidentCollection.md)
+ - [EcedoERPCRMInterfaceApiMeterIncidentMeter](docs/Model/EcedoERPCRMInterfaceApiMeterIncidentMeter.md)
  - [EcedoERPCRMInterfaceApiMeterReading](docs/Model/EcedoERPCRMInterfaceApiMeterReading.md)
  - [EcedoERPCRMInterfaceApiMeterReadingBase](docs/Model/EcedoERPCRMInterfaceApiMeterReadingBase.md)
+ - [EcedoERPCRMInterfaceApiMeterReadingByEventIdPostData](docs/Model/EcedoERPCRMInterfaceApiMeterReadingByEventIdPostData.md)
  - [EcedoERPCRMInterfaceApiMeterReadingCollectionEvent](docs/Model/EcedoERPCRMInterfaceApiMeterReadingCollectionEvent.md)
+ - [EcedoERPCRMInterfaceApiMeterReadingData](docs/Model/EcedoERPCRMInterfaceApiMeterReadingData.md)
  - [EcedoERPCRMInterfaceApiMeterReadingPostData](docs/Model/EcedoERPCRMInterfaceApiMeterReadingPostData.md)
  - [EcedoERPCRMInterfaceApiMeteringPoint](docs/Model/EcedoERPCRMInterfaceApiMeteringPoint.md)
  - [EcedoERPCRMInterfaceApiMeteringPointBAG](docs/Model/EcedoERPCRMInterfaceApiMeteringPointBAG.md)
+ - [EcedoERPCRMInterfaceApiMinimumAdvancePaymentMonthResult](docs/Model/EcedoERPCRMInterfaceApiMinimumAdvancePaymentMonthResult.md)
  - [EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostData](docs/Model/EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostData.md)
  - [EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostResult](docs/Model/EcedoERPCRMInterfaceApiMoveConnectionsConnectionGroupPostResult.md)
+ - [EcedoERPCRMInterfaceApiMoveEvent](docs/Model/EcedoERPCRMInterfaceApiMoveEvent.md)
  - [EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostConnectionData](docs/Model/EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostConnectionData.md)
  - [EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData](docs/Model/EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostData.md)
+ - [EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostDataBase](docs/Model/EcedoERPCRMInterfaceApiNonOrganizationDraftAdvancePaymentPostDataBase.md)
+ - [EcedoERPCRMInterfaceApiNoneCalculatedTerminationFee](docs/Model/EcedoERPCRMInterfaceApiNoneCalculatedTerminationFee.md)
  - [EcedoERPCRMInterfaceApiOnbalansFlexContract](docs/Model/EcedoERPCRMInterfaceApiOnbalansFlexContract.md)
  - [EcedoERPCRMInterfaceApiOnbalansFlexContractPostData](docs/Model/EcedoERPCRMInterfaceApiOnbalansFlexContractPostData.md)
  - [EcedoERPCRMInterfaceApiOnbalansFlexContractPostResult](docs/Model/EcedoERPCRMInterfaceApiOnbalansFlexContractPostResult.md)
  - [EcedoERPCRMInterfaceApiOnbalansFlexContractPutData](docs/Model/EcedoERPCRMInterfaceApiOnbalansFlexContractPutData.md)
  - [EcedoERPCRMInterfaceApiOpenMeasurementData](docs/Model/EcedoERPCRMInterfaceApiOpenMeasurementData.md)
  - [EcedoERPCRMInterfaceApiOpenMeasurementDetailData](docs/Model/EcedoERPCRMInterfaceApiOpenMeasurementDetailData.md)
+ - [EcedoERPCRMInterfaceApiOplaadPuntLocatieContractPostData](docs/Model/EcedoERPCRMInterfaceApiOplaadPuntLocatieContractPostData.md)
+ - [EcedoERPCRMInterfaceApiOplaadPuntLocatieContractPutData](docs/Model/EcedoERPCRMInterfaceApiOplaadPuntLocatieContractPutData.md)
  - [EcedoERPCRMInterfaceApiOrganization](docs/Model/EcedoERPCRMInterfaceApiOrganization.md)
  - [EcedoERPCRMInterfaceApiOrganizationEvent](docs/Model/EcedoERPCRMInterfaceApiOrganizationEvent.md)
  - [EcedoERPCRMInterfaceApiOrganizationEventWithWorkflowData](docs/Model/EcedoERPCRMInterfaceApiOrganizationEventWithWorkflowData.md)
@@ -480,19 +669,26 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiOrganizationPostDataProcessSettingsPostData](docs/Model/EcedoERPCRMInterfaceApiOrganizationPostDataProcessSettingsPostData.md)
  - [EcedoERPCRMInterfaceApiOrganizationPostResult](docs/Model/EcedoERPCRMInterfaceApiOrganizationPostResult.md)
  - [EcedoERPCRMInterfaceApiOrganizationSearchResult](docs/Model/EcedoERPCRMInterfaceApiOrganizationSearchResult.md)
+ - [EcedoERPCRMInterfaceApiOrganizationSubset](docs/Model/EcedoERPCRMInterfaceApiOrganizationSubset.md)
  - [EcedoERPCRMInterfaceApiOutboundEntityRevision](docs/Model/EcedoERPCRMInterfaceApiOutboundEntityRevision.md)
  - [EcedoERPCRMInterfaceApiOutstandingDebtorAmount](docs/Model/EcedoERPCRMInterfaceApiOutstandingDebtorAmount.md)
  - [EcedoERPCRMInterfaceApiP4MeterReading](docs/Model/EcedoERPCRMInterfaceApiP4MeterReading.md)
  - [EcedoERPCRMInterfaceApiP4MeterReadings](docs/Model/EcedoERPCRMInterfaceApiP4MeterReadings.md)
+ - [EcedoERPCRMInterfaceApiPassiveFlexSession](docs/Model/EcedoERPCRMInterfaceApiPassiveFlexSession.md)
+ - [EcedoERPCRMInterfaceApiPassiveImbalanceFdrPostData](docs/Model/EcedoERPCRMInterfaceApiPassiveImbalanceFdrPostData.md)
  - [EcedoERPCRMInterfaceApiPeriodicCostEventLog](docs/Model/EcedoERPCRMInterfaceApiPeriodicCostEventLog.md)
  - [EcedoERPCRMInterfaceApiPerson](docs/Model/EcedoERPCRMInterfaceApiPerson.md)
  - [EcedoERPCRMInterfaceApiPersonPostData](docs/Model/EcedoERPCRMInterfaceApiPersonPostData.md)
  - [EcedoERPCRMInterfaceApiPreNotifyContractProcessSettings](docs/Model/EcedoERPCRMInterfaceApiPreNotifyContractProcessSettings.md)
+ - [EcedoERPCRMInterfaceApiPrice](docs/Model/EcedoERPCRMInterfaceApiPrice.md)
  - [EcedoERPCRMInterfaceApiPriceComponentPrice](docs/Model/EcedoERPCRMInterfaceApiPriceComponentPrice.md)
  - [EcedoERPCRMInterfaceApiPriceData](docs/Model/EcedoERPCRMInterfaceApiPriceData.md)
  - [EcedoERPCRMInterfaceApiPriceGroupPostData](docs/Model/EcedoERPCRMInterfaceApiPriceGroupPostData.md)
  - [EcedoERPCRMInterfaceApiPricePostData](docs/Model/EcedoERPCRMInterfaceApiPricePostData.md)
+ - [EcedoERPCRMInterfaceApiPricePostDataV2](docs/Model/EcedoERPCRMInterfaceApiPricePostDataV2.md)
  - [EcedoERPCRMInterfaceApiPricesPostData](docs/Model/EcedoERPCRMInterfaceApiPricesPostData.md)
+ - [EcedoERPCRMInterfaceApiPricesPostDataV2](docs/Model/EcedoERPCRMInterfaceApiPricesPostDataV2.md)
+ - [EcedoERPCRMInterfaceApiPrivateCertificatePostData](docs/Model/EcedoERPCRMInterfaceApiPrivateCertificatePostData.md)
  - [EcedoERPCRMInterfaceApiProducerSwitchPostData](docs/Model/EcedoERPCRMInterfaceApiProducerSwitchPostData.md)
  - [EcedoERPCRMInterfaceApiProductGroup](docs/Model/EcedoERPCRMInterfaceApiProductGroup.md)
  - [EcedoERPCRMInterfaceApiProductUnit](docs/Model/EcedoERPCRMInterfaceApiProductUnit.md)
@@ -501,11 +697,20 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiProductUnitOrderPostData](docs/Model/EcedoERPCRMInterfaceApiProductUnitOrderPostData.md)
  - [EcedoERPCRMInterfaceApiProductUnitPostData](docs/Model/EcedoERPCRMInterfaceApiProductUnitPostData.md)
  - [EcedoERPCRMInterfaceApiProductUnitPostResult](docs/Model/EcedoERPCRMInterfaceApiProductUnitPostResult.md)
+ - [EcedoERPCRMInterfaceApiProductUnitReadingUsageFixedPriceRow](docs/Model/EcedoERPCRMInterfaceApiProductUnitReadingUsageFixedPriceRow.md)
+ - [EcedoERPCRMInterfaceApiProductUnitReadingUsagePropositionPriceRow](docs/Model/EcedoERPCRMInterfaceApiProductUnitReadingUsagePropositionPriceRow.md)
+ - [EcedoERPCRMInterfaceApiProductUnitReadingUsageRow](docs/Model/EcedoERPCRMInterfaceApiProductUnitReadingUsageRow.md)
  - [EcedoERPCRMInterfaceApiProductUnitUsage](docs/Model/EcedoERPCRMInterfaceApiProductUnitUsage.md)
  - [EcedoERPCRMInterfaceApiProductUnitUsageGetData](docs/Model/EcedoERPCRMInterfaceApiProductUnitUsageGetData.md)
  - [EcedoERPCRMInterfaceApiProductUnitUsagePostData](docs/Model/EcedoERPCRMInterfaceApiProductUnitUsagePostData.md)
+ - [EcedoERPCRMInterfaceApiProfileFractionSum](docs/Model/EcedoERPCRMInterfaceApiProfileFractionSum.md)
+ - [EcedoERPCRMInterfaceApiProfiledElectricitySauPeriod](docs/Model/EcedoERPCRMInterfaceApiProfiledElectricitySauPeriod.md)
+ - [EcedoERPCRMInterfaceApiProfiledGasSauPeriod](docs/Model/EcedoERPCRMInterfaceApiProfiledGasSauPeriod.md)
+ - [EcedoERPCRMInterfaceApiProfiledSauPeriod](docs/Model/EcedoERPCRMInterfaceApiProfiledSauPeriod.md)
+ - [EcedoERPCRMInterfaceApiProfiledSauPeriodResultData](docs/Model/EcedoERPCRMInterfaceApiProfiledSauPeriodResultData.md)
  - [EcedoERPCRMInterfaceApiProposalMeteringPoint](docs/Model/EcedoERPCRMInterfaceApiProposalMeteringPoint.md)
  - [EcedoERPCRMInterfaceApiProposition](docs/Model/EcedoERPCRMInterfaceApiProposition.md)
+ - [EcedoERPCRMInterfaceApiPropositionData](docs/Model/EcedoERPCRMInterfaceApiPropositionData.md)
  - [EcedoERPCRMInterfaceApiPropositionGroup](docs/Model/EcedoERPCRMInterfaceApiPropositionGroup.md)
  - [EcedoERPCRMInterfaceApiPropositionGroupPostData](docs/Model/EcedoERPCRMInterfaceApiPropositionGroupPostData.md)
  - [EcedoERPCRMInterfaceApiPropositionGroupPostResult](docs/Model/EcedoERPCRMInterfaceApiPropositionGroupPostResult.md)
@@ -513,6 +718,8 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiPropositionPostData](docs/Model/EcedoERPCRMInterfaceApiPropositionPostData.md)
  - [EcedoERPCRMInterfaceApiPropositionPostResult](docs/Model/EcedoERPCRMInterfaceApiPropositionPostResult.md)
  - [EcedoERPCRMInterfaceApiPropositionPrice](docs/Model/EcedoERPCRMInterfaceApiPropositionPrice.md)
+ - [EcedoERPCRMInterfaceApiPropositionPricePutData](docs/Model/EcedoERPCRMInterfaceApiPropositionPricePutData.md)
+ - [EcedoERPCRMInterfaceApiPropositionWithPrices](docs/Model/EcedoERPCRMInterfaceApiPropositionWithPrices.md)
  - [EcedoERPCRMInterfaceApiRepresentative](docs/Model/EcedoERPCRMInterfaceApiRepresentative.md)
  - [EcedoERPCRMInterfaceApiRepresentativeBase](docs/Model/EcedoERPCRMInterfaceApiRepresentativeBase.md)
  - [EcedoERPCRMInterfaceApiRepresentativePostData](docs/Model/EcedoERPCRMInterfaceApiRepresentativePostData.md)
@@ -521,25 +728,43 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiResellerContract](docs/Model/EcedoERPCRMInterfaceApiResellerContract.md)
  - [EcedoERPCRMInterfaceApiResellerContractPostData](docs/Model/EcedoERPCRMInterfaceApiResellerContractPostData.md)
  - [EcedoERPCRMInterfaceApiResellerContractPricePostData](docs/Model/EcedoERPCRMInterfaceApiResellerContractPricePostData.md)
+ - [EcedoERPCRMInterfaceApiResellerDetail](docs/Model/EcedoERPCRMInterfaceApiResellerDetail.md)
+ - [EcedoERPCRMInterfaceApiResellerDetailPutData](docs/Model/EcedoERPCRMInterfaceApiResellerDetailPutData.md)
  - [EcedoERPCRMInterfaceApiResellerOrganization](docs/Model/EcedoERPCRMInterfaceApiResellerOrganization.md)
  - [EcedoERPCRMInterfaceApiReservation](docs/Model/EcedoERPCRMInterfaceApiReservation.md)
  - [EcedoERPCRMInterfaceApiReservationBase](docs/Model/EcedoERPCRMInterfaceApiReservationBase.md)
+ - [EcedoERPCRMInterfaceApiRover2013CalculatedTerminationFee](docs/Model/EcedoERPCRMInterfaceApiRover2013CalculatedTerminationFee.md)
+ - [EcedoERPCRMInterfaceApiRover2023CalculatedTerminationFee](docs/Model/EcedoERPCRMInterfaceApiRover2023CalculatedTerminationFee.md)
  - [EcedoERPCRMInterfaceApiSetAnnualStandardUsageTypePostData](docs/Model/EcedoERPCRMInterfaceApiSetAnnualStandardUsageTypePostData.md)
  - [EcedoERPCRMInterfaceApiSettlementEvent](docs/Model/EcedoERPCRMInterfaceApiSettlementEvent.md)
- - [EcedoERPCRMInterfaceApiSmaInvoiceDetails](docs/Model/EcedoERPCRMInterfaceApiSmaInvoiceDetails.md)
  - [EcedoERPCRMInterfaceApiSmartChargingSession](docs/Model/EcedoERPCRMInterfaceApiSmartChargingSession.md)
  - [EcedoERPCRMInterfaceApiSmartDevice](docs/Model/EcedoERPCRMInterfaceApiSmartDevice.md)
  - [EcedoERPCRMInterfaceApiSwitchEvent](docs/Model/EcedoERPCRMInterfaceApiSwitchEvent.md)
+ - [EcedoERPCRMInterfaceApiSwitchOutEvent](docs/Model/EcedoERPCRMInterfaceApiSwitchOutEvent.md)
+ - [EcedoERPCRMInterfaceApiSwitchPeriod](docs/Model/EcedoERPCRMInterfaceApiSwitchPeriod.md)
+ - [EcedoERPCRMInterfaceApiTankKaartContractPostData](docs/Model/EcedoERPCRMInterfaceApiTankKaartContractPostData.md)
+ - [EcedoERPCRMInterfaceApiTelemetryApiDto](docs/Model/EcedoERPCRMInterfaceApiTelemetryApiDto.md)
+ - [EcedoERPCRMInterfaceApiTelemetryApiDtoBase](docs/Model/EcedoERPCRMInterfaceApiTelemetryApiDtoBase.md)
  - [EcedoERPCRMInterfaceApiTelemetryData](docs/Model/EcedoERPCRMInterfaceApiTelemetryData.md)
  - [EcedoERPCRMInterfaceApiTelemetryPostData](docs/Model/EcedoERPCRMInterfaceApiTelemetryPostData.md)
+ - [EcedoERPCRMInterfaceApiTerminationFeeCalculationData](docs/Model/EcedoERPCRMInterfaceApiTerminationFeeCalculationData.md)
  - [EcedoERPCRMInterfaceApiTerminationFeeCalculationTypeResponse](docs/Model/EcedoERPCRMInterfaceApiTerminationFeeCalculationTypeResponse.md)
  - [EcedoERPCRMInterfaceApiTerminationFeeConnectionCalculations](docs/Model/EcedoERPCRMInterfaceApiTerminationFeeConnectionCalculations.md)
  - [EcedoERPCRMInterfaceApiTerminationFeeReferencePropositions](docs/Model/EcedoERPCRMInterfaceApiTerminationFeeReferencePropositions.md)
- - [EcedoERPCRMInterfaceApiUpdateMeteringPointPostData](docs/Model/EcedoERPCRMInterfaceApiUpdateMeteringPointPostData.md)
  - [EcedoERPCRMInterfaceApiUsageCalculationRow](docs/Model/EcedoERPCRMInterfaceApiUsageCalculationRow.md)
  - [EcedoERPCRMInterfaceApiValidateMeterReadingPostData](docs/Model/EcedoERPCRMInterfaceApiValidateMeterReadingPostData.md)
  - [EcedoERPCRMInterfaceApiValidateMeterReadingPostResult](docs/Model/EcedoERPCRMInterfaceApiValidateMeterReadingPostResult.md)
+ - [EcedoERPCRMInterfaceApiWeightedPrice](docs/Model/EcedoERPCRMInterfaceApiWeightedPrice.md)
+ - [EcedoERPCRMInterfaceApiWeightedPriceWeightedComponent](docs/Model/EcedoERPCRMInterfaceApiWeightedPriceWeightedComponent.md)
  - [EcedoERPCRMInterfaceApiWorkflowStep](docs/Model/EcedoERPCRMInterfaceApiWorkflowStep.md)
+ - [EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditConnectionUsageGroup](docs/Model/EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditConnectionUsageGroup.md)
+ - [EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProject](docs/Model/EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProject.md)
+ - [EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectPostData](docs/Model/EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectPostData.md)
+ - [EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectPostResult](docs/Model/EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectPostResult.md)
+ - [EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectPutData](docs/Model/EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectPutData.md)
+ - [EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectZipArea](docs/Model/EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectZipArea.md)
+ - [EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectZipAreaPostData](docs/Model/EcedoERPCRMInterfaceApiZipAreaEnergyTaxCreditProjectZipAreaPostData.md)
+ - [EcedoERPCRMInterfaceEvApiProductUnitContractPrice](docs/Model/EcedoERPCRMInterfaceEvApiProductUnitContractPrice.md)
  - [EcedoERPCRMInterfaceGDPRAddress](docs/Model/EcedoERPCRMInterfaceGDPRAddress.md)
  - [EcedoERPCRMInterfaceGDPRBusiness](docs/Model/EcedoERPCRMInterfaceGDPRBusiness.md)
  - [EcedoERPCRMInterfaceGDPRConnection](docs/Model/EcedoERPCRMInterfaceGDPRConnection.md)
@@ -555,8 +780,6 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceGDPRProductUnit](docs/Model/EcedoERPCRMInterfaceGDPRProductUnit.md)
  - [EcedoERPCRMInterfaceGDPRReadingPosition](docs/Model/EcedoERPCRMInterfaceGDPRReadingPosition.md)
  - [EcedoERPCRMInterfaceReadModelMeterMeterReadingValidationDetail](docs/Model/EcedoERPCRMInterfaceReadModelMeterMeterReadingValidationDetail.md)
- - [EcedoERPCRMInterfaceReadModelTelemetryTelemetryApiDto](docs/Model/EcedoERPCRMInterfaceReadModelTelemetryTelemetryApiDto.md)
- - [EcedoERPCRMInterfaceReadModelTelemetryTelemetryDto](docs/Model/EcedoERPCRMInterfaceReadModelTelemetryTelemetryDto.md)
  - [EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDto](docs/Model/EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDto.md)
  - [EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoConnection](docs/Model/EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoConnection.md)
  - [EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoInvoiceRow](docs/Model/EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoInvoiceRow.md)
@@ -571,15 +794,28 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvoiceLetterDtoProductUnit](docs/Model/EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvoiceLetterDtoProductUnit.md)
  - [EcedoERPCRMInterfaceReportModelCompanyLabelDto](docs/Model/EcedoERPCRMInterfaceReportModelCompanyLabelDto.md)
  - [EcedoERPCRMInterfaceReportModelConnectionDto](docs/Model/EcedoERPCRMInterfaceReportModelConnectionDto.md)
+ - [EcedoERPCRMInterfaceReportModelEanDto](docs/Model/EcedoERPCRMInterfaceReportModelEanDto.md)
  - [EcedoERPCRMInterfaceReportModelEvChargerReimbursementLetterEvChargerReimbursementInvoiceLetterDto](docs/Model/EcedoERPCRMInterfaceReportModelEvChargerReimbursementLetterEvChargerReimbursementInvoiceLetterDto.md)
  - [EcedoERPCRMInterfaceReportModelEvChargerReimbursementLetterEvChargerReimbursementInvoiceLetterDtoInvoiceRow](docs/Model/EcedoERPCRMInterfaceReportModelEvChargerReimbursementLetterEvChargerReimbursementInvoiceLetterDtoInvoiceRow.md)
+ - [EcedoERPCRMInterfaceReportModelMeansOfProductionContractProposalLetterMeansOfProductionOrganizationDto](docs/Model/EcedoERPCRMInterfaceReportModelMeansOfProductionContractProposalLetterMeansOfProductionOrganizationDto.md)
+ - [EcedoERPCRMInterfaceReportModelMeansOfProductionMeansOfProductionDto](docs/Model/EcedoERPCRMInterfaceReportModelMeansOfProductionMeansOfProductionDto.md)
+ - [EcedoERPCRMInterfaceReportModelNewAdvancePaymentDto](docs/Model/EcedoERPCRMInterfaceReportModelNewAdvancePaymentDto.md)
+ - [EcedoERPCRMInterfaceReportModelOrganizationConnectionsMailDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationConnectionsMailDto.md)
  - [EcedoERPCRMInterfaceReportModelOrganizationDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationDto.md)
+ - [EcedoERPCRMInterfaceReportModelOrganizationEnergyVKODto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationEnergyVKODto.md)
+ - [EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto.md)
+ - [EcedoERPCRMInterfaceReportModelOrganizationInvoiceDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationInvoiceDto.md)
+ - [EcedoERPCRMInterfaceReportModelOrganizationMailDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationMailDto.md)
+ - [EcedoERPCRMInterfaceReportModelOrganizationPaymentMailDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationPaymentMailDto.md)
+ - [EcedoERPCRMInterfaceReportModelOrganizationResellerDto](docs/Model/EcedoERPCRMInterfaceReportModelOrganizationResellerDto.md)
+ - [EcedoERPCRMInterfaceReportModelPriceBlockDto](docs/Model/EcedoERPCRMInterfaceReportModelPriceBlockDto.md)
  - [EcedoERPCRMInterfaceReportModelProductUnitDto](docs/Model/EcedoERPCRMInterfaceReportModelProductUnitDto.md)
  - [EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDto](docs/Model/EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDto.md)
  - [EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoConnection](docs/Model/EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoConnection.md)
  - [EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoInvoiceRow](docs/Model/EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoInvoiceRow.md)
  - [EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoProductUnit](docs/Model/EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterPurchaseInvoiceLetterDtoProductUnit.md)
  - [EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterServiceContractInvoiceLetterDto](docs/Model/EcedoERPCRMInterfaceReportModelPurchaseInvoiceLetterServiceContractInvoiceLetterDto.md)
+ - [EcedoERPCRMInterfaceReportModelReducedConnectionDto](docs/Model/EcedoERPCRMInterfaceReportModelReducedConnectionDto.md)
  - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDto](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDto.md)
  - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoAdvancePayment](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoAdvancePayment.md)
  - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoConnection](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoConnection.md)
@@ -588,19 +824,36 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoInvoiceRow](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoInvoiceRow.md)
  - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoMeterReading](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoMeterReading.md)
  - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoNewAdvancePayment](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoNewAdvancePayment.md)
- - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoPeriodPrice](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoPeriodPrice.md)
  - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoProductUnit](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoProductUnit.md)
+ - [EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoTerminationFee](docs/Model/EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLetterEnergyDtoTerminationFee.md)
+ - [EcedoERPCRMInterfaceReportModelTriggerGroupDto](docs/Model/EcedoERPCRMInterfaceReportModelTriggerGroupDto.md)
+ - [EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyBaseDto](docs/Model/EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyBaseDto.md)
+ - [EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyConnectionContractPriceBlockPrice](docs/Model/EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyConnectionContractPriceBlockPrice.md)
+ - [EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyConnectionContractPriceComponentPriceDto](docs/Model/EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyConnectionContractPriceComponentPriceDto.md)
+ - [EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyWelcomeLetterEnergyDtoConnection](docs/Model/EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyWelcomeLetterEnergyDtoConnection.md)
+ - [EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyWelcomeLetterEnergyDtoNewAdvancePayment](docs/Model/EcedoERPCRMInterfaceReportModelWelcomeLetterEnergyWelcomeLetterEnergyDtoNewAdvancePayment.md)
  - [EcedoERPCRMInterfaceServicesEDSNCERCERLookupData](docs/Model/EcedoERPCRMInterfaceServicesEDSNCERCERLookupData.md)
  - [EcedoERPCRMInterfaceServicesEDSNCERCERNoticeData](docs/Model/EcedoERPCRMInterfaceServicesEDSNCERCERNoticeData.md)
  - [EcedoERPUIWebControllersSysApiSysDashboardControllerDashboardDto](docs/Model/EcedoERPUIWebControllersSysApiSysDashboardControllerDashboardDto.md)
+ - [EcedoInfrastructureReportingReportImage](docs/Model/EcedoInfrastructureReportingReportImage.md)
+ - [EcedoInfrastructureTypesEan](docs/Model/EcedoInfrastructureTypesEan.md)
+ - [SystemWebHttpResultsOkResult](docs/Model/SystemWebHttpResultsOkResult.md)
 
 
 ## Documentation For Authorization
 
 
-## basic
+## Authorization
 
-- **Type**: HTTP basic authentication
+- **Type**: API key
+- **API key parameter name**: Authorization
+- **Location**: HTTP header
+
+## Ocp-Apim-Subscription-Key
+
+- **Type**: API key
+- **API key parameter name**: Ocp-Apim-Subscription-Key
+- **Location**: HTTP header
 
 
 ## Author

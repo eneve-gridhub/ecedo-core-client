@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiEnergieInkoopContract extends EcedoERPCRMInterfaceApiBaseContract 
 {
     const DISCRIMINATOR = null;
 
@@ -64,25 +62,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
         'start_reason_localized' => 'string',
         'end_reason' => 'string',
         'end_reason_localized' => 'string',
-        'latest_notice_date' => '\DateTime',
-        'contract_id' => 'string',
-        'reference' => 'string',
-        'agreement_date' => '\DateTime',
-        'start_date' => '\DateTime',
-        'end_date' => '\DateTime',
-        'original_end_date' => '\DateTime',
-        'proposition_id' => 'string',
-        'proposition_reference' => 'string',
-        'proposition_description' => 'string',
-        'proposition_duration' => 'int',
-        'proposition_pricing_type' => 'string',
-        'proposition_pricing_type_localized' => 'string',
-        'status' => 'string',
-        'status_localized' => 'string',
-        'comment' => 'string',
-        'proposal_valid_until' => '\DateTime',
-        'organization_id' => 'string',
-        'contract_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiContractProperty[]'
+        'latest_notice_date' => '\DateTime'
     ];
 
     /**
@@ -98,25 +78,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
         'start_reason_localized' => null,
         'end_reason' => null,
         'end_reason_localized' => null,
-        'latest_notice_date' => 'date',
-        'contract_id' => null,
-        'reference' => null,
-        'agreement_date' => 'date',
-        'start_date' => 'date',
-        'end_date' => 'date',
-        'original_end_date' => 'date',
-        'proposition_id' => null,
-        'proposition_reference' => null,
-        'proposition_description' => null,
-        'proposition_duration' => 'int32',
-        'proposition_pricing_type' => null,
-        'proposition_pricing_type_localized' => null,
-        'status' => null,
-        'status_localized' => null,
-        'comment' => null,
-        'proposal_valid_until' => 'date',
-        'organization_id' => null,
-        'contract_properties' => null
+        'latest_notice_date' => 'date'
     ];
 
     /**
@@ -126,7 +88,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -136,7 +98,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -153,25 +115,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
         'start_reason_localized' => 'StartReasonLocalized',
         'end_reason' => 'EndReason',
         'end_reason_localized' => 'EndReasonLocalized',
-        'latest_notice_date' => 'LatestNoticeDate',
-        'contract_id' => 'ContractId',
-        'reference' => 'Reference',
-        'agreement_date' => 'AgreementDate',
-        'start_date' => 'StartDate',
-        'end_date' => 'EndDate',
-        'original_end_date' => 'OriginalEndDate',
-        'proposition_id' => 'PropositionId',
-        'proposition_reference' => 'PropositionReference',
-        'proposition_description' => 'PropositionDescription',
-        'proposition_duration' => 'PropositionDuration',
-        'proposition_pricing_type' => 'PropositionPricingType',
-        'proposition_pricing_type_localized' => 'PropositionPricingTypeLocalized',
-        'status' => 'Status',
-        'status_localized' => 'StatusLocalized',
-        'comment' => 'Comment',
-        'proposal_valid_until' => 'ProposalValidUntil',
-        'organization_id' => 'OrganizationId',
-        'contract_properties' => 'ContractProperties'
+        'latest_notice_date' => 'LatestNoticeDate'
     ];
 
     /**
@@ -187,25 +131,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
         'start_reason_localized' => 'setStartReasonLocalized',
         'end_reason' => 'setEndReason',
         'end_reason_localized' => 'setEndReasonLocalized',
-        'latest_notice_date' => 'setLatestNoticeDate',
-        'contract_id' => 'setContractId',
-        'reference' => 'setReference',
-        'agreement_date' => 'setAgreementDate',
-        'start_date' => 'setStartDate',
-        'end_date' => 'setEndDate',
-        'original_end_date' => 'setOriginalEndDate',
-        'proposition_id' => 'setPropositionId',
-        'proposition_reference' => 'setPropositionReference',
-        'proposition_description' => 'setPropositionDescription',
-        'proposition_duration' => 'setPropositionDuration',
-        'proposition_pricing_type' => 'setPropositionPricingType',
-        'proposition_pricing_type_localized' => 'setPropositionPricingTypeLocalized',
-        'status' => 'setStatus',
-        'status_localized' => 'setStatusLocalized',
-        'comment' => 'setComment',
-        'proposal_valid_until' => 'setProposalValidUntil',
-        'organization_id' => 'setOrganizationId',
-        'contract_properties' => 'setContractProperties'
+        'latest_notice_date' => 'setLatestNoticeDate'
     ];
 
     /**
@@ -221,25 +147,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
         'start_reason_localized' => 'getStartReasonLocalized',
         'end_reason' => 'getEndReason',
         'end_reason_localized' => 'getEndReasonLocalized',
-        'latest_notice_date' => 'getLatestNoticeDate',
-        'contract_id' => 'getContractId',
-        'reference' => 'getReference',
-        'agreement_date' => 'getAgreementDate',
-        'start_date' => 'getStartDate',
-        'end_date' => 'getEndDate',
-        'original_end_date' => 'getOriginalEndDate',
-        'proposition_id' => 'getPropositionId',
-        'proposition_reference' => 'getPropositionReference',
-        'proposition_description' => 'getPropositionDescription',
-        'proposition_duration' => 'getPropositionDuration',
-        'proposition_pricing_type' => 'getPropositionPricingType',
-        'proposition_pricing_type_localized' => 'getPropositionPricingTypeLocalized',
-        'status' => 'getStatus',
-        'status_localized' => 'getStatusLocalized',
-        'comment' => 'getComment',
-        'proposal_valid_until' => 'getProposalValidUntil',
-        'organization_id' => 'getOrganizationId',
-        'contract_properties' => 'getContractProperties'
+        'latest_notice_date' => 'getLatestNoticeDate'
     ];
 
     /**
@@ -250,7 +158,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -260,7 +168,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -270,7 +178,7 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -283,15 +191,17 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
         return self::$swaggerModelName;
     }
 
-    const PROPOSITION_PRICING_TYPE_VARIABLE = 'Variable';
-    const PROPOSITION_PRICING_TYPE_FIXED = 'Fixed';
-    const PROPOSITION_PRICING_TYPE_MARKET_PRICE_VARIABLE = 'MarketPriceVariable';
-    const PROPOSITION_PRICING_TYPE_MEAN_DAY_MARKET_PRICE_VARIABLE = 'MeanDayMarketPriceVariable';
-    const PROPOSITION_PRICING_TYPE_MEAN_MONTH_MARKET_PRICE_VARIABLE = 'MeanMonthMarketPriceVariable';
-    const PROPOSITION_PRICING_TYPE_FUTURE_YEAR_MARKET_PRICE_FIXED = 'FutureYearMarketPriceFixed';
-    const PROPOSITION_PRICING_TYPE_HYBRID_ENDEX = 'HybridEndex';
-    const PROPOSITION_PRICING_TYPE_FULL_ENDEX = 'FullEndex';
-    const PROPOSITION_PRICING_TYPE_UNWEIGHTED_MEAN_MARKET_PRICE = 'UnweightedMeanMarketPrice';
+    const START_REASON__NEW = 'New';
+    const START_REASON_CUSTOMER_RENEWAL = 'CustomerRenewal';
+    const START_REASON_AUTOMATIC_RENEWAL = 'AutomaticRenewal';
+    const START_REASON_TAKEOVER = 'Takeover';
+    const END_REASON_PRODUCER_TERMINATION = 'ProducerTermination';
+    const END_REASON_SUPPLIER_TERMINATION = 'SupplierTermination';
+    const END_REASON_PRODUCER_PROVISIONAL_TERMINATION = 'ProducerProvisionalTermination';
+    const END_REASON_SUPPLIER_PROVISIONAL_TERMINATION = 'SupplierProvisionalTermination';
+    const END_REASON_CUSTOMER_RENEWAL = 'CustomerRenewal';
+    const END_REASON_AUTOMATIC_RENEWAL = 'AutomaticRenewal';
+    const END_REASON_CANCELLED = 'Cancelled';
     
 
     
@@ -300,28 +210,35 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      *
      * @return string[]
      */
-    public function getPropositionPricingTypeAllowableValues()
+    public function getStartReasonAllowableValues()
     {
         return [
-            self::PROPOSITION_PRICING_TYPE_VARIABLE,
-            self::PROPOSITION_PRICING_TYPE_FIXED,
-            self::PROPOSITION_PRICING_TYPE_MARKET_PRICE_VARIABLE,
-            self::PROPOSITION_PRICING_TYPE_MEAN_DAY_MARKET_PRICE_VARIABLE,
-            self::PROPOSITION_PRICING_TYPE_MEAN_MONTH_MARKET_PRICE_VARIABLE,
-            self::PROPOSITION_PRICING_TYPE_FUTURE_YEAR_MARKET_PRICE_FIXED,
-            self::PROPOSITION_PRICING_TYPE_HYBRID_ENDEX,
-            self::PROPOSITION_PRICING_TYPE_FULL_ENDEX,
-            self::PROPOSITION_PRICING_TYPE_UNWEIGHTED_MEAN_MARKET_PRICE,
+            self::START_REASON__NEW,
+            self::START_REASON_CUSTOMER_RENEWAL,
+            self::START_REASON_AUTOMATIC_RENEWAL,
+            self::START_REASON_TAKEOVER,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getEndReasonAllowableValues()
+    {
+        return [
+            self::END_REASON_PRODUCER_TERMINATION,
+            self::END_REASON_SUPPLIER_TERMINATION,
+            self::END_REASON_PRODUCER_PROVISIONAL_TERMINATION,
+            self::END_REASON_SUPPLIER_PROVISIONAL_TERMINATION,
+            self::END_REASON_CUSTOMER_RENEWAL,
+            self::END_REASON_AUTOMATIC_RENEWAL,
+            self::END_REASON_CANCELLED,
         ];
     }
     
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -331,6 +248,8 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public function __construct(array $data = null)
     {
+        parent::__construct($data);
+
         $this->container['means_of_production_connection_id'] = isset($data['means_of_production_connection_id']) ? $data['means_of_production_connection_id'] : null;
         $this->container['invoice_frequency'] = isset($data['invoice_frequency']) ? $data['invoice_frequency'] : null;
         $this->container['invoice_frequency_localized'] = isset($data['invoice_frequency_localized']) ? $data['invoice_frequency_localized'] : null;
@@ -339,24 +258,6 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
         $this->container['end_reason'] = isset($data['end_reason']) ? $data['end_reason'] : null;
         $this->container['end_reason_localized'] = isset($data['end_reason_localized']) ? $data['end_reason_localized'] : null;
         $this->container['latest_notice_date'] = isset($data['latest_notice_date']) ? $data['latest_notice_date'] : null;
-        $this->container['contract_id'] = isset($data['contract_id']) ? $data['contract_id'] : null;
-        $this->container['reference'] = isset($data['reference']) ? $data['reference'] : null;
-        $this->container['agreement_date'] = isset($data['agreement_date']) ? $data['agreement_date'] : null;
-        $this->container['start_date'] = isset($data['start_date']) ? $data['start_date'] : null;
-        $this->container['end_date'] = isset($data['end_date']) ? $data['end_date'] : null;
-        $this->container['original_end_date'] = isset($data['original_end_date']) ? $data['original_end_date'] : null;
-        $this->container['proposition_id'] = isset($data['proposition_id']) ? $data['proposition_id'] : null;
-        $this->container['proposition_reference'] = isset($data['proposition_reference']) ? $data['proposition_reference'] : null;
-        $this->container['proposition_description'] = isset($data['proposition_description']) ? $data['proposition_description'] : null;
-        $this->container['proposition_duration'] = isset($data['proposition_duration']) ? $data['proposition_duration'] : null;
-        $this->container['proposition_pricing_type'] = isset($data['proposition_pricing_type']) ? $data['proposition_pricing_type'] : null;
-        $this->container['proposition_pricing_type_localized'] = isset($data['proposition_pricing_type_localized']) ? $data['proposition_pricing_type_localized'] : null;
-        $this->container['status'] = isset($data['status']) ? $data['status'] : null;
-        $this->container['status_localized'] = isset($data['status_localized']) ? $data['status_localized'] : null;
-        $this->container['comment'] = isset($data['comment']) ? $data['comment'] : null;
-        $this->container['proposal_valid_until'] = isset($data['proposal_valid_until']) ? $data['proposal_valid_until'] : null;
-        $this->container['organization_id'] = isset($data['organization_id']) ? $data['organization_id'] : null;
-        $this->container['contract_properties'] = isset($data['contract_properties']) ? $data['contract_properties'] : null;
     }
 
     /**
@@ -366,12 +267,20 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
+        $invalidProperties = parent::listInvalidProperties();
 
-        $allowedValues = $this->getPropositionPricingTypeAllowableValues();
-        if (!is_null($this->container['proposition_pricing_type']) && !in_array($this->container['proposition_pricing_type'], $allowedValues, true)) {
+        $allowedValues = $this->getStartReasonAllowableValues();
+        if (!is_null($this->container['start_reason']) && !in_array($this->container['start_reason'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
-                "invalid value for 'proposition_pricing_type', must be one of '%s'",
+                "invalid value for 'start_reason', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getEndReasonAllowableValues();
+        if (!is_null($this->container['end_reason']) && !in_array($this->container['end_reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'end_reason', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -482,6 +391,15 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public function setStartReason($start_reason)
     {
+        $allowedValues = $this->getStartReasonAllowableValues();
+        if (!is_null($start_reason) && !in_array($start_reason, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'start_reason', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['start_reason'] = $start_reason;
 
         return $this;
@@ -530,6 +448,15 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
      */
     public function setEndReason($end_reason)
     {
+        $allowedValues = $this->getEndReasonAllowableValues();
+        if (!is_null($end_reason) && !in_array($end_reason, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'end_reason', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
         $this->container['end_reason'] = $end_reason;
 
         return $this;
@@ -579,447 +506,6 @@ class EcedoERPCRMInterfaceApiEnergieInkoopContract implements ModelInterface, Ar
     public function setLatestNoticeDate($latest_notice_date)
     {
         $this->container['latest_notice_date'] = $latest_notice_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets contract_id
-     *
-     * @return string
-     */
-    public function getContractId()
-    {
-        return $this->container['contract_id'];
-    }
-
-    /**
-     * Sets contract_id
-     *
-     * @param string $contract_id contract_id
-     *
-     * @return $this
-     */
-    public function setContractId($contract_id)
-    {
-        $this->container['contract_id'] = $contract_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets reference
-     *
-     * @return string
-     */
-    public function getReference()
-    {
-        return $this->container['reference'];
-    }
-
-    /**
-     * Sets reference
-     *
-     * @param string $reference reference
-     *
-     * @return $this
-     */
-    public function setReference($reference)
-    {
-        $this->container['reference'] = $reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets agreement_date
-     *
-     * @return \DateTime
-     */
-    public function getAgreementDate()
-    {
-        return $this->container['agreement_date'];
-    }
-
-    /**
-     * Sets agreement_date
-     *
-     * @param \DateTime $agreement_date agreement_date
-     *
-     * @return $this
-     */
-    public function setAgreementDate($agreement_date)
-    {
-        $this->container['agreement_date'] = $agreement_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets start_date
-     *
-     * @return \DateTime
-     */
-    public function getStartDate()
-    {
-        return $this->container['start_date'];
-    }
-
-    /**
-     * Sets start_date
-     *
-     * @param \DateTime $start_date start_date
-     *
-     * @return $this
-     */
-    public function setStartDate($start_date)
-    {
-        $this->container['start_date'] = $start_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets end_date
-     *
-     * @return \DateTime
-     */
-    public function getEndDate()
-    {
-        return $this->container['end_date'];
-    }
-
-    /**
-     * Sets end_date
-     *
-     * @param \DateTime $end_date end_date
-     *
-     * @return $this
-     */
-    public function setEndDate($end_date)
-    {
-        $this->container['end_date'] = $end_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets original_end_date
-     *
-     * @return \DateTime
-     */
-    public function getOriginalEndDate()
-    {
-        return $this->container['original_end_date'];
-    }
-
-    /**
-     * Sets original_end_date
-     *
-     * @param \DateTime $original_end_date original_end_date
-     *
-     * @return $this
-     */
-    public function setOriginalEndDate($original_end_date)
-    {
-        $this->container['original_end_date'] = $original_end_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_id
-     *
-     * @return string
-     */
-    public function getPropositionId()
-    {
-        return $this->container['proposition_id'];
-    }
-
-    /**
-     * Sets proposition_id
-     *
-     * @param string $proposition_id proposition_id
-     *
-     * @return $this
-     */
-    public function setPropositionId($proposition_id)
-    {
-        $this->container['proposition_id'] = $proposition_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_reference
-     *
-     * @return string
-     */
-    public function getPropositionReference()
-    {
-        return $this->container['proposition_reference'];
-    }
-
-    /**
-     * Sets proposition_reference
-     *
-     * @param string $proposition_reference proposition_reference
-     *
-     * @return $this
-     */
-    public function setPropositionReference($proposition_reference)
-    {
-        $this->container['proposition_reference'] = $proposition_reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_description
-     *
-     * @return string
-     */
-    public function getPropositionDescription()
-    {
-        return $this->container['proposition_description'];
-    }
-
-    /**
-     * Sets proposition_description
-     *
-     * @param string $proposition_description proposition_description
-     *
-     * @return $this
-     */
-    public function setPropositionDescription($proposition_description)
-    {
-        $this->container['proposition_description'] = $proposition_description;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_duration
-     *
-     * @return int
-     */
-    public function getPropositionDuration()
-    {
-        return $this->container['proposition_duration'];
-    }
-
-    /**
-     * Sets proposition_duration
-     *
-     * @param int $proposition_duration proposition_duration
-     *
-     * @return $this
-     */
-    public function setPropositionDuration($proposition_duration)
-    {
-        $this->container['proposition_duration'] = $proposition_duration;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_pricing_type
-     *
-     * @return string
-     */
-    public function getPropositionPricingType()
-    {
-        return $this->container['proposition_pricing_type'];
-    }
-
-    /**
-     * Sets proposition_pricing_type
-     *
-     * @param string $proposition_pricing_type proposition_pricing_type
-     *
-     * @return $this
-     */
-    public function setPropositionPricingType($proposition_pricing_type)
-    {
-        $allowedValues = $this->getPropositionPricingTypeAllowableValues();
-        if (!is_null($proposition_pricing_type) && !in_array($proposition_pricing_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'proposition_pricing_type', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['proposition_pricing_type'] = $proposition_pricing_type;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_pricing_type_localized
-     *
-     * @return string
-     */
-    public function getPropositionPricingTypeLocalized()
-    {
-        return $this->container['proposition_pricing_type_localized'];
-    }
-
-    /**
-     * Sets proposition_pricing_type_localized
-     *
-     * @param string $proposition_pricing_type_localized proposition_pricing_type_localized
-     *
-     * @return $this
-     */
-    public function setPropositionPricingTypeLocalized($proposition_pricing_type_localized)
-    {
-        $this->container['proposition_pricing_type_localized'] = $proposition_pricing_type_localized;
-
-        return $this;
-    }
-
-    /**
-     * Gets status
-     *
-     * @return string
-     */
-    public function getStatus()
-    {
-        return $this->container['status'];
-    }
-
-    /**
-     * Sets status
-     *
-     * @param string $status status
-     *
-     * @return $this
-     */
-    public function setStatus($status)
-    {
-        $this->container['status'] = $status;
-
-        return $this;
-    }
-
-    /**
-     * Gets status_localized
-     *
-     * @return string
-     */
-    public function getStatusLocalized()
-    {
-        return $this->container['status_localized'];
-    }
-
-    /**
-     * Sets status_localized
-     *
-     * @param string $status_localized status_localized
-     *
-     * @return $this
-     */
-    public function setStatusLocalized($status_localized)
-    {
-        $this->container['status_localized'] = $status_localized;
-
-        return $this;
-    }
-
-    /**
-     * Gets comment
-     *
-     * @return string
-     */
-    public function getComment()
-    {
-        return $this->container['comment'];
-    }
-
-    /**
-     * Sets comment
-     *
-     * @param string $comment comment
-     *
-     * @return $this
-     */
-    public function setComment($comment)
-    {
-        $this->container['comment'] = $comment;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposal_valid_until
-     *
-     * @return \DateTime
-     */
-    public function getProposalValidUntil()
-    {
-        return $this->container['proposal_valid_until'];
-    }
-
-    /**
-     * Sets proposal_valid_until
-     *
-     * @param \DateTime $proposal_valid_until proposal_valid_until
-     *
-     * @return $this
-     */
-    public function setProposalValidUntil($proposal_valid_until)
-    {
-        $this->container['proposal_valid_until'] = $proposal_valid_until;
-
-        return $this;
-    }
-
-    /**
-     * Gets organization_id
-     *
-     * @return string
-     */
-    public function getOrganizationId()
-    {
-        return $this->container['organization_id'];
-    }
-
-    /**
-     * Sets organization_id
-     *
-     * @param string $organization_id organization_id
-     *
-     * @return $this
-     */
-    public function setOrganizationId($organization_id)
-    {
-        $this->container['organization_id'] = $organization_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets contract_properties
-     *
-     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiContractProperty[]
-     */
-    public function getContractProperties()
-    {
-        return $this->container['contract_properties'];
-    }
-
-    /**
-     * Sets contract_properties
-     *
-     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiContractProperty[] $contract_properties contract_properties
-     *
-     * @return $this
-     */
-    public function setContractProperties($contract_properties)
-    {
-        $this->container['contract_properties'] = $contract_properties;
 
         return $this;
     }

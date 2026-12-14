@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -98,6 +98,13 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
     }
 
     /**
+     * Test attribute "organization_invoice_settlement_overlap_skipped"
+     */
+    public function testPropertyOrganizationInvoiceSettlementOverlapSkipped()
+    {
+    }
+
+    /**
      * Test attribute "organization_invoice_type"
      */
     public function testPropertyOrganizationInvoiceType()
@@ -122,6 +129,13 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      * Test attribute "organization_invoice_collective_invoice_group"
      */
     public function testPropertyOrganizationInvoiceCollectiveInvoiceGroup()
+    {
+    }
+
+    /**
+     * Test attribute "organization_invoice_collective_invoice_group_description"
+     */
+    public function testPropertyOrganizationInvoiceCollectiveInvoiceGroupDescription()
     {
     }
 
@@ -483,6 +497,27 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
     }
 
     /**
+     * Test attribute "organization_organization_sub_type"
+     */
+    public function testPropertyOrganizationOrganizationSubType()
+    {
+    }
+
+    /**
+     * Test attribute "organization_category"
+     */
+    public function testPropertyOrganizationCategory()
+    {
+    }
+
+    /**
+     * Test attribute "organization_category_localized"
+     */
+    public function testPropertyOrganizationCategoryLocalized()
+    {
+    }
+
+    /**
      * Test attribute "organization_reference"
      */
     public function testPropertyOrganizationReference()
@@ -584,6 +619,13 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      * Test attribute "organization_parent_reference"
      */
     public function testPropertyOrganizationParentReference()
+    {
+    }
+
+    /**
+     * Test attribute "organization_has_reseller"
+     */
+    public function testPropertyOrganizationHasReseller()
     {
     }
 
@@ -843,6 +885,27 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      * Test attribute "company_label"
      */
     public function testPropertyCompanyLabel()
+    {
+    }
+
+    /**
+     * Test attribute "reseller"
+     */
+    public function testPropertyReseller()
+    {
+    }
+
+    /**
+     * Test attribute "price_blocks"
+     */
+    public function testPropertyPriceBlocks()
+    {
+    }
+
+    /**
+     * Test attribute "organization_properties"
+     */
+    public function testPropertyOrganizationProperties()
     {
     }
 }

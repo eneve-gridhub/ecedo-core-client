@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiOrganization extends EcedoERPCRMInterfaceApiOrganizationSubset 
 {
     const DISCRIMINATOR = null;
 
@@ -68,6 +66,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'sales_reference' => 'string',
         'parent_organization_id' => 'string',
         'is_parent' => 'bool',
+        'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyValue[]',
         'address' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiAddress',
         'business_address' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiAddress',
         'debtor' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDebtor',
@@ -79,23 +78,12 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'registered_seat' => 'string',
         'authorized_signatory' => 'string',
         'representative_id' => 'string',
+        'reseller_organization_id' => 'string',
         'product_or_service_info' => 'bool',
         'print_welcome_letter' => 'bool',
         'with_collection_agency' => 'bool',
         'is_intercompany' => 'bool',
-        'company_label_id' => 'string',
-        'organization_type' => 'string',
-        'organization_type_localized' => 'string',
-        'organization_id' => 'string',
-        'reference' => 'string',
-        'organization_group_id' => 'string',
-        'organization_group' => 'string',
-        'name' => 'string',
-        'phone_number' => 'string',
-        'mobile_number' => 'string',
-        'fax_number' => 'string',
-        'email' => 'string',
-        'person' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiPerson'
+        'company_label_id' => 'string'
     ];
 
     /**
@@ -115,6 +103,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'sales_reference' => null,
         'parent_organization_id' => 'uuid',
         'is_parent' => null,
+        'entity_properties' => null,
         'address' => null,
         'business_address' => null,
         'debtor' => null,
@@ -126,23 +115,12 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'registered_seat' => null,
         'authorized_signatory' => null,
         'representative_id' => 'uuid',
+        'reseller_organization_id' => 'uuid',
         'product_or_service_info' => null,
         'print_welcome_letter' => null,
         'with_collection_agency' => null,
         'is_intercompany' => null,
-        'company_label_id' => null,
-        'organization_type' => null,
-        'organization_type_localized' => null,
-        'organization_id' => null,
-        'reference' => null,
-        'organization_group_id' => null,
-        'organization_group' => null,
-        'name' => null,
-        'phone_number' => null,
-        'mobile_number' => null,
-        'fax_number' => null,
-        'email' => null,
-        'person' => null
+        'company_label_id' => null
     ];
 
     /**
@@ -152,7 +130,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -162,7 +140,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -183,6 +161,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'sales_reference' => 'SalesReference',
         'parent_organization_id' => 'ParentOrganizationId',
         'is_parent' => 'IsParent',
+        'entity_properties' => 'EntityProperties',
         'address' => 'Address',
         'business_address' => 'BusinessAddress',
         'debtor' => 'Debtor',
@@ -194,23 +173,12 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'registered_seat' => 'RegisteredSeat',
         'authorized_signatory' => 'AuthorizedSignatory',
         'representative_id' => 'RepresentativeId',
+        'reseller_organization_id' => 'ResellerOrganizationId',
         'product_or_service_info' => 'ProductOrServiceInfo',
         'print_welcome_letter' => 'PrintWelcomeLetter',
         'with_collection_agency' => 'WithCollectionAgency',
         'is_intercompany' => 'IsIntercompany',
-        'company_label_id' => 'CompanyLabelId',
-        'organization_type' => 'OrganizationType',
-        'organization_type_localized' => 'OrganizationTypeLocalized',
-        'organization_id' => 'OrganizationId',
-        'reference' => 'Reference',
-        'organization_group_id' => 'OrganizationGroupId',
-        'organization_group' => 'OrganizationGroup',
-        'name' => 'Name',
-        'phone_number' => 'PhoneNumber',
-        'mobile_number' => 'MobileNumber',
-        'fax_number' => 'FaxNumber',
-        'email' => 'Email',
-        'person' => 'Person'
+        'company_label_id' => 'CompanyLabelId'
     ];
 
     /**
@@ -230,6 +198,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'sales_reference' => 'setSalesReference',
         'parent_organization_id' => 'setParentOrganizationId',
         'is_parent' => 'setIsParent',
+        'entity_properties' => 'setEntityProperties',
         'address' => 'setAddress',
         'business_address' => 'setBusinessAddress',
         'debtor' => 'setDebtor',
@@ -241,23 +210,12 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'registered_seat' => 'setRegisteredSeat',
         'authorized_signatory' => 'setAuthorizedSignatory',
         'representative_id' => 'setRepresentativeId',
+        'reseller_organization_id' => 'setResellerOrganizationId',
         'product_or_service_info' => 'setProductOrServiceInfo',
         'print_welcome_letter' => 'setPrintWelcomeLetter',
         'with_collection_agency' => 'setWithCollectionAgency',
         'is_intercompany' => 'setIsIntercompany',
-        'company_label_id' => 'setCompanyLabelId',
-        'organization_type' => 'setOrganizationType',
-        'organization_type_localized' => 'setOrganizationTypeLocalized',
-        'organization_id' => 'setOrganizationId',
-        'reference' => 'setReference',
-        'organization_group_id' => 'setOrganizationGroupId',
-        'organization_group' => 'setOrganizationGroup',
-        'name' => 'setName',
-        'phone_number' => 'setPhoneNumber',
-        'mobile_number' => 'setMobileNumber',
-        'fax_number' => 'setFaxNumber',
-        'email' => 'setEmail',
-        'person' => 'setPerson'
+        'company_label_id' => 'setCompanyLabelId'
     ];
 
     /**
@@ -277,6 +235,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'sales_reference' => 'getSalesReference',
         'parent_organization_id' => 'getParentOrganizationId',
         'is_parent' => 'getIsParent',
+        'entity_properties' => 'getEntityProperties',
         'address' => 'getAddress',
         'business_address' => 'getBusinessAddress',
         'debtor' => 'getDebtor',
@@ -288,23 +247,12 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         'registered_seat' => 'getRegisteredSeat',
         'authorized_signatory' => 'getAuthorizedSignatory',
         'representative_id' => 'getRepresentativeId',
+        'reseller_organization_id' => 'getResellerOrganizationId',
         'product_or_service_info' => 'getProductOrServiceInfo',
         'print_welcome_letter' => 'getPrintWelcomeLetter',
         'with_collection_agency' => 'getWithCollectionAgency',
         'is_intercompany' => 'getIsIntercompany',
-        'company_label_id' => 'getCompanyLabelId',
-        'organization_type' => 'getOrganizationType',
-        'organization_type_localized' => 'getOrganizationTypeLocalized',
-        'organization_id' => 'getOrganizationId',
-        'reference' => 'getReference',
-        'organization_group_id' => 'getOrganizationGroupId',
-        'organization_group' => 'getOrganizationGroup',
-        'name' => 'getName',
-        'phone_number' => 'getPhoneNumber',
-        'mobile_number' => 'getMobileNumber',
-        'fax_number' => 'getFaxNumber',
-        'email' => 'getEmail',
-        'person' => 'getPerson'
+        'company_label_id' => 'getCompanyLabelId'
     ];
 
     /**
@@ -315,7 +263,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -325,7 +273,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -335,7 +283,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -352,12 +300,6 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
 
     
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -367,6 +309,8 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
      */
     public function __construct(array $data = null)
     {
+        parent::__construct($data);
+
         $this->container['e_invoice_address'] = isset($data['e_invoice_address']) ? $data['e_invoice_address'] : null;
         $this->container['preferred_contact_method'] = isset($data['preferred_contact_method']) ? $data['preferred_contact_method'] : null;
         $this->container['preferred_contact_method_localized'] = isset($data['preferred_contact_method_localized']) ? $data['preferred_contact_method_localized'] : null;
@@ -378,6 +322,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         $this->container['sales_reference'] = isset($data['sales_reference']) ? $data['sales_reference'] : null;
         $this->container['parent_organization_id'] = isset($data['parent_organization_id']) ? $data['parent_organization_id'] : null;
         $this->container['is_parent'] = isset($data['is_parent']) ? $data['is_parent'] : null;
+        $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
         $this->container['address'] = isset($data['address']) ? $data['address'] : null;
         $this->container['business_address'] = isset($data['business_address']) ? $data['business_address'] : null;
         $this->container['debtor'] = isset($data['debtor']) ? $data['debtor'] : null;
@@ -389,23 +334,12 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
         $this->container['registered_seat'] = isset($data['registered_seat']) ? $data['registered_seat'] : null;
         $this->container['authorized_signatory'] = isset($data['authorized_signatory']) ? $data['authorized_signatory'] : null;
         $this->container['representative_id'] = isset($data['representative_id']) ? $data['representative_id'] : null;
+        $this->container['reseller_organization_id'] = isset($data['reseller_organization_id']) ? $data['reseller_organization_id'] : null;
         $this->container['product_or_service_info'] = isset($data['product_or_service_info']) ? $data['product_or_service_info'] : null;
         $this->container['print_welcome_letter'] = isset($data['print_welcome_letter']) ? $data['print_welcome_letter'] : null;
         $this->container['with_collection_agency'] = isset($data['with_collection_agency']) ? $data['with_collection_agency'] : null;
         $this->container['is_intercompany'] = isset($data['is_intercompany']) ? $data['is_intercompany'] : null;
         $this->container['company_label_id'] = isset($data['company_label_id']) ? $data['company_label_id'] : null;
-        $this->container['organization_type'] = isset($data['organization_type']) ? $data['organization_type'] : null;
-        $this->container['organization_type_localized'] = isset($data['organization_type_localized']) ? $data['organization_type_localized'] : null;
-        $this->container['organization_id'] = isset($data['organization_id']) ? $data['organization_id'] : null;
-        $this->container['reference'] = isset($data['reference']) ? $data['reference'] : null;
-        $this->container['organization_group_id'] = isset($data['organization_group_id']) ? $data['organization_group_id'] : null;
-        $this->container['organization_group'] = isset($data['organization_group']) ? $data['organization_group'] : null;
-        $this->container['name'] = isset($data['name']) ? $data['name'] : null;
-        $this->container['phone_number'] = isset($data['phone_number']) ? $data['phone_number'] : null;
-        $this->container['mobile_number'] = isset($data['mobile_number']) ? $data['mobile_number'] : null;
-        $this->container['fax_number'] = isset($data['fax_number']) ? $data['fax_number'] : null;
-        $this->container['email'] = isset($data['email']) ? $data['email'] : null;
-        $this->container['person'] = isset($data['person']) ? $data['person'] : null;
     }
 
     /**
@@ -415,7 +349,7 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
+        $invalidProperties = parent::listInvalidProperties();
 
         return $invalidProperties;
     }
@@ -697,6 +631,30 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets entity_properties
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyValue[]
+     */
+    public function getEntityProperties()
+    {
+        return $this->container['entity_properties'];
+    }
+
+    /**
+     * Sets entity_properties
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyValue[] $entity_properties Generieke kenmerken van deze organisatie
+     *
+     * @return $this
+     */
+    public function setEntityProperties($entity_properties)
+    {
+        $this->container['entity_properties'] = $entity_properties;
+
+        return $this;
+    }
+
+    /**
      * Gets address
      *
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiAddress
@@ -961,6 +919,30 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets reseller_organization_id
+     *
+     * @return string
+     */
+    public function getResellerOrganizationId()
+    {
+        return $this->container['reseller_organization_id'];
+    }
+
+    /**
+     * Sets reseller_organization_id
+     *
+     * @param string $reseller_organization_id Wederverkoper van deze organisatie
+     *
+     * @return $this
+     */
+    public function setResellerOrganizationId($reseller_organization_id)
+    {
+        $this->container['reseller_organization_id'] = $reseller_organization_id;
+
+        return $this;
+    }
+
+    /**
      * Gets product_or_service_info
      *
      * @return bool
@@ -1076,294 +1058,6 @@ class EcedoERPCRMInterfaceApiOrganization implements ModelInterface, ArrayAccess
     public function setCompanyLabelId($company_label_id)
     {
         $this->container['company_label_id'] = $company_label_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets organization_type
-     *
-     * @return string
-     */
-    public function getOrganizationType()
-    {
-        return $this->container['organization_type'];
-    }
-
-    /**
-     * Sets organization_type
-     *
-     * @param string $organization_type Geeft aan of het een zakelijke of particuliere klant is
-     *
-     * @return $this
-     */
-    public function setOrganizationType($organization_type)
-    {
-        $this->container['organization_type'] = $organization_type;
-
-        return $this;
-    }
-
-    /**
-     * Gets organization_type_localized
-     *
-     * @return string
-     */
-    public function getOrganizationTypeLocalized()
-    {
-        return $this->container['organization_type_localized'];
-    }
-
-    /**
-     * Sets organization_type_localized
-     *
-     * @param string $organization_type_localized Nederlandse vertaling van OrganizationType
-     *
-     * @return $this
-     */
-    public function setOrganizationTypeLocalized($organization_type_localized)
-    {
-        $this->container['organization_type_localized'] = $organization_type_localized;
-
-        return $this;
-    }
-
-    /**
-     * Gets organization_id
-     *
-     * @return string
-     */
-    public function getOrganizationId()
-    {
-        return $this->container['organization_id'];
-    }
-
-    /**
-     * Sets organization_id
-     *
-     * @param string $organization_id Het unieke ID van deze klant
-     *
-     * @return $this
-     */
-    public function setOrganizationId($organization_id)
-    {
-        $this->container['organization_id'] = $organization_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets reference
-     *
-     * @return string
-     */
-    public function getReference()
-    {
-        return $this->container['reference'];
-    }
-
-    /**
-     * Sets reference
-     *
-     * @param string $reference Het klantnummer van de klant
-     *
-     * @return $this
-     */
-    public function setReference($reference)
-    {
-        $this->container['reference'] = $reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets organization_group_id
-     *
-     * @return string
-     */
-    public function getOrganizationGroupId()
-    {
-        return $this->container['organization_group_id'];
-    }
-
-    /**
-     * Sets organization_group_id
-     *
-     * @param string $organization_group_id Het klantnummer van de klant
-     *
-     * @return $this
-     */
-    public function setOrganizationGroupId($organization_group_id)
-    {
-        $this->container['organization_group_id'] = $organization_group_id;
-
-        return $this;
-    }
-
-    /**
-     * Gets organization_group
-     *
-     * @return string
-     */
-    public function getOrganizationGroup()
-    {
-        return $this->container['organization_group'];
-    }
-
-    /**
-     * Sets organization_group
-     *
-     * @param string $organization_group De naam van de klantgroep waarin de klant is geplaatst
-     *
-     * @return $this
-     */
-    public function setOrganizationGroup($organization_group)
-    {
-        $this->container['organization_group'] = $organization_group;
-
-        return $this;
-    }
-
-    /**
-     * Gets name
-     *
-     * @return string
-     */
-    public function getName()
-    {
-        return $this->container['name'];
-    }
-
-    /**
-     * Sets name
-     *
-     * @param string $name Bij zakelijke klanten bevat dit veld de bedrijfsnaam. Bij consumenten is dit een samengestelde naam op basis van de persoonsgegevens van de klant
-     *
-     * @return $this
-     */
-    public function setName($name)
-    {
-        $this->container['name'] = $name;
-
-        return $this;
-    }
-
-    /**
-     * Gets phone_number
-     *
-     * @return string
-     */
-    public function getPhoneNumber()
-    {
-        return $this->container['phone_number'];
-    }
-
-    /**
-     * Sets phone_number
-     *
-     * @param string $phone_number Optioneel veld waarin het vaste telefoonnummer van de klant kan worden opgeslagen
-     *
-     * @return $this
-     */
-    public function setPhoneNumber($phone_number)
-    {
-        $this->container['phone_number'] = $phone_number;
-
-        return $this;
-    }
-
-    /**
-     * Gets mobile_number
-     *
-     * @return string
-     */
-    public function getMobileNumber()
-    {
-        return $this->container['mobile_number'];
-    }
-
-    /**
-     * Sets mobile_number
-     *
-     * @param string $mobile_number Optioneel veld waarin het mobiele telefoonnummer van de klant kan worden opgeslagen
-     *
-     * @return $this
-     */
-    public function setMobileNumber($mobile_number)
-    {
-        $this->container['mobile_number'] = $mobile_number;
-
-        return $this;
-    }
-
-    /**
-     * Gets fax_number
-     *
-     * @return string
-     */
-    public function getFaxNumber()
-    {
-        return $this->container['fax_number'];
-    }
-
-    /**
-     * Sets fax_number
-     *
-     * @param string $fax_number Optioneel veld waarin het faxnummer van de klant kan worden opgeslagen
-     *
-     * @return $this
-     */
-    public function setFaxNumber($fax_number)
-    {
-        $this->container['fax_number'] = $fax_number;
-
-        return $this;
-    }
-
-    /**
-     * Gets email
-     *
-     * @return string
-     */
-    public function getEmail()
-    {
-        return $this->container['email'];
-    }
-
-    /**
-     * Sets email
-     *
-     * @param string $email Optioneel veld waarin het e-mailadres van de klant kan worden opgeslagen
-     *
-     * @return $this
-     */
-    public function setEmail($email)
-    {
-        $this->container['email'] = $email;
-
-        return $this;
-    }
-
-    /**
-     * Gets person
-     *
-     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiPerson
-     */
-    public function getPerson()
-    {
-        return $this->container['person'];
-    }
-
-    /**
-     * Sets person
-     *
-     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiPerson $person De gegevens van de primaire contactpersoon
-     *
-     * @return $this
-     */
-    public function setPerson($person)
-    {
-        $this->container['person'] = $person;
 
         return $this;
     }

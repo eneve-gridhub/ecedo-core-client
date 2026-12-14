@@ -57,6 +57,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'row_advance_payment_scheme' => 'string',
         'row_id' => 'string',
         'invoice_id' => 'string',
         'organization_id' => 'string',
@@ -91,9 +92,14 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'row_range_begin' => 'int',
         'row_range_end' => 'int',
         'row_range_description' => 'string',
+        'row_range_type' => 'string',
         'row_has_factor' => 'bool',
         'row_factor' => 'double',
-        'row_classification' => 'string'
+        'row_classification' => 'string',
+        'row_connection_ean' => 'string',
+        'has_price_block' => 'bool',
+        'row_price_block_id' => 'string',
+        'row_price_block_description' => 'string'
     ];
 
     /**
@@ -102,6 +108,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'row_advance_payment_scheme' => null,
         'row_id' => null,
         'invoice_id' => 'uuid',
         'organization_id' => null,
@@ -136,9 +143,14 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'row_range_begin' => 'int32',
         'row_range_end' => 'int32',
         'row_range_description' => null,
+        'row_range_type' => null,
         'row_has_factor' => null,
         'row_factor' => 'double',
-        'row_classification' => null
+        'row_classification' => null,
+        'row_connection_ean' => null,
+        'has_price_block' => null,
+        'row_price_block_id' => 'uuid',
+        'row_price_block_description' => null
     ];
 
     /**
@@ -168,6 +180,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      * @var string[]
      */
     protected static $attributeMap = [
+        'row_advance_payment_scheme' => 'Row_AdvancePayment_Scheme',
         'row_id' => 'Row_Id',
         'invoice_id' => 'Invoice_Id',
         'organization_id' => 'Organization_Id',
@@ -202,9 +215,14 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'row_range_begin' => 'Row_Range_Begin',
         'row_range_end' => 'Row_Range_End',
         'row_range_description' => 'Row_Range_Description',
+        'row_range_type' => 'Row_Range_Type',
         'row_has_factor' => 'Row_HasFactor',
         'row_factor' => 'Row_Factor',
-        'row_classification' => 'Row_Classification'
+        'row_classification' => 'Row_Classification',
+        'row_connection_ean' => 'Row_Connection_EAN',
+        'has_price_block' => 'HasPriceBlock',
+        'row_price_block_id' => 'Row_PriceBlock_Id',
+        'row_price_block_description' => 'Row_PriceBlock_Description'
     ];
 
     /**
@@ -213,6 +231,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      * @var string[]
      */
     protected static $setters = [
+        'row_advance_payment_scheme' => 'setRowAdvancePaymentScheme',
         'row_id' => 'setRowId',
         'invoice_id' => 'setInvoiceId',
         'organization_id' => 'setOrganizationId',
@@ -247,9 +266,14 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'row_range_begin' => 'setRowRangeBegin',
         'row_range_end' => 'setRowRangeEnd',
         'row_range_description' => 'setRowRangeDescription',
+        'row_range_type' => 'setRowRangeType',
         'row_has_factor' => 'setRowHasFactor',
         'row_factor' => 'setRowFactor',
-        'row_classification' => 'setRowClassification'
+        'row_classification' => 'setRowClassification',
+        'row_connection_ean' => 'setRowConnectionEan',
+        'has_price_block' => 'setHasPriceBlock',
+        'row_price_block_id' => 'setRowPriceBlockId',
+        'row_price_block_description' => 'setRowPriceBlockDescription'
     ];
 
     /**
@@ -258,6 +282,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      * @var string[]
      */
     protected static $getters = [
+        'row_advance_payment_scheme' => 'getRowAdvancePaymentScheme',
         'row_id' => 'getRowId',
         'invoice_id' => 'getInvoiceId',
         'organization_id' => 'getOrganizationId',
@@ -292,9 +317,14 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         'row_range_begin' => 'getRowRangeBegin',
         'row_range_end' => 'getRowRangeEnd',
         'row_range_description' => 'getRowRangeDescription',
+        'row_range_type' => 'getRowRangeType',
         'row_has_factor' => 'getRowHasFactor',
         'row_factor' => 'getRowFactor',
-        'row_classification' => 'getRowClassification'
+        'row_classification' => 'getRowClassification',
+        'row_connection_ean' => 'getRowConnectionEan',
+        'has_price_block' => 'getHasPriceBlock',
+        'row_price_block_id' => 'getRowPriceBlockId',
+        'row_price_block_description' => 'getRowPriceBlockDescription'
     ];
 
     /**
@@ -357,6 +387,7 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
      */
     public function __construct(array $data = null)
     {
+        $this->container['row_advance_payment_scheme'] = isset($data['row_advance_payment_scheme']) ? $data['row_advance_payment_scheme'] : null;
         $this->container['row_id'] = isset($data['row_id']) ? $data['row_id'] : null;
         $this->container['invoice_id'] = isset($data['invoice_id']) ? $data['invoice_id'] : null;
         $this->container['organization_id'] = isset($data['organization_id']) ? $data['organization_id'] : null;
@@ -391,9 +422,14 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         $this->container['row_range_begin'] = isset($data['row_range_begin']) ? $data['row_range_begin'] : null;
         $this->container['row_range_end'] = isset($data['row_range_end']) ? $data['row_range_end'] : null;
         $this->container['row_range_description'] = isset($data['row_range_description']) ? $data['row_range_description'] : null;
+        $this->container['row_range_type'] = isset($data['row_range_type']) ? $data['row_range_type'] : null;
         $this->container['row_has_factor'] = isset($data['row_has_factor']) ? $data['row_has_factor'] : null;
         $this->container['row_factor'] = isset($data['row_factor']) ? $data['row_factor'] : null;
         $this->container['row_classification'] = isset($data['row_classification']) ? $data['row_classification'] : null;
+        $this->container['row_connection_ean'] = isset($data['row_connection_ean']) ? $data['row_connection_ean'] : null;
+        $this->container['has_price_block'] = isset($data['has_price_block']) ? $data['has_price_block'] : null;
+        $this->container['row_price_block_id'] = isset($data['row_price_block_id']) ? $data['row_price_block_id'] : null;
+        $this->container['row_price_block_description'] = isset($data['row_price_block_description']) ? $data['row_price_block_description'] : null;
     }
 
     /**
@@ -419,6 +455,30 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets row_advance_payment_scheme
+     *
+     * @return string
+     */
+    public function getRowAdvancePaymentScheme()
+    {
+        return $this->container['row_advance_payment_scheme'];
+    }
+
+    /**
+     * Sets row_advance_payment_scheme
+     *
+     * @param string $row_advance_payment_scheme row_advance_payment_scheme
+     *
+     * @return $this
+     */
+    public function setRowAdvancePaymentScheme($row_advance_payment_scheme)
+    {
+        $this->container['row_advance_payment_scheme'] = $row_advance_payment_scheme;
+
+        return $this;
+    }
 
     /**
      * Gets row_id
@@ -1237,6 +1297,30 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
     }
 
     /**
+     * Gets row_range_type
+     *
+     * @return string
+     */
+    public function getRowRangeType()
+    {
+        return $this->container['row_range_type'];
+    }
+
+    /**
+     * Sets row_range_type
+     *
+     * @param string $row_range_type row_range_type
+     *
+     * @return $this
+     */
+    public function setRowRangeType($row_range_type)
+    {
+        $this->container['row_range_type'] = $row_range_type;
+
+        return $this;
+    }
+
+    /**
      * Gets row_has_factor
      *
      * @return bool
@@ -1304,6 +1388,102 @@ class EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentIn
     public function setRowClassification($row_classification)
     {
         $this->container['row_classification'] = $row_classification;
+
+        return $this;
+    }
+
+    /**
+     * Gets row_connection_ean
+     *
+     * @return string
+     */
+    public function getRowConnectionEan()
+    {
+        return $this->container['row_connection_ean'];
+    }
+
+    /**
+     * Sets row_connection_ean
+     *
+     * @param string $row_connection_ean row_connection_ean
+     *
+     * @return $this
+     */
+    public function setRowConnectionEan($row_connection_ean)
+    {
+        $this->container['row_connection_ean'] = $row_connection_ean;
+
+        return $this;
+    }
+
+    /**
+     * Gets has_price_block
+     *
+     * @return bool
+     */
+    public function getHasPriceBlock()
+    {
+        return $this->container['has_price_block'];
+    }
+
+    /**
+     * Sets has_price_block
+     *
+     * @param bool $has_price_block has_price_block
+     *
+     * @return $this
+     */
+    public function setHasPriceBlock($has_price_block)
+    {
+        $this->container['has_price_block'] = $has_price_block;
+
+        return $this;
+    }
+
+    /**
+     * Gets row_price_block_id
+     *
+     * @return string
+     */
+    public function getRowPriceBlockId()
+    {
+        return $this->container['row_price_block_id'];
+    }
+
+    /**
+     * Sets row_price_block_id
+     *
+     * @param string $row_price_block_id row_price_block_id
+     *
+     * @return $this
+     */
+    public function setRowPriceBlockId($row_price_block_id)
+    {
+        $this->container['row_price_block_id'] = $row_price_block_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets row_price_block_description
+     *
+     * @return string
+     */
+    public function getRowPriceBlockDescription()
+    {
+        return $this->container['row_price_block_description'];
+    }
+
+    /**
+     * Sets row_price_block_description
+     *
+     * @param string $row_price_block_description row_price_block_description
+     *
+     * @return $this
+     */
+    public function setRowPriceBlockDescription($row_price_block_description)
+    {
+        $this->container['row_price_block_description'] = $row_price_block_description;
 
         return $this;
     }

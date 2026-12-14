@@ -88,6 +88,326 @@ class SysSmartDevicesApi
     }
 
     /**
+     * Operation sysSmartDevicesAddServiceContract
+     *
+     * Toevoegen van een servicecontract aan een slim apparaat
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractServiceContractPostData $post_data  (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return string
+     */
+    public function sysSmartDevicesAddServiceContract($organization_id, $smart_device_id, $post_data)
+    {
+        list($response) = $this->sysSmartDevicesAddServiceContractWithHttpInfo($organization_id, $smart_device_id, $post_data);
+        return $response;
+    }
+
+    /**
+     * Operation sysSmartDevicesAddServiceContractWithHttpInfo
+     *
+     * Toevoegen van een servicecontract aan een slim apparaat
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractServiceContractPostData $post_data  (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of string, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysSmartDevicesAddServiceContractWithHttpInfo($organization_id, $smart_device_id, $post_data)
+    {
+        $returnType = 'string';
+        $request = $this->sysSmartDevicesAddServiceContractRequest($organization_id, $smart_device_id, $post_data);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'string',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysSmartDevicesAddServiceContractAsync
+     *
+     * Toevoegen van een servicecontract aan een slim apparaat
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractServiceContractPostData $post_data  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesAddServiceContractAsync($organization_id, $smart_device_id, $post_data)
+    {
+        return $this->sysSmartDevicesAddServiceContractAsyncWithHttpInfo($organization_id, $smart_device_id, $post_data)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysSmartDevicesAddServiceContractAsyncWithHttpInfo
+     *
+     * Toevoegen van een servicecontract aan een slim apparaat
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractServiceContractPostData $post_data  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesAddServiceContractAsyncWithHttpInfo($organization_id, $smart_device_id, $post_data)
+    {
+        $returnType = 'string';
+        $request = $this->sysSmartDevicesAddServiceContractRequest($organization_id, $smart_device_id, $post_data);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysSmartDevicesAddServiceContract'
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractServiceContractPostData $post_data  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysSmartDevicesAddServiceContractRequest($organization_id, $smart_device_id, $post_data)
+    {
+        // verify the required parameter 'organization_id' is set
+        if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $organization_id when calling sysSmartDevicesAddServiceContract'
+            );
+        }
+        // verify the required parameter 'smart_device_id' is set
+        if ($smart_device_id === null || (is_array($smart_device_id) && count($smart_device_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $smart_device_id when calling sysSmartDevicesAddServiceContract'
+            );
+        }
+        // verify the required parameter 'post_data' is set
+        if ($post_data === null || (is_array($post_data) && count($post_data) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $post_data when calling sysSmartDevicesAddServiceContract'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/smartdevices/{smartDeviceId}/servicecontracts';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // path params
+        if ($organization_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organizationId' . '}',
+                ObjectSerializer::toPathValue($organization_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($smart_device_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'smartDeviceId' . '}',
+                ObjectSerializer::toPathValue($smart_device_id),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+        if (isset($post_data)) {
+            $_tempBody = $post_data;
+        }
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Operation sysSmartDevicesGetSmartChargingSessions
      *
      * Verkrijg slimme laadsessies per apparaat
@@ -403,9 +723,957 @@ class SysSmartDevicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDevice
+     *
+     * Verkrijg slimme apparaten van organisatie
+     *
+     * @param  string $organization_id  (required)
+     * @param  string $smart_device_id  (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiSmartDevice
+     */
+    public function sysSmartDevicesGetSmartDevice($organization_id, $smart_device_id)
+    {
+        list($response) = $this->sysSmartDevicesGetSmartDeviceWithHttpInfo($organization_id, $smart_device_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceWithHttpInfo
+     *
+     * Verkrijg slimme apparaten van organisatie
+     *
+     * @param  string $organization_id  (required)
+     * @param  string $smart_device_id  (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiSmartDevice, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysSmartDevicesGetSmartDeviceWithHttpInfo($organization_id, $smart_device_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiSmartDevice';
+        $request = $this->sysSmartDevicesGetSmartDeviceRequest($organization_id, $smart_device_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiSmartDevice',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceAsync
+     *
+     * Verkrijg slimme apparaten van organisatie
+     *
+     * @param  string $organization_id  (required)
+     * @param  string $smart_device_id  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesGetSmartDeviceAsync($organization_id, $smart_device_id)
+    {
+        return $this->sysSmartDevicesGetSmartDeviceAsyncWithHttpInfo($organization_id, $smart_device_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceAsyncWithHttpInfo
+     *
+     * Verkrijg slimme apparaten van organisatie
+     *
+     * @param  string $organization_id  (required)
+     * @param  string $smart_device_id  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesGetSmartDeviceAsyncWithHttpInfo($organization_id, $smart_device_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiSmartDevice';
+        $request = $this->sysSmartDevicesGetSmartDeviceRequest($organization_id, $smart_device_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysSmartDevicesGetSmartDevice'
+     *
+     * @param  string $organization_id  (required)
+     * @param  string $smart_device_id  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysSmartDevicesGetSmartDeviceRequest($organization_id, $smart_device_id)
+    {
+        // verify the required parameter 'organization_id' is set
+        if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $organization_id when calling sysSmartDevicesGetSmartDevice'
+            );
+        }
+        // verify the required parameter 'smart_device_id' is set
+        if ($smart_device_id === null || (is_array($smart_device_id) && count($smart_device_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $smart_device_id when calling sysSmartDevicesGetSmartDevice'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/smartdevices/{smartDeviceId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // path params
+        if ($organization_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organizationId' . '}',
+                ObjectSerializer::toPathValue($organization_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($smart_device_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'smartDeviceId' . '}',
+                ObjectSerializer::toPathValue($smart_device_id),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContract
+     *
+     * Ophalen van een slim apparaat service contract op basis van contractId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $contract_id Service contract ID (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContract($organization_id, $contract_id)
+    {
+        list($response) = $this->sysSmartDevicesGetSmartDeviceServiceContractWithHttpInfo($organization_id, $contract_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContractWithHttpInfo
+     *
+     * Ophalen van een slim apparaat service contract op basis van contractId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $contract_id Service contract ID (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContractWithHttpInfo($organization_id, $contract_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto';
+        $request = $this->sysSmartDevicesGetSmartDeviceServiceContractRequest($organization_id, $contract_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContractAsync
+     *
+     * Ophalen van een slim apparaat service contract op basis van contractId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $contract_id Service contract ID (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContractAsync($organization_id, $contract_id)
+    {
+        return $this->sysSmartDevicesGetSmartDeviceServiceContractAsyncWithHttpInfo($organization_id, $contract_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContractAsyncWithHttpInfo
+     *
+     * Ophalen van een slim apparaat service contract op basis van contractId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $contract_id Service contract ID (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContractAsyncWithHttpInfo($organization_id, $contract_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto';
+        $request = $this->sysSmartDevicesGetSmartDeviceServiceContractRequest($organization_id, $contract_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysSmartDevicesGetSmartDeviceServiceContract'
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $contract_id Service contract ID (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysSmartDevicesGetSmartDeviceServiceContractRequest($organization_id, $contract_id)
+    {
+        // verify the required parameter 'organization_id' is set
+        if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $organization_id when calling sysSmartDevicesGetSmartDeviceServiceContract'
+            );
+        }
+        // verify the required parameter 'contract_id' is set
+        if ($contract_id === null || (is_array($contract_id) && count($contract_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $contract_id when calling sysSmartDevicesGetSmartDeviceServiceContract'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/smartdeviceservicecontracts/{contractId}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // path params
+        if ($organization_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organizationId' . '}',
+                ObjectSerializer::toPathValue($organization_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($contract_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'contractId' . '}',
+                ObjectSerializer::toPathValue($contract_id),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContracts
+     *
+     * Ophalen van alle service contracten van een slim apparaat op basis van smartDeviceId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto[]
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContracts($organization_id, $smart_device_id)
+    {
+        list($response) = $this->sysSmartDevicesGetSmartDeviceServiceContractsWithHttpInfo($organization_id, $smart_device_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContractsWithHttpInfo
+     *
+     * Ophalen van alle service contracten van een slim apparaat op basis van smartDeviceId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContractsWithHttpInfo($organization_id, $smart_device_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto[]';
+        $request = $this->sysSmartDevicesGetSmartDeviceServiceContractsRequest($organization_id, $smart_device_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContractsAsync
+     *
+     * Ophalen van alle service contracten van een slim apparaat op basis van smartDeviceId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContractsAsync($organization_id, $smart_device_id)
+    {
+        return $this->sysSmartDevicesGetSmartDeviceServiceContractsAsyncWithHttpInfo($organization_id, $smart_device_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysSmartDevicesGetSmartDeviceServiceContractsAsyncWithHttpInfo
+     *
+     * Ophalen van alle service contracten van een slim apparaat op basis van smartDeviceId
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysSmartDevicesGetSmartDeviceServiceContractsAsyncWithHttpInfo($organization_id, $smart_device_id)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDtoServiceContractSmartDeviceServiceContractApiDto[]';
+        $request = $this->sysSmartDevicesGetSmartDeviceServiceContractsRequest($organization_id, $smart_device_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysSmartDevicesGetSmartDeviceServiceContracts'
+     *
+     * @param  string $organization_id Organization ID (required)
+     * @param  string $smart_device_id Smart device ID (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysSmartDevicesGetSmartDeviceServiceContractsRequest($organization_id, $smart_device_id)
+    {
+        // verify the required parameter 'organization_id' is set
+        if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $organization_id when calling sysSmartDevicesGetSmartDeviceServiceContracts'
+            );
+        }
+        // verify the required parameter 'smart_device_id' is set
+        if ($smart_device_id === null || (is_array($smart_device_id) && count($smart_device_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $smart_device_id when calling sysSmartDevicesGetSmartDeviceServiceContracts'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/organizations/{organizationId}/smartdevices/{smartDeviceId}/servicecontracts';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+        // path params
+        if ($organization_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'organizationId' . '}',
+                ObjectSerializer::toPathValue($organization_id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($smart_device_id !== null) {
+            $resourcePath = str_replace(
+                '{' . 'smartDeviceId' . '}',
+                ObjectSerializer::toPathValue($smart_device_id),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -692,9 +1960,15 @@ class SysSmartDevicesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];

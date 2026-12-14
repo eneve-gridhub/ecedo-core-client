@@ -40,34 +40,54 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysResellerApiTest extends \PHPUnit_Framework_TestCase
+class SysResellerApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
+    {
+    }
+
+    /**
+     * Test case for sysResellerDeleteResellerDetail
+     *
+     * Verwijder de details van een wederverkoper.
+     *
+     */
+    public function testSysResellerDeleteResellerDetail()
+    {
+    }
+
+    /**
+     * Test case for sysResellerDeleteResellerImage
+     *
+     * Verwijder een afbeelding va de wederverkoper..
+     *
+     */
+    public function testSysResellerDeleteResellerImage()
     {
     }
 
@@ -112,6 +132,26 @@ class SysResellerApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test case for sysResellerGetResellerDetail
+     *
+     * Verkrijg de details van een wederverkoper.
+     *
+     */
+    public function testSysResellerGetResellerDetail()
+    {
+    }
+
+    /**
+     * Test case for sysResellerGetResellerImage
+     *
+     * Haal een afbeelding van een wederverkoper op.
+     *
+     */
+    public function testSysResellerGetResellerImage()
+    {
+    }
+
+    /**
      * Test case for sysResellerPostContract
      *
      * Post contract.
@@ -138,6 +178,26 @@ class SysResellerApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysResellerPostContractProposalApproved()
+    {
+    }
+
+    /**
+     * Test case for sysResellerPutResellerDetail
+     *
+     * Wijzig de details van een wederverkoper.
+     *
+     */
+    public function testSysResellerPutResellerDetail()
+    {
+    }
+
+    /**
+     * Test case for sysResellerPutResellerImageAsync
+     *
+     * Upload één of meerdere afbeeldingen voor een wederverkoper.
+     *
+     */
+    public function testSysResellerPutResellerImageAsync()
     {
     }
 

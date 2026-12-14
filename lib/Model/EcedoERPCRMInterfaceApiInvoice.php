@@ -95,9 +95,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
         'correction_invoice_type_localized' => 'string',
         'invoice_documents' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiDocument[]',
         'has_invoice_usage_calculation_rows' => 'bool',
+        'settled_advance_payment_invoice_ids' => 'string[]',
         'client_reference' => 'string',
         'financial_description' => 'string',
-        'purchase_order_number' => 'string'
+        'purchase_order_number' => 'string',
+        'invoice_rows' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceRow[]',
+        'combined_invoice_rows' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceRow[]'
     ];
 
     /**
@@ -144,9 +147,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
         'correction_invoice_type_localized' => null,
         'invoice_documents' => null,
         'has_invoice_usage_calculation_rows' => null,
+        'settled_advance_payment_invoice_ids' => null,
         'client_reference' => null,
         'financial_description' => null,
-        'purchase_order_number' => null
+        'purchase_order_number' => null,
+        'invoice_rows' => null,
+        'combined_invoice_rows' => null
     ];
 
     /**
@@ -214,9 +220,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
         'correction_invoice_type_localized' => 'CorrectionInvoiceTypeLocalized',
         'invoice_documents' => 'InvoiceDocuments',
         'has_invoice_usage_calculation_rows' => 'HasInvoiceUsageCalculationRows',
+        'settled_advance_payment_invoice_ids' => 'SettledAdvancePaymentInvoiceIds',
         'client_reference' => 'ClientReference',
         'financial_description' => 'FinancialDescription',
-        'purchase_order_number' => 'PurchaseOrderNumber'
+        'purchase_order_number' => 'PurchaseOrderNumber',
+        'invoice_rows' => 'InvoiceRows',
+        'combined_invoice_rows' => 'CombinedInvoiceRows'
     ];
 
     /**
@@ -263,9 +272,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
         'correction_invoice_type_localized' => 'setCorrectionInvoiceTypeLocalized',
         'invoice_documents' => 'setInvoiceDocuments',
         'has_invoice_usage_calculation_rows' => 'setHasInvoiceUsageCalculationRows',
+        'settled_advance_payment_invoice_ids' => 'setSettledAdvancePaymentInvoiceIds',
         'client_reference' => 'setClientReference',
         'financial_description' => 'setFinancialDescription',
-        'purchase_order_number' => 'setPurchaseOrderNumber'
+        'purchase_order_number' => 'setPurchaseOrderNumber',
+        'invoice_rows' => 'setInvoiceRows',
+        'combined_invoice_rows' => 'setCombinedInvoiceRows'
     ];
 
     /**
@@ -312,9 +324,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
         'correction_invoice_type_localized' => 'getCorrectionInvoiceTypeLocalized',
         'invoice_documents' => 'getInvoiceDocuments',
         'has_invoice_usage_calculation_rows' => 'getHasInvoiceUsageCalculationRows',
+        'settled_advance_payment_invoice_ids' => 'getSettledAdvancePaymentInvoiceIds',
         'client_reference' => 'getClientReference',
         'financial_description' => 'getFinancialDescription',
-        'purchase_order_number' => 'getPurchaseOrderNumber'
+        'purchase_order_number' => 'getPurchaseOrderNumber',
+        'invoice_rows' => 'getInvoiceRows',
+        'combined_invoice_rows' => 'getCombinedInvoiceRows'
     ];
 
     /**
@@ -383,9 +398,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
     const INVOICE_SUB_TYPE_RECONCILIATION_SETTLEMENT = 'ReconciliationSettlement';
     const INVOICE_SUB_TYPE_CERTIFICATE_SALE = 'CertificateSale';
     const INVOICE_SUB_TYPE_EV_BUSINESS_PARTNER = 'EVBusinessPartner';
+    const INVOICE_SUB_TYPE_ZIP_AREA_ENERGY_TAX_CREDIT = 'ZipAreaEnergyTaxCredit';
     const INVOICE_SUB_TYPE_CUSTOM_GENERAL = 'Custom_General';
     const INVOICE_SUB_TYPE_CUSTOM_CHARGING_STATION = 'Custom_ChargingStation';
     const INVOICE_SUB_TYPE_CUSTOM_CHARGE_CARD = 'Custom_ChargeCard';
+    const INVOICE_SUB_TYPE_CUSTOM_ENERGY_PURCHASE_SETTLEMENT = 'Custom_EnergyPurchaseSettlement';
+    const INVOICE_SUB_TYPE_CUSTOM_DISCOUNT_INVOICE = 'Custom_DiscountInvoice';
     const STATUS_CREATED = 'Created';
     const STATUS_IN_FLOW = 'InFlow';
     const STATUS_BILLED = 'Billed';
@@ -450,9 +468,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
             self::INVOICE_SUB_TYPE_RECONCILIATION_SETTLEMENT,
             self::INVOICE_SUB_TYPE_CERTIFICATE_SALE,
             self::INVOICE_SUB_TYPE_EV_BUSINESS_PARTNER,
+            self::INVOICE_SUB_TYPE_ZIP_AREA_ENERGY_TAX_CREDIT,
             self::INVOICE_SUB_TYPE_CUSTOM_GENERAL,
             self::INVOICE_SUB_TYPE_CUSTOM_CHARGING_STATION,
             self::INVOICE_SUB_TYPE_CUSTOM_CHARGE_CARD,
+            self::INVOICE_SUB_TYPE_CUSTOM_ENERGY_PURCHASE_SETTLEMENT,
+            self::INVOICE_SUB_TYPE_CUSTOM_DISCOUNT_INVOICE,
         ];
     }
     
@@ -582,9 +603,12 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
         $this->container['correction_invoice_type_localized'] = isset($data['correction_invoice_type_localized']) ? $data['correction_invoice_type_localized'] : null;
         $this->container['invoice_documents'] = isset($data['invoice_documents']) ? $data['invoice_documents'] : null;
         $this->container['has_invoice_usage_calculation_rows'] = isset($data['has_invoice_usage_calculation_rows']) ? $data['has_invoice_usage_calculation_rows'] : null;
+        $this->container['settled_advance_payment_invoice_ids'] = isset($data['settled_advance_payment_invoice_ids']) ? $data['settled_advance_payment_invoice_ids'] : null;
         $this->container['client_reference'] = isset($data['client_reference']) ? $data['client_reference'] : null;
         $this->container['financial_description'] = isset($data['financial_description']) ? $data['financial_description'] : null;
         $this->container['purchase_order_number'] = isset($data['purchase_order_number']) ? $data['purchase_order_number'] : null;
+        $this->container['invoice_rows'] = isset($data['invoice_rows']) ? $data['invoice_rows'] : null;
+        $this->container['combined_invoice_rows'] = isset($data['combined_invoice_rows']) ? $data['combined_invoice_rows'] : null;
     }
 
     /**
@@ -1643,6 +1667,30 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets settled_advance_payment_invoice_ids
+     *
+     * @return string[]
+     */
+    public function getSettledAdvancePaymentInvoiceIds()
+    {
+        return $this->container['settled_advance_payment_invoice_ids'];
+    }
+
+    /**
+     * Sets settled_advance_payment_invoice_ids
+     *
+     * @param string[] $settled_advance_payment_invoice_ids settled_advance_payment_invoice_ids
+     *
+     * @return $this
+     */
+    public function setSettledAdvancePaymentInvoiceIds($settled_advance_payment_invoice_ids)
+    {
+        $this->container['settled_advance_payment_invoice_ids'] = $settled_advance_payment_invoice_ids;
+
+        return $this;
+    }
+
+    /**
      * Gets client_reference
      *
      * @return string
@@ -1710,6 +1758,54 @@ class EcedoERPCRMInterfaceApiInvoice implements ModelInterface, ArrayAccess
     public function setPurchaseOrderNumber($purchase_order_number)
     {
         $this->container['purchase_order_number'] = $purchase_order_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets invoice_rows
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceRow[]
+     */
+    public function getInvoiceRows()
+    {
+        return $this->container['invoice_rows'];
+    }
+
+    /**
+     * Sets invoice_rows
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceRow[] $invoice_rows invoice_rows
+     *
+     * @return $this
+     */
+    public function setInvoiceRows($invoice_rows)
+    {
+        $this->container['invoice_rows'] = $invoice_rows;
+
+        return $this;
+    }
+
+    /**
+     * Gets combined_invoice_rows
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceRow[]
+     */
+    public function getCombinedInvoiceRows()
+    {
+        return $this->container['combined_invoice_rows'];
+    }
+
+    /**
+     * Sets combined_invoice_rows
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoiceRow[] $combined_invoice_rows combined_invoice_rows
+     *
+     * @return $this
+     */
+    public function setCombinedInvoiceRows($combined_invoice_rows)
+    {
+        $this->container['combined_invoice_rows'] = $combined_invoice_rows;
 
         return $this;
     }

@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiValidateMeterReadingPostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiValidateMeterReadingPostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -73,55 +73,6 @@ class EcedoERPCRMInterfaceApiValidateMeterReadingPostDataTest extends \PHPUnit_F
      * Test "EcedoERPCRMInterfaceApiValidateMeterReadingPostData"
      */
     public function testEcedoERPCRMInterfaceApiValidateMeterReadingPostData()
-    {
-    }
-
-    /**
-     * Test attribute "organization_id"
-     */
-    public function testPropertyOrganizationId()
-    {
-    }
-
-    /**
-     * Test attribute "connection_id"
-     */
-    public function testPropertyConnectionId()
-    {
-    }
-
-    /**
-     * Test attribute "ean"
-     */
-    public function testPropertyEan()
-    {
-    }
-
-    /**
-     * Test attribute "reading_method"
-     */
-    public function testPropertyReadingMethod()
-    {
-    }
-
-    /**
-     * Test attribute "source"
-     */
-    public function testPropertySource()
-    {
-    }
-
-    /**
-     * Test attribute "quality"
-     */
-    public function testPropertyQuality()
-    {
-    }
-
-    /**
-     * Test attribute "request_reason"
-     */
-    public function testPropertyRequestReason()
     {
     }
 
@@ -168,9 +119,23 @@ class EcedoERPCRMInterfaceApiValidateMeterReadingPostDataTest extends \PHPUnit_F
     }
 
     /**
-     * Test attribute "comment"
+     * Test attribute "organization_id"
      */
-    public function testPropertyComment()
+    public function testPropertyOrganizationId()
+    {
+    }
+
+    /**
+     * Test attribute "connection_id"
+     */
+    public function testPropertyConnectionId()
+    {
+    }
+
+    /**
+     * Test attribute "ean"
+     */
+    public function testPropertyEan()
     {
     }
 }

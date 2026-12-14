@@ -90,7 +90,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByConnection
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting.
      *
      * @param  string $connection_id Het Id van de aansluiting waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de een contractperiode van de aansluiting liggen. (required)
@@ -110,7 +110,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByConnectionWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting.
      *
      * @param  string $connection_id Het Id van de aansluiting waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de een contractperiode van de aansluiting liggen. (required)
@@ -204,7 +204,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByConnectionAsync
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting.
      *
      * @param  string $connection_id Het Id van de aansluiting waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de een contractperiode van de aansluiting liggen. (required)
@@ -227,7 +227,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByConnectionAsyncWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting.
      *
      * @param  string $connection_id Het Id van de aansluiting waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de een contractperiode van de aansluiting liggen. (required)
@@ -384,9 +384,15 @@ class SysPricesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -412,7 +418,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByContract
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
      *
      * @param  string $contract_id Het Id van het contract waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de contractperiode liggen. (required)
@@ -432,7 +438,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByContractWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
      *
      * @param  string $contract_id Het Id van het contract waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de contractperiode liggen. (required)
@@ -526,7 +532,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByContractAsync
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
      *
      * @param  string $contract_id Het Id van het contract waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de contractperiode liggen. (required)
@@ -549,7 +555,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByContractAsyncWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
      *
      * @param  string $contract_id Het Id van het contract waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. Deze datum moet binnen de contractperiode liggen. (required)
@@ -706,9 +712,15 @@ class SysPricesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -734,7 +746,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByPropositionId
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie.
      *
      * @param  string $proposition_id Het id van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -752,21 +764,22 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult
      */
-    public function sysPricesGetByPropositionId($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionId($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
-        list($response) = $this->sysPricesGetByPropositionIdWithHttpInfo($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type);
+        list($response) = $this->sysPricesGetByPropositionIdWithHttpInfo($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply);
         return $response;
     }
 
     /**
      * Operation sysPricesGetByPropositionIdWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie.
      *
      * @param  string $proposition_id Het id van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -784,15 +797,16 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysPricesGetByPropositionIdWithHttpInfo($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionIdWithHttpInfo($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult';
-        $request = $this->sysPricesGetByPropositionIdRequest($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type);
+        $request = $this->sysPricesGetByPropositionIdRequest($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply);
 
         try {
             $options = $this->createHttpClientOption();
@@ -872,7 +886,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByPropositionIdAsync
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie.
      *
      * @param  string $proposition_id Het id van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -890,13 +904,14 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysPricesGetByPropositionIdAsync($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionIdAsync($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
-        return $this->sysPricesGetByPropositionIdAsyncWithHttpInfo($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type)
+        return $this->sysPricesGetByPropositionIdAsyncWithHttpInfo($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -907,7 +922,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByPropositionIdAsyncWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie.
      *
      * @param  string $proposition_id Het id van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -925,14 +940,15 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysPricesGetByPropositionIdAsyncWithHttpInfo($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionIdAsyncWithHttpInfo($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult';
-        $request = $this->sysPricesGetByPropositionIdRequest($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type);
+        $request = $this->sysPricesGetByPropositionIdRequest($proposition_id, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_id, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -990,11 +1006,12 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysPricesGetByPropositionIdRequest($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    protected function sysPricesGetByPropositionIdRequest($proposition_id, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_id = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
         // verify the required parameter 'proposition_id' is set
         if ($proposition_id === null || (is_array($proposition_id) && count($proposition_id) === 0)) {
@@ -1076,6 +1093,10 @@ class SysPricesApi
         if ($combine_type !== null) {
             $queryParams['combineType'] = ObjectSerializer::toQueryValue($combine_type);
         }
+        // query params
+        if ($type_of_supply !== null) {
+            $queryParams['typeOfSupply'] = ObjectSerializer::toQueryValue($type_of_supply);
+        }
 
         // path params
         if ($proposition_id !== null) {
@@ -1136,9 +1157,15 @@ class SysPricesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1164,7 +1191,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByPropositionReference
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
      *
      * @param  string $proposition_reference De referentie van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -1182,21 +1209,22 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult
      */
-    public function sysPricesGetByPropositionReference($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionReference($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
-        list($response) = $this->sysPricesGetByPropositionReferenceWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type);
+        list($response) = $this->sysPricesGetByPropositionReferenceWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply);
         return $response;
     }
 
     /**
      * Operation sysPricesGetByPropositionReferenceWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
      *
      * @param  string $proposition_reference De referentie van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -1214,15 +1242,16 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysPricesGetByPropositionReferenceWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionReferenceWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult';
-        $request = $this->sysPricesGetByPropositionReferenceRequest($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type);
+        $request = $this->sysPricesGetByPropositionReferenceRequest($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1302,7 +1331,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByPropositionReferenceAsync
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
      *
      * @param  string $proposition_reference De referentie van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -1320,13 +1349,14 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysPricesGetByPropositionReferenceAsync($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionReferenceAsync($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
-        return $this->sysPricesGetByPropositionReferenceAsyncWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type)
+        return $this->sysPricesGetByPropositionReferenceAsyncWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1337,7 +1367,7 @@ class SysPricesApi
     /**
      * Operation sysPricesGetByPropositionReferenceAsyncWithHttpInfo
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie.
      *
      * @param  string $proposition_reference De referentie van de propositie waarvoor de prijzen opgehaald moeten worden. (required)
      * @param  \DateTime $price_date yyyy-MM-dd; De dag waarvoor de prijzen opgehaald moeten worden. (required)
@@ -1355,14 +1385,15 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysPricesGetByPropositionReferenceAsyncWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    public function sysPricesGetByPropositionReferenceAsyncWithHttpInfo($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiCombinedPricesResult';
-        $request = $this->sysPricesGetByPropositionReferenceRequest($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type);
+        $request = $this->sysPricesGetByPropositionReferenceRequest($proposition_reference, $price_date, $grid_operator_ean, $location_type, $is_residential, $electricity_profile, $gas_profile, $electricity_cap_tar_code, $gas_cap_tar_code, $grid_area_ean, $gos_region, $meelift_proposition_reference, $organization_type, $has_reseller, $allow_missing_cap_tar, $combine_type, $type_of_supply);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1420,11 +1451,12 @@ class SysPricesApi
      * @param  bool $has_reseller Optioneel; Hiermee kan worden aangegeven dat de prijzen incl. de reseller tarieven moeten worden teruggegeven. Ook als er geen Reseller property is vastgelegd bij de propositie. (optional)
      * @param  bool $allow_missing_cap_tar Default ‘false’; Als true dan mag de captar code ontbreken en/of de netwerkkosten. De rest van de prijzen worden dan wel opgeleverd. Als false dan zal de call uitvallen als er geen captar code is en/of de netwerkkosten ontbreken. (optional)
      * @param  string $combine_type Default ‘CombineGroup’; Geeft aan op welke manier de prijzen gegroepeerd moeten worden. (optional)
+     * @param  string $type_of_supply Default ‘Levering’; Geeft bij voorlopige marktprijzen aan of de AMI (‘Combi’) of AZI (‘Levering’) prijs gebruikt wordt. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysPricesGetByPropositionReferenceRequest($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null)
+    protected function sysPricesGetByPropositionReferenceRequest($proposition_reference, $price_date, $grid_operator_ean = null, $location_type = null, $is_residential = null, $electricity_profile = null, $gas_profile = null, $electricity_cap_tar_code = null, $gas_cap_tar_code = null, $grid_area_ean = null, $gos_region = null, $meelift_proposition_reference = null, $organization_type = null, $has_reseller = null, $allow_missing_cap_tar = null, $combine_type = null, $type_of_supply = null)
     {
         // verify the required parameter 'proposition_reference' is set
         if ($proposition_reference === null || (is_array($proposition_reference) && count($proposition_reference) === 0)) {
@@ -1506,6 +1538,10 @@ class SysPricesApi
         if ($combine_type !== null) {
             $queryParams['combineType'] = ObjectSerializer::toQueryValue($combine_type);
         }
+        // query params
+        if ($type_of_supply !== null) {
+            $queryParams['typeOfSupply'] = ObjectSerializer::toQueryValue($type_of_supply);
+        }
 
         // path params
         if ($proposition_reference !== null) {
@@ -1566,9 +1602,15 @@ class SysPricesApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];

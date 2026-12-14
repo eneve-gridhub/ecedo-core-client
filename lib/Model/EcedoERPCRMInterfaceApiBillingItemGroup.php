@@ -70,7 +70,6 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'price_unit' => 'string',
         'price_unit_localized' => 'string',
         'in_advance_payment' => 'bool',
-        'invoice_group' => 'string',
         'market_segment' => 'string',
         'market_segment_localized' => 'string',
         'vat_inclusive' => 'bool',
@@ -80,7 +79,8 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'is_discount' => 'bool',
         'billing_item_sub_type' => 'string',
         'billing_item_sub_type_localized' => 'string',
-        'billing_item_prices' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiBillingItemPrice[]'
+        'billing_item_prices' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiBillingItemPrice[]',
+        'entity_property' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityProperty'
     ];
 
     /**
@@ -102,7 +102,6 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'price_unit' => null,
         'price_unit_localized' => null,
         'in_advance_payment' => null,
-        'invoice_group' => null,
         'market_segment' => null,
         'market_segment_localized' => null,
         'vat_inclusive' => null,
@@ -112,7 +111,8 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'is_discount' => null,
         'billing_item_sub_type' => null,
         'billing_item_sub_type_localized' => null,
-        'billing_item_prices' => null
+        'billing_item_prices' => null,
+        'entity_property' => null
     ];
 
     /**
@@ -155,7 +155,6 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'price_unit' => 'PriceUnit',
         'price_unit_localized' => 'PriceUnitLocalized',
         'in_advance_payment' => 'InAdvancePayment',
-        'invoice_group' => 'InvoiceGroup',
         'market_segment' => 'MarketSegment',
         'market_segment_localized' => 'MarketSegmentLocalized',
         'vat_inclusive' => 'VatInclusive',
@@ -165,7 +164,8 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'is_discount' => 'IsDiscount',
         'billing_item_sub_type' => 'BillingItemSubType',
         'billing_item_sub_type_localized' => 'BillingItemSubTypeLocalized',
-        'billing_item_prices' => 'BillingItemPrices'
+        'billing_item_prices' => 'BillingItemPrices',
+        'entity_property' => 'EntityProperty'
     ];
 
     /**
@@ -187,7 +187,6 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'price_unit' => 'setPriceUnit',
         'price_unit_localized' => 'setPriceUnitLocalized',
         'in_advance_payment' => 'setInAdvancePayment',
-        'invoice_group' => 'setInvoiceGroup',
         'market_segment' => 'setMarketSegment',
         'market_segment_localized' => 'setMarketSegmentLocalized',
         'vat_inclusive' => 'setVatInclusive',
@@ -197,7 +196,8 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'is_discount' => 'setIsDiscount',
         'billing_item_sub_type' => 'setBillingItemSubType',
         'billing_item_sub_type_localized' => 'setBillingItemSubTypeLocalized',
-        'billing_item_prices' => 'setBillingItemPrices'
+        'billing_item_prices' => 'setBillingItemPrices',
+        'entity_property' => 'setEntityProperty'
     ];
 
     /**
@@ -219,7 +219,6 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'price_unit' => 'getPriceUnit',
         'price_unit_localized' => 'getPriceUnitLocalized',
         'in_advance_payment' => 'getInAdvancePayment',
-        'invoice_group' => 'getInvoiceGroup',
         'market_segment' => 'getMarketSegment',
         'market_segment_localized' => 'getMarketSegmentLocalized',
         'vat_inclusive' => 'getVatInclusive',
@@ -229,7 +228,8 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         'is_discount' => 'getIsDiscount',
         'billing_item_sub_type' => 'getBillingItemSubType',
         'billing_item_sub_type_localized' => 'getBillingItemSubTypeLocalized',
-        'billing_item_prices' => 'getBillingItemPrices'
+        'billing_item_prices' => 'getBillingItemPrices',
+        'entity_property' => 'getEntityProperty'
     ];
 
     /**
@@ -305,7 +305,6 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         $this->container['price_unit'] = isset($data['price_unit']) ? $data['price_unit'] : null;
         $this->container['price_unit_localized'] = isset($data['price_unit_localized']) ? $data['price_unit_localized'] : null;
         $this->container['in_advance_payment'] = isset($data['in_advance_payment']) ? $data['in_advance_payment'] : null;
-        $this->container['invoice_group'] = isset($data['invoice_group']) ? $data['invoice_group'] : null;
         $this->container['market_segment'] = isset($data['market_segment']) ? $data['market_segment'] : null;
         $this->container['market_segment_localized'] = isset($data['market_segment_localized']) ? $data['market_segment_localized'] : null;
         $this->container['vat_inclusive'] = isset($data['vat_inclusive']) ? $data['vat_inclusive'] : null;
@@ -316,6 +315,7 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
         $this->container['billing_item_sub_type'] = isset($data['billing_item_sub_type']) ? $data['billing_item_sub_type'] : null;
         $this->container['billing_item_sub_type_localized'] = isset($data['billing_item_sub_type_localized']) ? $data['billing_item_sub_type_localized'] : null;
         $this->container['billing_item_prices'] = isset($data['billing_item_prices']) ? $data['billing_item_prices'] : null;
+        $this->container['entity_property'] = isset($data['entity_property']) ? $data['entity_property'] : null;
     }
 
     /**
@@ -655,30 +655,6 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
     }
 
     /**
-     * Gets invoice_group
-     *
-     * @return string
-     */
-    public function getInvoiceGroup()
-    {
-        return $this->container['invoice_group'];
-    }
-
-    /**
-     * Sets invoice_group
-     *
-     * @param string $invoice_group invoice_group
-     *
-     * @return $this
-     */
-    public function setInvoiceGroup($invoice_group)
-    {
-        $this->container['invoice_group'] = $invoice_group;
-
-        return $this;
-    }
-
-    /**
      * Gets market_segment
      *
      * @return string
@@ -914,6 +890,30 @@ class EcedoERPCRMInterfaceApiBillingItemGroup implements ModelInterface, ArrayAc
     public function setBillingItemPrices($billing_item_prices)
     {
         $this->container['billing_item_prices'] = $billing_item_prices;
+
+        return $this;
+    }
+
+    /**
+     * Gets entity_property
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityProperty
+     */
+    public function getEntityProperty()
+    {
+        return $this->container['entity_property'];
+    }
+
+    /**
+     * Sets entity_property
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityProperty $entity_property entity_property
+     *
+     * @return $this
+     */
+    public function setEntityProperty($entity_property)
+    {
+        $this->container['entity_property'] = $entity_property;
 
         return $this;
     }

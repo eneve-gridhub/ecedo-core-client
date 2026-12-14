@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiDraftAdvancePaymentPerConnectionTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiDraftAdvancePaymentPerConnectionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -80,41 +80,6 @@ class EcedoERPCRMInterfaceApiDraftAdvancePaymentPerConnectionTest extends \PHPUn
      * Test attribute "ean"
      */
     public function testPropertyEan()
-    {
-    }
-
-    /**
-     * Test attribute "connection_id"
-     */
-    public function testPropertyConnectionId()
-    {
-    }
-
-    /**
-     * Test attribute "market_segment"
-     */
-    public function testPropertyMarketSegment()
-    {
-    }
-
-    /**
-     * Test attribute "amount"
-     */
-    public function testPropertyAmount()
-    {
-    }
-
-    /**
-     * Test attribute "calculated_amount"
-     */
-    public function testPropertyCalculatedAmount()
-    {
-    }
-
-    /**
-     * Test attribute "agreed_amount"
-     */
-    public function testPropertyAgreedAmount()
     {
     }
 }

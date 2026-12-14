@@ -42,7 +42,7 @@ use \Swagger\Client\ObjectSerializer;
  */
 class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface, ArrayAccess
 {
-    const DISCRIMINATOR = null;
+    const DISCRIMINATOR = '$type';
 
     /**
       * The original name of the model.
@@ -58,7 +58,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
       */
     protected static $swaggerTypes = [
         'contract_property_type' => 'string',
-        'contract_property_value' => 'string'
+        'contract_property_value' => 'string',
+        'type' => 'string'
     ];
 
     /**
@@ -68,7 +69,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
       */
     protected static $swaggerFormats = [
         'contract_property_type' => null,
-        'contract_property_value' => null
+        'contract_property_value' => null,
+        'type' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
      */
     protected static $attributeMap = [
         'contract_property_type' => 'ContractPropertyType',
-        'contract_property_value' => 'ContractPropertyValue'
+        'contract_property_value' => 'ContractPropertyValue',
+        'type' => '$type'
     ];
 
     /**
@@ -109,7 +112,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
      */
     protected static $setters = [
         'contract_property_type' => 'setContractPropertyType',
-        'contract_property_value' => 'setContractPropertyValue'
+        'contract_property_value' => 'setContractPropertyValue',
+        'type' => 'setType'
     ];
 
     /**
@@ -119,7 +123,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
      */
     protected static $getters = [
         'contract_property_type' => 'getContractPropertyType',
-        'contract_property_value' => 'getContractPropertyValue'
+        'contract_property_value' => 'getContractPropertyValue',
+        'type' => 'getType'
     ];
 
     /**
@@ -163,8 +168,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
         return self::$swaggerModelName;
     }
 
-    const CONTRACT_PROPERTY_TYPE_ELECTRICITY_POWER_TYPE = 'ElectricityPowerType';
     const CONTRACT_PROPERTY_TYPE_ACTION_DISCOUNT_MOMENT = 'ActionDiscountMoment';
+    const CONTRACT_PROPERTY_TYPE_ELECTRICITY_POWER_TYPE = 'ElectricityPowerType';
     const CONTRACT_PROPERTY_TYPE_DEPOSIT_SETTLE_MOMENT = 'DepositSettleMoment';
     const CONTRACT_PROPERTY_TYPE_CHANNEL = 'Channel';
     const CONTRACT_PROPERTY_TYPE_SALES_REFERENCE = 'SalesReference';
@@ -189,11 +194,23 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
     const CONTRACT_PROPERTY_TYPE_ADVANCE_PAYMENT_SCHEME = 'AdvancePaymentScheme';
     const CONTRACT_PROPERTY_TYPE_NOTICE_PERIOD = 'NoticePeriod';
     const CONTRACT_PROPERTY_TYPE_PURCHASE_ORDER_NUMBER = 'PurchaseOrderNumber';
-    const CONTRACT_PROPERTY_TYPE_CURTAILMENT_PROFIT_DISTRIBUTION_KEY = 'CurtailmentProfitDistributionKey';
     const CONTRACT_PROPERTY_TYPE_RENEWAL_DATE = 'RenewalDate';
     const CONTRACT_PROPERTY_TYPE_HAS_ROLLING_DEPOSIT = 'HasRollingDeposit';
     const CONTRACT_PROPERTY_TYPE_HAS_TARIFF_CHANGE_METER_READINGS = 'HasTariffChangeMeterReadings';
     const CONTRACT_PROPERTY_TYPE_MIN_IMBALANCE_COMPENSATION_TARIFF = 'MinImbalanceCompensationTariff';
+    const CONTRACT_PROPERTY_TYPE_LOSS_DATE = 'LossDate';
+    const CONTRACT_PROPERTY_TYPE_WAIT_FOR_MODIFICATION = 'WaitForModification';
+    const CONTRACT_PROPERTY_TYPE_MARKET_PRICE_RISK_MARKUP_THRESHOLD = 'MarketPriceRiskMarkupThreshold';
+    const CONTRACT_PROPERTY_TYPE_FIXED_LDN_MARKET_PRICE = 'FixedLDNMarketPrice';
+    const CONTRACT_PROPERTY_TYPE_SDE_REGULATION = 'SDERegulation';
+    const CONTRACT_PROPERTY_TYPE_CONTRACT_END_DATE_ON_LOSS = 'ContractEndDateOnLoss';
+    const CONTRACT_PROPERTY_TYPE_NO_TERMINATION_FEE_PERIOD = 'NoTerminationFeePeriod';
+    const CONTRACT_PROPERTY_TYPE_PRICE_BLOCK_GROUP = 'PriceBlockGroup';
+    const CONTRACT_PROPERTY_TYPE_KLIK_PRODUCT = 'KlikProduct';
+    const CONTRACT_PROPERTY_TYPE_CONTRACTED_VOLUME_LDN = 'ContractedVolumeLdn';
+    const CONTRACT_PROPERTY_TYPE_CONTRACTED_VOLUME_BANDWIDTH = 'ContractedVolumeBandwidth';
+    const CONTRACT_PROPERTY_TYPE_SEPARATE_ODN_LDN_INVOICING = 'SeparateOdnLdnInvoicing';
+    const CONTRACT_PROPERTY_TYPE_SKIP_ALREADY_SETTLED_USAGE = 'SkipAlreadySettledUsage';
     
 
     
@@ -205,8 +222,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
     public function getContractPropertyTypeAllowableValues()
     {
         return [
-            self::CONTRACT_PROPERTY_TYPE_ELECTRICITY_POWER_TYPE,
             self::CONTRACT_PROPERTY_TYPE_ACTION_DISCOUNT_MOMENT,
+            self::CONTRACT_PROPERTY_TYPE_ELECTRICITY_POWER_TYPE,
             self::CONTRACT_PROPERTY_TYPE_DEPOSIT_SETTLE_MOMENT,
             self::CONTRACT_PROPERTY_TYPE_CHANNEL,
             self::CONTRACT_PROPERTY_TYPE_SALES_REFERENCE,
@@ -231,11 +248,23 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
             self::CONTRACT_PROPERTY_TYPE_ADVANCE_PAYMENT_SCHEME,
             self::CONTRACT_PROPERTY_TYPE_NOTICE_PERIOD,
             self::CONTRACT_PROPERTY_TYPE_PURCHASE_ORDER_NUMBER,
-            self::CONTRACT_PROPERTY_TYPE_CURTAILMENT_PROFIT_DISTRIBUTION_KEY,
             self::CONTRACT_PROPERTY_TYPE_RENEWAL_DATE,
             self::CONTRACT_PROPERTY_TYPE_HAS_ROLLING_DEPOSIT,
             self::CONTRACT_PROPERTY_TYPE_HAS_TARIFF_CHANGE_METER_READINGS,
             self::CONTRACT_PROPERTY_TYPE_MIN_IMBALANCE_COMPENSATION_TARIFF,
+            self::CONTRACT_PROPERTY_TYPE_LOSS_DATE,
+            self::CONTRACT_PROPERTY_TYPE_WAIT_FOR_MODIFICATION,
+            self::CONTRACT_PROPERTY_TYPE_MARKET_PRICE_RISK_MARKUP_THRESHOLD,
+            self::CONTRACT_PROPERTY_TYPE_FIXED_LDN_MARKET_PRICE,
+            self::CONTRACT_PROPERTY_TYPE_SDE_REGULATION,
+            self::CONTRACT_PROPERTY_TYPE_CONTRACT_END_DATE_ON_LOSS,
+            self::CONTRACT_PROPERTY_TYPE_NO_TERMINATION_FEE_PERIOD,
+            self::CONTRACT_PROPERTY_TYPE_PRICE_BLOCK_GROUP,
+            self::CONTRACT_PROPERTY_TYPE_KLIK_PRODUCT,
+            self::CONTRACT_PROPERTY_TYPE_CONTRACTED_VOLUME_LDN,
+            self::CONTRACT_PROPERTY_TYPE_CONTRACTED_VOLUME_BANDWIDTH,
+            self::CONTRACT_PROPERTY_TYPE_SEPARATE_ODN_LDN_INVOICING,
+            self::CONTRACT_PROPERTY_TYPE_SKIP_ALREADY_SETTLED_USAGE,
         ];
     }
     
@@ -257,6 +286,11 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
     {
         $this->container['contract_property_type'] = isset($data['contract_property_type']) ? $data['contract_property_type'] : null;
         $this->container['contract_property_value'] = isset($data['contract_property_value']) ? $data['contract_property_value'] : null;
+        $this->container['type'] = isset($data['type']) ? $data['type'] : null;
+
+        // Initialize discriminator property with the model name.
+        $discriminator = array_search('$type', self::$attributeMap, true);
+        $this->container[$discriminator] = static::$swaggerModelName;
     }
 
     /**
@@ -344,6 +378,30 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
     public function setContractPropertyValue($contract_property_value)
     {
         $this->container['contract_property_value'] = $contract_property_value;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->container['type'] = $type;
 
         return $this;
     }

@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysPropositionsApiTest extends \PHPUnit_Framework_TestCase
+class SysPropositionsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -92,12 +92,32 @@ class SysPropositionsApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test case for sysPropositionsFilterV11
+     *
+     * Opvragen van proposities op basis van product met paging en filtering ondersteuning.
+     *
+     */
+    public function testSysPropositionsFilterV11()
+    {
+    }
+
+    /**
      * Test case for sysPropositionsGet
+     *
+     * Opvragen van een propositie op basis van PropositionId.
+     *
+     */
+    public function testSysPropositionsGet()
+    {
+    }
+
+    /**
+     * Test case for sysPropositionsGetByMeansOfProduction
      *
      * Opvragen Meelift proposities van een productiemiddel..
      *
      */
-    public function testSysPropositionsGet()
+    public function testSysPropositionsGetByMeansOfProduction()
     {
     }
 
@@ -128,6 +148,16 @@ class SysPropositionsApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysPropositionsPrices()
+    {
+    }
+
+    /**
+     * Test case for sysPropositionsUpsertPropositionPrices
+     *
+     * Aanmaken of wijzigen van één of meerdere propositieprijzen.
+     *
+     */
+    public function testSysPropositionsUpsertPropositionPrices()
     {
     }
 }

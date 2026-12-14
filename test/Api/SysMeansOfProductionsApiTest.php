@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysMeansOfProductionsApiTest extends \PHPUnit_Framework_TestCase
+class SysMeansOfProductionsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -132,12 +132,92 @@ class SysMeansOfProductionsApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test case for sysMeansOfProductionsGetMeansOfProductionConnectionServiceContract
+     *
+     * Ophalen van een productiemiddelaansluiting service contract op basis van contractId.
+     *
+     */
+    public function testSysMeansOfProductionsGetMeansOfProductionConnectionServiceContract()
+    {
+    }
+
+    /**
+     * Test case for sysMeansOfProductionsGetMeansOfProductionConnectionServiceContracts
+     *
+     * Ophalen van alle service contracten voor een productiemiddelaansluiting op basis van meansOfProductionConnectionId.
+     *
+     */
+    public function testSysMeansOfProductionsGetMeansOfProductionConnectionServiceContracts()
+    {
+    }
+
+    /**
      * Test case for sysMeansOfProductionsGetMeansOfProductionConnections
      *
      * Opvragen productiemiddelaansluitingen van een klant.
      *
      */
     public function testSysMeansOfProductionsGetMeansOfProductionConnections()
+    {
+    }
+
+    /**
+     * Test case for sysMeansOfProductionsPost
+     *
+     * Aanmaken van een productiemiddel op basis van verbruik.
+     *
+     */
+    public function testSysMeansOfProductionsPost()
+    {
+    }
+
+    /**
+     * Test case for sysMeansOfProductionsPostMeansOfProductionCertiQEan
+     *
+     * Aanmaken van een CertiQEan voor een productiemiddel.
+     *
+     */
+    public function testSysMeansOfProductionsPostMeansOfProductionCertiQEan()
+    {
+    }
+
+    /**
+     * Test case for sysMeansOfProductionsPostMeansOfProductionConnection
+     *
+     * Aanmaken van een aansluiting voor een productiemiddel.
+     *
+     */
+    public function testSysMeansOfProductionsPostMeansOfProductionConnection()
+    {
+    }
+
+    /**
+     * Test case for sysMeansOfProductionsPutMeansOfProduction
+     *
+     * Wijzigen van een productiemiddel.
+     *
+     */
+    public function testSysMeansOfProductionsPutMeansOfProduction()
+    {
+    }
+
+    /**
+     * Test case for sysMeansOfProductionsPutMeansOfProductionCertiqEan
+     *
+     * Wijzigen van een CertiQEan voor een productiemiddel.
+     *
+     */
+    public function testSysMeansOfProductionsPutMeansOfProductionCertiqEan()
+    {
+    }
+
+    /**
+     * Test case for sysMeansOfProductionsPutMeansOfProductionConnection
+     *
+     * Wijzigen van een aansluiting voor een productiemiddel.
+     *
+     */
+    public function testSysMeansOfProductionsPutMeansOfProductionConnection()
     {
     }
 }

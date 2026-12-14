@@ -40,41 +40,41 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysEmailsApiTest extends \PHPUnit_Framework_TestCase
+class SysEmailsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
     /**
      * Test case for sysEmailsGet
      *
-     * Retourneert een lijst van e-mails die bij een organisatie horen aan de hand van de meegegeven parameters.
+     * Haal e-mails van een specifieke klant.
      *
      */
     public function testSysEmailsGet()
@@ -84,7 +84,7 @@ class SysEmailsApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysEmailsSendEmail
      *
-     * Een e-mail versturen.
+     * Een bestaande e-mail (opnieuw) oversturen.
      *
      */
     public function testSysEmailsSendEmail()

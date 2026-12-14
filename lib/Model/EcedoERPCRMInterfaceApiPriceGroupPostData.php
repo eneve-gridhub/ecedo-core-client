@@ -42,7 +42,7 @@ use \Swagger\Client\ObjectSerializer;
  */
 class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, ArrayAccess
 {
-    const DISCRIMINATOR = null;
+    const DISCRIMINATOR = '$type';
 
     /**
       * The original name of the model.
@@ -58,7 +58,8 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
       */
     protected static $swaggerTypes = [
         'price_component_group' => 'string',
-        'prices' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiPricePostData[]'
+        'prices' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiPricePostData[]',
+        'type' => 'string'
     ];
 
     /**
@@ -68,7 +69,8 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
       */
     protected static $swaggerFormats = [
         'price_component_group' => null,
-        'prices' => null
+        'prices' => null,
+        'type' => null
     ];
 
     /**
@@ -99,7 +101,8 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
      */
     protected static $attributeMap = [
         'price_component_group' => 'PriceComponentGroup',
-        'prices' => 'Prices'
+        'prices' => 'Prices',
+        'type' => '$type'
     ];
 
     /**
@@ -109,7 +112,8 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
      */
     protected static $setters = [
         'price_component_group' => 'setPriceComponentGroup',
-        'prices' => 'setPrices'
+        'prices' => 'setPrices',
+        'type' => 'setType'
     ];
 
     /**
@@ -119,7 +123,8 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
      */
     protected static $getters = [
         'price_component_group' => 'getPriceComponentGroup',
-        'prices' => 'getPrices'
+        'prices' => 'getPrices',
+        'type' => 'getType'
     ];
 
     /**
@@ -164,9 +169,11 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
     }
 
     const PRICE_COMPONENT_GROUP_LEVERING = 'Levering';
+    const PRICE_COMPONENT_GROUP_LEVERING_PRICE_BLOCK = 'LeveringPriceBlock';
     const PRICE_COMPONENT_GROUP_LEVERING_SURCHARGE = 'LeveringSurcharge';
     const PRICE_COMPONENT_GROUP_SHARES = 'Shares';
     const PRICE_COMPONENT_GROUP_TERUGLEVERING = 'Teruglevering';
+    const PRICE_COMPONENT_GROUP_TERUGLEVERING_PRICE_BLOCK = 'TerugleveringPriceBlock';
     const PRICE_COMPONENT_GROUP_TERUGLEVERING_SURCHARGE = 'TerugleveringSurcharge';
     const PRICE_COMPONENT_GROUP_FIXED_FEE = 'FixedFee';
     const PRICE_COMPONENT_GROUP_SURCHARGE = 'Surcharge';
@@ -189,7 +196,6 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
     const PRICE_COMPONENT_GROUP_EV_CHARGING = 'EvCharging';
     const PRICE_COMPONENT_GROUP_RECONCILIATION = 'Reconciliation';
     const PRICE_COMPONENT_GROUP_CERTIFICATE_SALE = 'CertificateSale';
-    const PRICE_COMPONENT_GROUP_CURTAILMENT = 'Curtailment';
     const PRICE_COMPONENT_GROUP_TERUGLEVERING_EXCESS = 'TerugleveringExcess';
     
 
@@ -203,9 +209,11 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
     {
         return [
             self::PRICE_COMPONENT_GROUP_LEVERING,
+            self::PRICE_COMPONENT_GROUP_LEVERING_PRICE_BLOCK,
             self::PRICE_COMPONENT_GROUP_LEVERING_SURCHARGE,
             self::PRICE_COMPONENT_GROUP_SHARES,
             self::PRICE_COMPONENT_GROUP_TERUGLEVERING,
+            self::PRICE_COMPONENT_GROUP_TERUGLEVERING_PRICE_BLOCK,
             self::PRICE_COMPONENT_GROUP_TERUGLEVERING_SURCHARGE,
             self::PRICE_COMPONENT_GROUP_FIXED_FEE,
             self::PRICE_COMPONENT_GROUP_SURCHARGE,
@@ -228,7 +236,6 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
             self::PRICE_COMPONENT_GROUP_EV_CHARGING,
             self::PRICE_COMPONENT_GROUP_RECONCILIATION,
             self::PRICE_COMPONENT_GROUP_CERTIFICATE_SALE,
-            self::PRICE_COMPONENT_GROUP_CURTAILMENT,
             self::PRICE_COMPONENT_GROUP_TERUGLEVERING_EXCESS,
         ];
     }
@@ -251,6 +258,11 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
     {
         $this->container['price_component_group'] = isset($data['price_component_group']) ? $data['price_component_group'] : null;
         $this->container['prices'] = isset($data['prices']) ? $data['prices'] : null;
+        $this->container['type'] = isset($data['type']) ? $data['type'] : null;
+
+        // Initialize discriminator property with the model name.
+        $discriminator = array_search('$type', self::$attributeMap, true);
+        $this->container[$discriminator] = static::$swaggerModelName;
     }
 
     /**
@@ -338,6 +350,30 @@ class EcedoERPCRMInterfaceApiPriceGroupPostData implements ModelInterface, Array
     public function setPrices($prices)
     {
         $this->container['prices'] = $prices;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->container['type'] = $type;
 
         return $this;
     }

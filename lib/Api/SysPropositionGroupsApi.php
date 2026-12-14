@@ -347,9 +347,15 @@ class SysPropositionGroupsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -626,9 +632,15 @@ class SysPropositionGroupsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -910,9 +922,15 @@ class SysPropositionGroupsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -938,6 +956,8 @@ class SysPropositionGroupsApi
     /**
      * Operation sysPropositionGroupsPut
      *
+     * Wijzigen van een propositiegroep
+     *
      * @param  string $proposition_group_id proposition_group_id (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPropositionGroupPutData $proposition_group_put_data proposition_group_put_data (required)
      *
@@ -953,6 +973,8 @@ class SysPropositionGroupsApi
 
     /**
      * Operation sysPropositionGroupsPutWithHttpInfo
+     *
+     * Wijzigen van een propositiegroep
      *
      * @param  string $proposition_group_id (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPropositionGroupPutData $proposition_group_put_data (required)
@@ -1044,7 +1066,7 @@ class SysPropositionGroupsApi
     /**
      * Operation sysPropositionGroupsPutAsync
      *
-     * 
+     * Wijzigen van een propositiegroep
      *
      * @param  string $proposition_group_id (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPropositionGroupPutData $proposition_group_put_data (required)
@@ -1065,7 +1087,7 @@ class SysPropositionGroupsApi
     /**
      * Operation sysPropositionGroupsPutAsyncWithHttpInfo
      *
-     * 
+     * Wijzigen van een propositiegroep
      *
      * @param  string $proposition_group_id (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPropositionGroupPutData $proposition_group_put_data (required)
@@ -1209,9 +1231,15 @@ class SysPropositionGroupsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];

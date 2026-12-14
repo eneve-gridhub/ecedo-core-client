@@ -40,41 +40,41 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysPricesApiTest extends \PHPUnit_Framework_TestCase
+class SysPricesApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
     /**
      * Test case for sysPricesGetByConnection
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting..
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting..
      *
      */
     public function testSysPricesGetByConnection()
@@ -84,7 +84,7 @@ class SysPricesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysPricesGetByContract
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract..
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract..
      *
      */
     public function testSysPricesGetByContract()
@@ -94,7 +94,7 @@ class SysPricesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysPricesGetByPropositionId
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie..
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie..
      *
      */
     public function testSysPricesGetByPropositionId()
@@ -104,7 +104,7 @@ class SysPricesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysPricesGetByPropositionReference
      *
-     * Ophalen van de gecombineernde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie..
+     * Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie op basis van de propositiereferentie..
      *
      */
     public function testSysPricesGetByPropositionReference()
