@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiEnergieleveringContractPostData extends EcedoERPCRMInterfaceApiContractPostData 
 {
     const DISCRIMINATOR = null;
 
@@ -64,12 +62,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
         'sales_reference' => 'string',
         'billing_items' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiBillingItemPostData[]',
         'contract_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiContractPropertyPostData[]',
-        'agreement_date' => '\DateTime',
-        'reference' => 'string',
-        'start_date' => '\DateTime',
-        'end_date' => '\DateTime',
-        'proposition_reference' => 'string',
-        'comment' => 'string'
+        'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[]'
     ];
 
     /**
@@ -85,12 +78,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
         'sales_reference' => null,
         'billing_items' => null,
         'contract_properties' => null,
-        'agreement_date' => 'date',
-        'reference' => null,
-        'start_date' => 'date',
-        'end_date' => 'date',
-        'proposition_reference' => null,
-        'comment' => null
+        'entity_properties' => null
     ];
 
     /**
@@ -100,7 +88,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -110,7 +98,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -127,12 +115,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
         'sales_reference' => 'SalesReference',
         'billing_items' => 'BillingItems',
         'contract_properties' => 'ContractProperties',
-        'agreement_date' => 'AgreementDate',
-        'reference' => 'Reference',
-        'start_date' => 'StartDate',
-        'end_date' => 'EndDate',
-        'proposition_reference' => 'PropositionReference',
-        'comment' => 'Comment'
+        'entity_properties' => 'EntityProperties'
     ];
 
     /**
@@ -148,12 +131,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
         'sales_reference' => 'setSalesReference',
         'billing_items' => 'setBillingItems',
         'contract_properties' => 'setContractProperties',
-        'agreement_date' => 'setAgreementDate',
-        'reference' => 'setReference',
-        'start_date' => 'setStartDate',
-        'end_date' => 'setEndDate',
-        'proposition_reference' => 'setPropositionReference',
-        'comment' => 'setComment'
+        'entity_properties' => 'setEntityProperties'
     ];
 
     /**
@@ -169,12 +147,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
         'sales_reference' => 'getSalesReference',
         'billing_items' => 'getBillingItems',
         'contract_properties' => 'getContractProperties',
-        'agreement_date' => 'getAgreementDate',
-        'reference' => 'getReference',
-        'start_date' => 'getStartDate',
-        'end_date' => 'getEndDate',
-        'proposition_reference' => 'getPropositionReference',
-        'comment' => 'getComment'
+        'entity_properties' => 'getEntityProperties'
     ];
 
     /**
@@ -185,7 +158,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -195,7 +168,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -205,7 +178,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -245,12 +218,6 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
     }
     
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -260,6 +227,8 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
      */
     public function __construct(array $data = null)
     {
+        parent::__construct($data);
+
         $this->container['meelift_proposition_reference'] = isset($data['meelift_proposition_reference']) ? $data['meelift_proposition_reference'] : null;
         $this->container['start_reason'] = isset($data['start_reason']) ? $data['start_reason'] : null;
         $this->container['previous_contract_id'] = isset($data['previous_contract_id']) ? $data['previous_contract_id'] : null;
@@ -267,12 +236,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
         $this->container['sales_reference'] = isset($data['sales_reference']) ? $data['sales_reference'] : null;
         $this->container['billing_items'] = isset($data['billing_items']) ? $data['billing_items'] : null;
         $this->container['contract_properties'] = isset($data['contract_properties']) ? $data['contract_properties'] : null;
-        $this->container['agreement_date'] = isset($data['agreement_date']) ? $data['agreement_date'] : null;
-        $this->container['reference'] = isset($data['reference']) ? $data['reference'] : null;
-        $this->container['start_date'] = isset($data['start_date']) ? $data['start_date'] : null;
-        $this->container['end_date'] = isset($data['end_date']) ? $data['end_date'] : null;
-        $this->container['proposition_reference'] = isset($data['proposition_reference']) ? $data['proposition_reference'] : null;
-        $this->container['comment'] = isset($data['comment']) ? $data['comment'] : null;
+        $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
     }
 
     /**
@@ -282,7 +246,7 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
+        $invalidProperties = parent::listInvalidProperties();
 
         $allowedValues = $this->getStartReasonAllowableValues();
         if (!is_null($this->container['start_reason']) && !in_array($this->container['start_reason'], $allowedValues, true)) {
@@ -485,145 +449,25 @@ class EcedoERPCRMInterfaceApiEnergieleveringContractPostData implements ModelInt
     }
 
     /**
-     * Gets agreement_date
+     * Gets entity_properties
      *
-     * @return \DateTime
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[]
      */
-    public function getAgreementDate()
+    public function getEntityProperties()
     {
-        return $this->container['agreement_date'];
+        return $this->container['entity_properties'];
     }
 
     /**
-     * Sets agreement_date
+     * Sets entity_properties
      *
-     * @param \DateTime $agreement_date agreement_date
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[] $entity_properties entity_properties
      *
      * @return $this
      */
-    public function setAgreementDate($agreement_date)
+    public function setEntityProperties($entity_properties)
     {
-        $this->container['agreement_date'] = $agreement_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets reference
-     *
-     * @return string
-     */
-    public function getReference()
-    {
-        return $this->container['reference'];
-    }
-
-    /**
-     * Sets reference
-     *
-     * @param string $reference reference
-     *
-     * @return $this
-     */
-    public function setReference($reference)
-    {
-        $this->container['reference'] = $reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets start_date
-     *
-     * @return \DateTime
-     */
-    public function getStartDate()
-    {
-        return $this->container['start_date'];
-    }
-
-    /**
-     * Sets start_date
-     *
-     * @param \DateTime $start_date start_date
-     *
-     * @return $this
-     */
-    public function setStartDate($start_date)
-    {
-        $this->container['start_date'] = $start_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets end_date
-     *
-     * @return \DateTime
-     */
-    public function getEndDate()
-    {
-        return $this->container['end_date'];
-    }
-
-    /**
-     * Sets end_date
-     *
-     * @param \DateTime $end_date end_date
-     *
-     * @return $this
-     */
-    public function setEndDate($end_date)
-    {
-        $this->container['end_date'] = $end_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets proposition_reference
-     *
-     * @return string
-     */
-    public function getPropositionReference()
-    {
-        return $this->container['proposition_reference'];
-    }
-
-    /**
-     * Sets proposition_reference
-     *
-     * @param string $proposition_reference proposition_reference
-     *
-     * @return $this
-     */
-    public function setPropositionReference($proposition_reference)
-    {
-        $this->container['proposition_reference'] = $proposition_reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets comment
-     *
-     * @return string
-     */
-    public function getComment()
-    {
-        return $this->container['comment'];
-    }
-
-    /**
-     * Sets comment
-     *
-     * @param string $comment comment
-     *
-     * @return $this
-     */
-    public function setComment($comment)
-    {
-        $this->container['comment'] = $comment;
+        $this->container['entity_properties'] = $entity_properties;
 
         return $this;
     }

@@ -94,14 +94,15 @@ class SysMeteringPointsApi
      *
      * @param  string $ean EAN van de aansluiting (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPreNotifyContractProcessSettings $process_settings Process instellingen, het object moet bestaan maar mag leeg zijn. Alle velden zijn optioneel. Zie het object-model voor meer details over de verschillende variabelen (required)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceServicesEDSNCERCERNoticeData
      */
-    public function sysMeteringPointsCERPreNotifyContract($ean, $process_settings)
+    public function sysMeteringPointsCERPreNotifyContract($ean, $process_settings, $company_label_id = null)
     {
-        list($response) = $this->sysMeteringPointsCERPreNotifyContractWithHttpInfo($ean, $process_settings);
+        list($response) = $this->sysMeteringPointsCERPreNotifyContractWithHttpInfo($ean, $process_settings, $company_label_id);
         return $response;
     }
 
@@ -112,15 +113,16 @@ class SysMeteringPointsApi
      *
      * @param  string $ean EAN van de aansluiting (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPreNotifyContractProcessSettings $process_settings Process instellingen, het object moet bestaan maar mag leeg zijn. Alle velden zijn optioneel. Zie het object-model voor meer details over de verschillende variabelen (required)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceServicesEDSNCERCERNoticeData, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysMeteringPointsCERPreNotifyContractWithHttpInfo($ean, $process_settings)
+    public function sysMeteringPointsCERPreNotifyContractWithHttpInfo($ean, $process_settings, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceServicesEDSNCERCERNoticeData';
-        $request = $this->sysMeteringPointsCERPreNotifyContractRequest($ean, $process_settings);
+        $request = $this->sysMeteringPointsCERPreNotifyContractRequest($ean, $process_settings, $company_label_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -204,13 +206,14 @@ class SysMeteringPointsApi
      *
      * @param  string $ean EAN van de aansluiting (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPreNotifyContractProcessSettings $process_settings Process instellingen, het object moet bestaan maar mag leeg zijn. Alle velden zijn optioneel. Zie het object-model voor meer details over de verschillende variabelen (required)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysMeteringPointsCERPreNotifyContractAsync($ean, $process_settings)
+    public function sysMeteringPointsCERPreNotifyContractAsync($ean, $process_settings, $company_label_id = null)
     {
-        return $this->sysMeteringPointsCERPreNotifyContractAsyncWithHttpInfo($ean, $process_settings)
+        return $this->sysMeteringPointsCERPreNotifyContractAsyncWithHttpInfo($ean, $process_settings, $company_label_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -225,14 +228,15 @@ class SysMeteringPointsApi
      *
      * @param  string $ean EAN van de aansluiting (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPreNotifyContractProcessSettings $process_settings Process instellingen, het object moet bestaan maar mag leeg zijn. Alle velden zijn optioneel. Zie het object-model voor meer details over de verschillende variabelen (required)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysMeteringPointsCERPreNotifyContractAsyncWithHttpInfo($ean, $process_settings)
+    public function sysMeteringPointsCERPreNotifyContractAsyncWithHttpInfo($ean, $process_settings, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceServicesEDSNCERCERNoticeData';
-        $request = $this->sysMeteringPointsCERPreNotifyContractRequest($ean, $process_settings);
+        $request = $this->sysMeteringPointsCERPreNotifyContractRequest($ean, $process_settings, $company_label_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -276,11 +280,12 @@ class SysMeteringPointsApi
      *
      * @param  string $ean EAN van de aansluiting (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiPreNotifyContractProcessSettings $process_settings Process instellingen, het object moet bestaan maar mag leeg zijn. Alle velden zijn optioneel. Zie het object-model voor meer details over de verschillende variabelen (required)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysMeteringPointsCERPreNotifyContractRequest($ean, $process_settings)
+    protected function sysMeteringPointsCERPreNotifyContractRequest($ean, $process_settings, $company_label_id = null)
     {
         // verify the required parameter 'ean' is set
         if ($ean === null || (is_array($ean) && count($ean) === 0)) {
@@ -302,6 +307,10 @@ class SysMeteringPointsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($company_label_id !== null) {
+            $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
+        }
 
         // path params
         if ($ean !== null) {
@@ -365,312 +374,15 @@ class SysMeteringPointsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
         }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
-        return new Request(
-            'POST',
-            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation sysMeteringPointsCreateClientKey
-     *
-     * Toevoegen van klantsleutels  aan het C-AR
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiClientKeyCreateData $post_data De data van de klantsleutel(s), zie het object-model voor meer informatie (required)
-     *
-     * @throws \Swagger\Client\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return object
-     */
-    public function sysMeteringPointsCreateClientKey($ean, $post_data)
-    {
-        list($response) = $this->sysMeteringPointsCreateClientKeyWithHttpInfo($ean, $post_data);
-        return $response;
-    }
-
-    /**
-     * Operation sysMeteringPointsCreateClientKeyWithHttpInfo
-     *
-     * Toevoegen van klantsleutels  aan het C-AR
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiClientKeyCreateData $post_data De data van de klantsleutel(s), zie het object-model voor meer informatie (required)
-     *
-     * @throws \Swagger\Client\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return array of object, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function sysMeteringPointsCreateClientKeyWithHttpInfo($ean, $post_data)
-    {
-        $returnType = 'object';
-        $request = $this->sysMeteringPointsCreateClientKeyRequest($ean, $post_data);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    $response->getBody()
-                );
-            }
-
-            $responseBody = $response->getBody();
-            if ($returnType === '\SplFileObject') {
-                $content = $responseBody; //stream goes to serializer
-            } else {
-                $content = $responseBody->getContents();
-                if ($returnType !== 'string') {
-                    $content = json_decode($content);
-                }
-            }
-
-            return [
-                ObjectSerializer::deserialize($content, $returnType, []),
-                $response->getStatusCode(),
-                $response->getHeaders()
-            ];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        'object',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation sysMeteringPointsCreateClientKeyAsync
-     *
-     * Toevoegen van klantsleutels  aan het C-AR
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiClientKeyCreateData $post_data De data van de klantsleutel(s), zie het object-model voor meer informatie (required)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function sysMeteringPointsCreateClientKeyAsync($ean, $post_data)
-    {
-        return $this->sysMeteringPointsCreateClientKeyAsyncWithHttpInfo($ean, $post_data)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation sysMeteringPointsCreateClientKeyAsyncWithHttpInfo
-     *
-     * Toevoegen van klantsleutels  aan het C-AR
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiClientKeyCreateData $post_data De data van de klantsleutel(s), zie het object-model voor meer informatie (required)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function sysMeteringPointsCreateClientKeyAsyncWithHttpInfo($ean, $post_data)
-    {
-        $returnType = 'object';
-        $request = $this->sysMeteringPointsCreateClientKeyRequest($ean, $post_data);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    $responseBody = $response->getBody();
-                    if ($returnType === '\SplFileObject') {
-                        $content = $responseBody; //stream goes to serializer
-                    } else {
-                        $content = $responseBody->getContents();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'sysMeteringPointsCreateClientKey'
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiClientKeyCreateData $post_data De data van de klantsleutel(s), zie het object-model voor meer informatie (required)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    protected function sysMeteringPointsCreateClientKeyRequest($ean, $post_data)
-    {
-        // verify the required parameter 'ean' is set
-        if ($ean === null || (is_array($ean) && count($ean) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $ean when calling sysMeteringPointsCreateClientKey'
-            );
-        }
-        // verify the required parameter 'post_data' is set
-        if ($post_data === null || (is_array($post_data) && count($post_data) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $post_data when calling sysMeteringPointsCreateClientKey'
-            );
-        }
-
-        $resourcePath = '/sysapi/v1.0/meteringpoints/{ean}/clientkeys';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-        // path params
-        if ($ean !== null) {
-            $resourcePath = str_replace(
-                '{' . 'ean' . '}',
-                ObjectSerializer::toPathValue($ean),
-                $resourcePath
-            );
-        }
-
-        // body params
-        $_tempBody = null;
-        if (isset($post_data)) {
-            $_tempBody = $post_data;
-        }
-
-        if ($multipart) {
-            $headers = $this->headerSelector->selectHeadersForMultipart(
-                ['application/json']
-            );
-        } else {
-            $headers = $this->headerSelector->selectHeaders(
-                ['application/json'],
-                ['application/json']
-            );
-        }
-
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            
-            if($headers['Content-Type'] === 'application/json') {
-                // \stdClass has no __toString(), so we should encode it manually
-                if ($httpBody instanceof \stdClass) {
-                    $httpBody = \GuzzleHttp\json_encode($httpBody);
-                }
-                // array has no __toString(), so we should encode it manually
-                if(is_array($httpBody)) {
-                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
-                }
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $multipartContents[] = [
-                        'name' => $formParamName,
-                        'contents' => $formParamValue
-                    ];
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode($formParams);
-
-            } else {
-                // for HTTP post (form)
-                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
-            }
-        }
-
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -702,14 +414,15 @@ class SysMeteringPointsApi
      * @param  bool $include_cer Default: true. Met behulp van deze parameter kan aangegeven worden of het contracteinddatum uit het CER opgevraagd moet worden. Aan de hand daarvan zal de &#x60;FirstAllowedSwitchDate&#x60; in de response gevuld worden (optional)
      * @param  bool $cer_pre_notified Default: false. Met behulp van deze parameter kan aangegeven worden of de aansluiting vooraangemeld is. Dit is alleen toegestaan bij kleinverbruikaansluitingen. (optional)
      * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiExtendedMeteringPoint
      */
-    public function sysMeteringPointsGet($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null)
+    public function sysMeteringPointsGet($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null, $company_label_id = null)
     {
-        list($response) = $this->sysMeteringPointsGetWithHttpInfo($ean, $include_cer, $cer_pre_notified, $supplier_ean);
+        list($response) = $this->sysMeteringPointsGetWithHttpInfo($ean, $include_cer, $cer_pre_notified, $supplier_ean, $company_label_id);
         return $response;
     }
 
@@ -722,15 +435,16 @@ class SysMeteringPointsApi
      * @param  bool $include_cer Default: true. Met behulp van deze parameter kan aangegeven worden of het contracteinddatum uit het CER opgevraagd moet worden. Aan de hand daarvan zal de &#x60;FirstAllowedSwitchDate&#x60; in de response gevuld worden (optional)
      * @param  bool $cer_pre_notified Default: false. Met behulp van deze parameter kan aangegeven worden of de aansluiting vooraangemeld is. Dit is alleen toegestaan bij kleinverbruikaansluitingen. (optional)
      * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiExtendedMeteringPoint, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysMeteringPointsGetWithHttpInfo($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null)
+    public function sysMeteringPointsGetWithHttpInfo($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiExtendedMeteringPoint';
-        $request = $this->sysMeteringPointsGetRequest($ean, $include_cer, $cer_pre_notified, $supplier_ean);
+        $request = $this->sysMeteringPointsGetRequest($ean, $include_cer, $cer_pre_notified, $supplier_ean, $company_label_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -816,13 +530,14 @@ class SysMeteringPointsApi
      * @param  bool $include_cer Default: true. Met behulp van deze parameter kan aangegeven worden of het contracteinddatum uit het CER opgevraagd moet worden. Aan de hand daarvan zal de &#x60;FirstAllowedSwitchDate&#x60; in de response gevuld worden (optional)
      * @param  bool $cer_pre_notified Default: false. Met behulp van deze parameter kan aangegeven worden of de aansluiting vooraangemeld is. Dit is alleen toegestaan bij kleinverbruikaansluitingen. (optional)
      * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysMeteringPointsGetAsync($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null)
+    public function sysMeteringPointsGetAsync($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null, $company_label_id = null)
     {
-        return $this->sysMeteringPointsGetAsyncWithHttpInfo($ean, $include_cer, $cer_pre_notified, $supplier_ean)
+        return $this->sysMeteringPointsGetAsyncWithHttpInfo($ean, $include_cer, $cer_pre_notified, $supplier_ean, $company_label_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -839,14 +554,15 @@ class SysMeteringPointsApi
      * @param  bool $include_cer Default: true. Met behulp van deze parameter kan aangegeven worden of het contracteinddatum uit het CER opgevraagd moet worden. Aan de hand daarvan zal de &#x60;FirstAllowedSwitchDate&#x60; in de response gevuld worden (optional)
      * @param  bool $cer_pre_notified Default: false. Met behulp van deze parameter kan aangegeven worden of de aansluiting vooraangemeld is. Dit is alleen toegestaan bij kleinverbruikaansluitingen. (optional)
      * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysMeteringPointsGetAsyncWithHttpInfo($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null)
+    public function sysMeteringPointsGetAsyncWithHttpInfo($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiExtendedMeteringPoint';
-        $request = $this->sysMeteringPointsGetRequest($ean, $include_cer, $cer_pre_notified, $supplier_ean);
+        $request = $this->sysMeteringPointsGetRequest($ean, $include_cer, $cer_pre_notified, $supplier_ean, $company_label_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -892,11 +608,12 @@ class SysMeteringPointsApi
      * @param  bool $include_cer Default: true. Met behulp van deze parameter kan aangegeven worden of het contracteinddatum uit het CER opgevraagd moet worden. Aan de hand daarvan zal de &#x60;FirstAllowedSwitchDate&#x60; in de response gevuld worden (optional)
      * @param  bool $cer_pre_notified Default: false. Met behulp van deze parameter kan aangegeven worden of de aansluiting vooraangemeld is. Dit is alleen toegestaan bij kleinverbruikaansluitingen. (optional)
      * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysMeteringPointsGetRequest($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null)
+    protected function sysMeteringPointsGetRequest($ean, $include_cer = null, $cer_pre_notified = null, $supplier_ean = null, $company_label_id = null)
     {
         // verify the required parameter 'ean' is set
         if ($ean === null || (is_array($ean) && count($ean) === 0)) {
@@ -924,308 +641,9 @@ class SysMeteringPointsApi
         if ($supplier_ean !== null) {
             $queryParams['supplierEAN'] = ObjectSerializer::toQueryValue($supplier_ean);
         }
-
-        // path params
-        if ($ean !== null) {
-            $resourcePath = str_replace(
-                '{' . 'ean' . '}',
-                ObjectSerializer::toPathValue($ean),
-                $resourcePath
-            );
-        }
-
-        // body params
-        $_tempBody = null;
-
-        if ($multipart) {
-            $headers = $this->headerSelector->selectHeadersForMultipart(
-                ['application/json']
-            );
-        } else {
-            $headers = $this->headerSelector->selectHeaders(
-                ['application/json'],
-                []
-            );
-        }
-
-        // for model (json/xml)
-        if (isset($_tempBody)) {
-            // $_tempBody is the method argument, if present
-            $httpBody = $_tempBody;
-            
-            if($headers['Content-Type'] === 'application/json') {
-                // \stdClass has no __toString(), so we should encode it manually
-                if ($httpBody instanceof \stdClass) {
-                    $httpBody = \GuzzleHttp\json_encode($httpBody);
-                }
-                // array has no __toString(), so we should encode it manually
-                if(is_array($httpBody)) {
-                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
-                }
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $multipartContents[] = [
-                        'name' => $formParamName,
-                        'contents' => $formParamValue
-                    ];
-                }
-                // for HTTP post (form)
-                $httpBody = new MultipartStream($multipartContents);
-
-            } elseif ($headers['Content-Type'] === 'application/json') {
-                $httpBody = \GuzzleHttp\json_encode($formParams);
-
-            } else {
-                // for HTTP post (form)
-                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
-            }
-        }
-
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
-        return new Request(
-            'GET',
-            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation sysMeteringPointsGetProposalMeteringPoint
-     *
-     * Opvragen van aansluitingdetails uit het C-AR tijdens het offerte-traject
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  string $mandate_id Key van de leverancier waarmee het klantmandaat gevonden kan worden (required)
-     * @param  string $iban_key Laatste 3 cijfers van rekeningnummer klant (optional)
-     * @param  string $birth_day_key Verjaardag vad klant in notatie MMDD (optional)
-     * @param  bool $include_cer Opvragen CER contract data ja/nee (optional)
-     * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
-     *
-     * @throws \Swagger\Client\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return void
-     */
-    public function sysMeteringPointsGetProposalMeteringPoint($ean, $mandate_id, $iban_key = null, $birth_day_key = null, $include_cer = null, $supplier_ean = null)
-    {
-        $this->sysMeteringPointsGetProposalMeteringPointWithHttpInfo($ean, $mandate_id, $iban_key, $birth_day_key, $include_cer, $supplier_ean);
-    }
-
-    /**
-     * Operation sysMeteringPointsGetProposalMeteringPointWithHttpInfo
-     *
-     * Opvragen van aansluitingdetails uit het C-AR tijdens het offerte-traject
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  string $mandate_id Key van de leverancier waarmee het klantmandaat gevonden kan worden (required)
-     * @param  string $iban_key Laatste 3 cijfers van rekeningnummer klant (optional)
-     * @param  string $birth_day_key Verjaardag vad klant in notatie MMDD (optional)
-     * @param  bool $include_cer Opvragen CER contract data ja/nee (optional)
-     * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
-     *
-     * @throws \Swagger\Client\ApiException on non-2xx response
-     * @throws \InvalidArgumentException
-     * @return array of null, HTTP status code, HTTP response headers (array of strings)
-     */
-    public function sysMeteringPointsGetProposalMeteringPointWithHttpInfo($ean, $mandate_id, $iban_key = null, $birth_day_key = null, $include_cer = null, $supplier_ean = null)
-    {
-        $returnType = '';
-        $request = $this->sysMeteringPointsGetProposalMeteringPointRequest($ean, $mandate_id, $iban_key, $birth_day_key, $include_cer, $supplier_ean);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    $e->getCode(),
-                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
-                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    $response->getBody()
-                );
-            }
-
-            return [null, $statusCode, $response->getHeaders()];
-
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    break;
-            }
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation sysMeteringPointsGetProposalMeteringPointAsync
-     *
-     * Opvragen van aansluitingdetails uit het C-AR tijdens het offerte-traject
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  string $mandate_id Key van de leverancier waarmee het klantmandaat gevonden kan worden (required)
-     * @param  string $iban_key Laatste 3 cijfers van rekeningnummer klant (optional)
-     * @param  string $birth_day_key Verjaardag vad klant in notatie MMDD (optional)
-     * @param  bool $include_cer Opvragen CER contract data ja/nee (optional)
-     * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function sysMeteringPointsGetProposalMeteringPointAsync($ean, $mandate_id, $iban_key = null, $birth_day_key = null, $include_cer = null, $supplier_ean = null)
-    {
-        return $this->sysMeteringPointsGetProposalMeteringPointAsyncWithHttpInfo($ean, $mandate_id, $iban_key, $birth_day_key, $include_cer, $supplier_ean)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation sysMeteringPointsGetProposalMeteringPointAsyncWithHttpInfo
-     *
-     * Opvragen van aansluitingdetails uit het C-AR tijdens het offerte-traject
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  string $mandate_id Key van de leverancier waarmee het klantmandaat gevonden kan worden (required)
-     * @param  string $iban_key Laatste 3 cijfers van rekeningnummer klant (optional)
-     * @param  string $birth_day_key Verjaardag vad klant in notatie MMDD (optional)
-     * @param  bool $include_cer Opvragen CER contract data ja/nee (optional)
-     * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Promise\PromiseInterface
-     */
-    public function sysMeteringPointsGetProposalMeteringPointAsyncWithHttpInfo($ean, $mandate_id, $iban_key = null, $birth_day_key = null, $include_cer = null, $supplier_ean = null)
-    {
-        $returnType = '';
-        $request = $this->sysMeteringPointsGetProposalMeteringPointRequest($ean, $mandate_id, $iban_key, $birth_day_key, $include_cer, $supplier_ean);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    return [null, $response->getStatusCode(), $response->getHeaders()];
-                },
-                function ($exception) {
-                    $response = $exception->getResponse();
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'sysMeteringPointsGetProposalMeteringPoint'
-     *
-     * @param  string $ean EAN code van de aansluiting (required)
-     * @param  string $mandate_id Key van de leverancier waarmee het klantmandaat gevonden kan worden (required)
-     * @param  string $iban_key Laatste 3 cijfers van rekeningnummer klant (optional)
-     * @param  string $birth_day_key Verjaardag vad klant in notatie MMDD (optional)
-     * @param  bool $include_cer Opvragen CER contract data ja/nee (optional)
-     * @param  string $supplier_ean Indien er in een omgeving meerdere leverancier-EANs geconfigureerd zijn kan met behulp van deze parameter aangegeven worden welke leverancier-EAN gebruikt moet worden om de gegevens uit het C-AR op te vragen. Standaard wordt de hoofd-EAN gebruikt. (optional)
-     *
-     * @throws \InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    protected function sysMeteringPointsGetProposalMeteringPointRequest($ean, $mandate_id, $iban_key = null, $birth_day_key = null, $include_cer = null, $supplier_ean = null)
-    {
-        // verify the required parameter 'ean' is set
-        if ($ean === null || (is_array($ean) && count($ean) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $ean when calling sysMeteringPointsGetProposalMeteringPoint'
-            );
-        }
-        // verify the required parameter 'mandate_id' is set
-        if ($mandate_id === null || (is_array($mandate_id) && count($mandate_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $mandate_id when calling sysMeteringPointsGetProposalMeteringPoint'
-            );
-        }
-
-        $resourcePath = '/sysapi/v1.0/proposalmeteringpoints/{ean}';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
         // query params
-        if ($mandate_id !== null) {
-            $queryParams['mandateId'] = ObjectSerializer::toQueryValue($mandate_id);
-        }
-        // query params
-        if ($iban_key !== null) {
-            $queryParams['ibanKey'] = ObjectSerializer::toQueryValue($iban_key);
-        }
-        // query params
-        if ($birth_day_key !== null) {
-            $queryParams['birthDayKey'] = ObjectSerializer::toQueryValue($birth_day_key);
-        }
-        // query params
-        if ($include_cer !== null) {
-            $queryParams['includeCER'] = ObjectSerializer::toQueryValue($include_cer);
-        }
-        // query params
-        if ($supplier_ean !== null) {
-            $queryParams['supplierEAN'] = ObjectSerializer::toQueryValue($supplier_ean);
+        if ($company_label_id !== null) {
+            $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
         }
 
         // path params
@@ -1287,9 +705,15 @@ class SysMeteringPointsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1322,14 +746,15 @@ class SysMeteringPointsApi
      * @param  string $address_zip_code Postcode (optional)
      * @param  int $address_number Huisnummer (optional)
      * @param  string $address_addition Optionele huisnummertoevoeging (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiMeteringPoint[]
      */
-    public function sysMeteringPointsSearch($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null)
+    public function sysMeteringPointsSearch($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null, $company_label_id = null)
     {
-        list($response) = $this->sysMeteringPointsSearchWithHttpInfo($market_segment, $ean, $address_zip_code, $address_number, $address_addition);
+        list($response) = $this->sysMeteringPointsSearchWithHttpInfo($market_segment, $ean, $address_zip_code, $address_number, $address_addition, $company_label_id);
         return $response;
     }
 
@@ -1343,15 +768,16 @@ class SysMeteringPointsApi
      * @param  string $address_zip_code Postcode (optional)
      * @param  int $address_number Huisnummer (optional)
      * @param  string $address_addition Optionele huisnummertoevoeging (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiMeteringPoint[], HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysMeteringPointsSearchWithHttpInfo($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null)
+    public function sysMeteringPointsSearchWithHttpInfo($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiMeteringPoint[]';
-        $request = $this->sysMeteringPointsSearchRequest($market_segment, $ean, $address_zip_code, $address_number, $address_addition);
+        $request = $this->sysMeteringPointsSearchRequest($market_segment, $ean, $address_zip_code, $address_number, $address_addition, $company_label_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1438,13 +864,14 @@ class SysMeteringPointsApi
      * @param  string $address_zip_code Postcode (optional)
      * @param  int $address_number Huisnummer (optional)
      * @param  string $address_addition Optionele huisnummertoevoeging (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysMeteringPointsSearchAsync($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null)
+    public function sysMeteringPointsSearchAsync($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null, $company_label_id = null)
     {
-        return $this->sysMeteringPointsSearchAsyncWithHttpInfo($market_segment, $ean, $address_zip_code, $address_number, $address_addition)
+        return $this->sysMeteringPointsSearchAsyncWithHttpInfo($market_segment, $ean, $address_zip_code, $address_number, $address_addition, $company_label_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1462,14 +889,15 @@ class SysMeteringPointsApi
      * @param  string $address_zip_code Postcode (optional)
      * @param  int $address_number Huisnummer (optional)
      * @param  string $address_addition Optionele huisnummertoevoeging (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysMeteringPointsSearchAsyncWithHttpInfo($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null)
+    public function sysMeteringPointsSearchAsyncWithHttpInfo($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiMeteringPoint[]';
-        $request = $this->sysMeteringPointsSearchRequest($market_segment, $ean, $address_zip_code, $address_number, $address_addition);
+        $request = $this->sysMeteringPointsSearchRequest($market_segment, $ean, $address_zip_code, $address_number, $address_addition, $company_label_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1516,11 +944,12 @@ class SysMeteringPointsApi
      * @param  string $address_zip_code Postcode (optional)
      * @param  int $address_number Huisnummer (optional)
      * @param  string $address_addition Optionele huisnummertoevoeging (optional)
+     * @param  string $company_label_id Id van het companylabel, mag leeg worden gelaten wanneer de leverancier maar 1 EDSN Organisatie EAN heeft (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysMeteringPointsSearchRequest($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null)
+    protected function sysMeteringPointsSearchRequest($market_segment = null, $ean = null, $address_zip_code = null, $address_number = null, $address_addition = null, $company_label_id = null)
     {
 
         $resourcePath = '/sysapi/v1.0/meteringpoints/search';
@@ -1549,6 +978,10 @@ class SysMeteringPointsApi
         // query params
         if ($address_addition !== null) {
             $queryParams['addressAddition'] = ObjectSerializer::toQueryValue($address_addition);
+        }
+        // query params
+        if ($company_label_id !== null) {
+            $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
         }
 
 
@@ -1602,9 +1035,15 @@ class SysMeteringPointsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];

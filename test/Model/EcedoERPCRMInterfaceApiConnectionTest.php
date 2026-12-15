@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiConnectionTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiConnectionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -101,6 +101,20 @@ class EcedoERPCRMInterfaceApiConnectionTest extends \PHPUnit_Framework_TestCase
      * Test attribute "cluster_reference"
      */
     public function testPropertyClusterReference()
+    {
+    }
+
+    /**
+     * Test attribute "energy_tax_connection_group_id"
+     */
+    public function testPropertyEnergyTaxConnectionGroupId()
+    {
+    }
+
+    /**
+     * Test attribute "energy_tax_connection_group_reference"
+     */
+    public function testPropertyEnergyTaxConnectionGroupReference()
     {
     }
 
@@ -287,6 +301,13 @@ class EcedoERPCRMInterfaceApiConnectionTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test attribute "active_annual_standard_usage_type_localized"
+     */
+    public function testPropertyActiveAnnualStandardUsageTypeLocalized()
+    {
+    }
+
+    /**
      * Test attribute "contract"
      */
     public function testPropertyContract()
@@ -374,6 +395,13 @@ class EcedoERPCRMInterfaceApiConnectionTest extends \PHPUnit_Framework_TestCase
      * Test attribute "connection_properties"
      */
     public function testPropertyConnectionProperties()
+    {
+    }
+
+    /**
+     * Test attribute "entity_properties"
+     */
+    public function testPropertyEntityProperties()
     {
     }
 }

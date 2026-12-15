@@ -42,7 +42,7 @@ use \Swagger\Client\ObjectSerializer;
  */
 class EcedoERPCRMInterfaceApiCalculatedTerminationFee implements ModelInterface, ArrayAccess
 {
-    const DISCRIMINATOR = null;
+    const DISCRIMINATOR = '$type';
 
     /**
       * The original name of the model.
@@ -84,7 +84,7 @@ class EcedoERPCRMInterfaceApiCalculatedTerminationFee implements ModelInterface,
         'contract_end_date' => 'date',
         'contract_termination_date' => 'date',
         'termination_fee_type' => null,
-        'calculation_data' => null,
+        'type' => null
     ];
 
     /**
@@ -123,7 +123,7 @@ class EcedoERPCRMInterfaceApiCalculatedTerminationFee implements ModelInterface,
         'contract_end_date' => 'ContractEndDate',
         'contract_termination_date' => 'ContractTerminationDate',
         'termination_fee_type' => 'TerminationFeeType',
-        'calculation_data' => 'CalculationData',
+        'type' => '$type'
     ];
 
     /**
@@ -141,7 +141,7 @@ class EcedoERPCRMInterfaceApiCalculatedTerminationFee implements ModelInterface,
         'contract_end_date' => 'setContractEndDate',
         'contract_termination_date' => 'setContractTerminationDate',
         'termination_fee_type' => 'setTerminationFeeType',
-        'calculation_data' => 'setCalculationData',
+        'type' => 'setType'
     ];
 
     /**
@@ -159,8 +159,7 @@ class EcedoERPCRMInterfaceApiCalculatedTerminationFee implements ModelInterface,
         'contract_end_date' => 'getContractEndDate',
         'contract_termination_date' => 'getContractTerminationDate',
         'termination_fee_type' => 'getTerminationFeeType',
-        'calculation_data' => 'getCalculationData',
-
+        'type' => 'getType'
     ];
 
     /**
@@ -251,7 +250,12 @@ class EcedoERPCRMInterfaceApiCalculatedTerminationFee implements ModelInterface,
         $this->container['contract_end_date'] = isset($data['contract_end_date']) ? $data['contract_end_date'] : null;
         $this->container['contract_termination_date'] = isset($data['contract_termination_date']) ? $data['contract_termination_date'] : null;
         $this->container['termination_fee_type'] = isset($data['termination_fee_type']) ? $data['termination_fee_type'] : null;
+        $this->container['type'] = isset($data['type']) ? $data['type'] : null;
         $this->container['calculation_data'] = isset($data['calculation_data']) ? $data['calculation_data'] : null;
+
+        // Initialize discriminator property with the model name.
+        $discriminator = array_search('$type', self::$attributeMap, true);
+        $this->container[$discriminator] = static::$swaggerModelName;
     }
 
     /**
@@ -517,6 +521,30 @@ class EcedoERPCRMInterfaceApiCalculatedTerminationFee implements ModelInterface,
             );
         }
         $this->container['termination_fee_type'] = $termination_fee_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->container['type'] = $type;
 
         return $this;
     }

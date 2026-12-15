@@ -36,6 +36,7 @@ use \Swagger\Client\ObjectSerializer;
  * EcedoERPCRMInterfaceApiPropositionPostData Class Doc Comment
  *
  * @category Class
+ * @description Gegevens voor het aanmaken van een nieuwe propositie.
  * @package  Swagger\Client
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
@@ -66,6 +67,8 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
         'duration' => 'int',
         'proposition_group' => 'string',
         'company_label_id' => 'string',
+        'market_price_source' => 'string',
+        'is_model_contract' => 'bool',
         'contract_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiContractPropertyPostData[]',
         'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[]'
     ];
@@ -85,6 +88,8 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
         'duration' => 'int32',
         'proposition_group' => null,
         'company_label_id' => 'uuid',
+        'market_price_source' => null,
+        'is_model_contract' => null,
         'contract_properties' => null,
         'entity_properties' => null
     ];
@@ -125,6 +130,8 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
         'duration' => 'Duration',
         'proposition_group' => 'PropositionGroup',
         'company_label_id' => 'CompanyLabelId',
+        'market_price_source' => 'MarketPriceSource',
+        'is_model_contract' => 'IsModelContract',
         'contract_properties' => 'ContractProperties',
         'entity_properties' => 'EntityProperties'
     ];
@@ -144,6 +151,8 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
         'duration' => 'setDuration',
         'proposition_group' => 'setPropositionGroup',
         'company_label_id' => 'setCompanyLabelId',
+        'market_price_source' => 'setMarketPriceSource',
+        'is_model_contract' => 'setIsModelContract',
         'contract_properties' => 'setContractProperties',
         'entity_properties' => 'setEntityProperties'
     ];
@@ -163,6 +172,8 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
         'duration' => 'getDuration',
         'proposition_group' => 'getPropositionGroup',
         'company_label_id' => 'getCompanyLabelId',
+        'market_price_source' => 'getMarketPriceSource',
+        'is_model_contract' => 'getIsModelContract',
         'contract_properties' => 'getContractProperties',
         'entity_properties' => 'getEntityProperties'
     ];
@@ -217,6 +228,22 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     const PRICING_TYPE_HYBRID_ENDEX = 'HybridEndex';
     const PRICING_TYPE_FULL_ENDEX = 'FullEndex';
     const PRICING_TYPE_UNWEIGHTED_MEAN_MARKET_PRICE = 'UnweightedMeanMarketPrice';
+    const PRICING_TYPE_PRICE_BLOCK_FIXED = 'PriceBlockFixed';
+    const MARKET_PRICE_SOURCE_APX_DAY_AHEAD_HOUR = 'ApxDayAheadHour';
+    const MARKET_PRICE_SOURCE_TTF_DAY_AHEAD_DAY = 'TtfDayAheadDay';
+    const MARKET_PRICE_SOURCE_MEAN_APX_DAY = 'MeanApxDay';
+    const MARKET_PRICE_SOURCE_MEAN_APX_MONTH = 'MeanApxMonth';
+    const MARKET_PRICE_SOURCE_MEAN_TTF_DAY = 'MeanTtfDay';
+    const MARKET_PRICE_SOURCE_MEAN_TTF_MONTH = 'MeanTtfMonth';
+    const MARKET_PRICE_SOURCE_MEAN_APX_YEAR = 'MeanApxYear';
+    const MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_YEAR = 'UnweightedMeanApxYear';
+    const MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_MONTH = 'UnweightedMeanApxMonth';
+    const MARKET_PRICE_SOURCE_IMBALANCE_TAKE_FROM_SYSTEM = 'ImbalanceTakeFromSystem';
+    const MARKET_PRICE_SOURCE_IMBALANCE_FEED_INTO_SYSTEM = 'ImbalanceFeedIntoSystem';
+    const MARKET_PRICE_SOURCE_RECONCILIATION_PEAK = 'ReconciliationPeak';
+    const MARKET_PRICE_SOURCE_RECONCILIATION_OFF_PEAK = 'ReconciliationOffPeak';
+    const MARKET_PRICE_SOURCE_APX_DAY_AHEAD_QUARTER = 'ApxDayAheadQuarter';
+    const MARKET_PRICE_SOURCE_NONE = 'None';
     
 
     
@@ -237,6 +264,33 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
             self::PRICING_TYPE_HYBRID_ENDEX,
             self::PRICING_TYPE_FULL_ENDEX,
             self::PRICING_TYPE_UNWEIGHTED_MEAN_MARKET_PRICE,
+            self::PRICING_TYPE_PRICE_BLOCK_FIXED,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getMarketPriceSourceAllowableValues()
+    {
+        return [
+            self::MARKET_PRICE_SOURCE_APX_DAY_AHEAD_HOUR,
+            self::MARKET_PRICE_SOURCE_TTF_DAY_AHEAD_DAY,
+            self::MARKET_PRICE_SOURCE_MEAN_APX_DAY,
+            self::MARKET_PRICE_SOURCE_MEAN_APX_MONTH,
+            self::MARKET_PRICE_SOURCE_MEAN_TTF_DAY,
+            self::MARKET_PRICE_SOURCE_MEAN_TTF_MONTH,
+            self::MARKET_PRICE_SOURCE_MEAN_APX_YEAR,
+            self::MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_YEAR,
+            self::MARKET_PRICE_SOURCE_UNWEIGHTED_MEAN_APX_MONTH,
+            self::MARKET_PRICE_SOURCE_IMBALANCE_TAKE_FROM_SYSTEM,
+            self::MARKET_PRICE_SOURCE_IMBALANCE_FEED_INTO_SYSTEM,
+            self::MARKET_PRICE_SOURCE_RECONCILIATION_PEAK,
+            self::MARKET_PRICE_SOURCE_RECONCILIATION_OFF_PEAK,
+            self::MARKET_PRICE_SOURCE_APX_DAY_AHEAD_QUARTER,
+            self::MARKET_PRICE_SOURCE_NONE,
         ];
     }
     
@@ -265,6 +319,8 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
         $this->container['duration'] = isset($data['duration']) ? $data['duration'] : null;
         $this->container['proposition_group'] = isset($data['proposition_group']) ? $data['proposition_group'] : null;
         $this->container['company_label_id'] = isset($data['company_label_id']) ? $data['company_label_id'] : null;
+        $this->container['market_price_source'] = isset($data['market_price_source']) ? $data['market_price_source'] : null;
+        $this->container['is_model_contract'] = isset($data['is_model_contract']) ? $data['is_model_contract'] : null;
         $this->container['contract_properties'] = isset($data['contract_properties']) ? $data['contract_properties'] : null;
         $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
     }
@@ -282,6 +338,14 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
         if (!is_null($this->container['pricing_type']) && !in_array($this->container['pricing_type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value for 'pricing_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getMarketPriceSourceAllowableValues();
+        if (!is_null($this->container['market_price_source']) && !in_array($this->container['market_price_source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'market_price_source', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -314,7 +378,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets product_id
      *
-     * @param string $product_id product_id
+     * @param string $product_id De id van het product.
      *
      * @return $this
      */
@@ -338,7 +402,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets reference
      *
-     * @param string $reference reference
+     * @param string $reference De propositiereferentie.
      *
      * @return $this
      */
@@ -362,7 +426,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets description
      *
-     * @param string $description description
+     * @param string $description De omschrijving van de propositie.
      *
      * @return $this
      */
@@ -386,7 +450,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets start_date
      *
-     * @param \DateTime $start_date start_date
+     * @param \DateTime $start_date De startdatum van de propositie.
      *
      * @return $this
      */
@@ -410,7 +474,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets end_date
      *
-     * @param \DateTime $end_date end_date
+     * @param \DateTime $end_date De einddatum van de propositie.
      *
      * @return $this
      */
@@ -434,7 +498,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets pricing_type
      *
-     * @param string $pricing_type pricing_type
+     * @param string $pricing_type Het type prijsberekening (vast, variabel, marktprijs, etc.).
      *
      * @return $this
      */
@@ -467,7 +531,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets duration
      *
-     * @param int $duration duration
+     * @param int $duration De looptijd van de propositie in maanden.
      *
      * @return $this
      */
@@ -491,7 +555,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets proposition_group
      *
-     * @param string $proposition_group proposition_group
+     * @param string $proposition_group De propositiegroep.
      *
      * @return $this
      */
@@ -515,13 +579,70 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets company_label_id
      *
-     * @param string $company_label_id company_label_id
+     * @param string $company_label_id De CompanyLabel waar de propositie onder valt.
      *
      * @return $this
      */
     public function setCompanyLabelId($company_label_id)
     {
         $this->container['company_label_id'] = $company_label_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets market_price_source
+     *
+     * @return string
+     */
+    public function getMarketPriceSource()
+    {
+        return $this->container['market_price_source'];
+    }
+
+    /**
+     * Sets market_price_source
+     *
+     * @param string $market_price_source De marktprijsbron.
+     *
+     * @return $this
+     */
+    public function setMarketPriceSource($market_price_source)
+    {
+        $allowedValues = $this->getMarketPriceSourceAllowableValues();
+        if (!is_null($market_price_source) && !in_array($market_price_source, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'market_price_source', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['market_price_source'] = $market_price_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_model_contract
+     *
+     * @return bool
+     */
+    public function getIsModelContract()
+    {
+        return $this->container['is_model_contract'];
+    }
+
+    /**
+     * Sets is_model_contract
+     *
+     * @param bool $is_model_contract Is de propositie een modelcontract. Als deze leeg wordt gelaten is de default false.
+     *
+     * @return $this
+     */
+    public function setIsModelContract($is_model_contract)
+    {
+        $this->container['is_model_contract'] = $is_model_contract;
 
         return $this;
     }
@@ -539,7 +660,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets contract_properties
      *
-     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiContractPropertyPostData[] $contract_properties contract_properties
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiContractPropertyPostData[] $contract_properties Contractproperties die toegevoegd moeten worden.
      *
      * @return $this
      */
@@ -563,7 +684,7 @@ class EcedoERPCRMInterfaceApiPropositionPostData implements ModelInterface, Arra
     /**
      * Sets entity_properties
      *
-     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[] $entity_properties entity_properties
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyPostData[] $entity_properties EntityProperties die toegevoegd moeten worden.
      *
      * @return $this
      */

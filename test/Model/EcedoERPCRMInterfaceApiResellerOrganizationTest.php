@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiResellerOrganizationTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiResellerOrganizationTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -73,90 +73,6 @@ class EcedoERPCRMInterfaceApiResellerOrganizationTest extends \PHPUnit_Framework
      * Test "EcedoERPCRMInterfaceApiResellerOrganization"
      */
     public function testEcedoERPCRMInterfaceApiResellerOrganization()
-    {
-    }
-
-    /**
-     * Test attribute "organization_type"
-     */
-    public function testPropertyOrganizationType()
-    {
-    }
-
-    /**
-     * Test attribute "organization_type_localized"
-     */
-    public function testPropertyOrganizationTypeLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "organization_id"
-     */
-    public function testPropertyOrganizationId()
-    {
-    }
-
-    /**
-     * Test attribute "reference"
-     */
-    public function testPropertyReference()
-    {
-    }
-
-    /**
-     * Test attribute "organization_group_id"
-     */
-    public function testPropertyOrganizationGroupId()
-    {
-    }
-
-    /**
-     * Test attribute "organization_group"
-     */
-    public function testPropertyOrganizationGroup()
-    {
-    }
-
-    /**
-     * Test attribute "name"
-     */
-    public function testPropertyName()
-    {
-    }
-
-    /**
-     * Test attribute "phone_number"
-     */
-    public function testPropertyPhoneNumber()
-    {
-    }
-
-    /**
-     * Test attribute "mobile_number"
-     */
-    public function testPropertyMobileNumber()
-    {
-    }
-
-    /**
-     * Test attribute "fax_number"
-     */
-    public function testPropertyFaxNumber()
-    {
-    }
-
-    /**
-     * Test attribute "email"
-     */
-    public function testPropertyEmail()
-    {
-    }
-
-    /**
-     * Test attribute "person"
-     */
-    public function testPropertyPerson()
     {
     }
 }

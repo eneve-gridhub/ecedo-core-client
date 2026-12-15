@@ -65,7 +65,13 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
         'price_component_type' => 'string',
         'price_component_type_localized' => 'string',
         'price_unit' => 'string',
-        'price_unit_localized' => 'string'
+        'price_unit_localized' => 'string',
+        'range_begin' => 'int',
+        'range_end' => 'int',
+        'price_block_id' => 'string',
+        'price_block_description' => 'string',
+        'price_status_type' => 'string',
+        'price_status_type_localized' => 'string'
     ];
 
     /**
@@ -82,7 +88,13 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
         'price_component_type' => null,
         'price_component_type_localized' => null,
         'price_unit' => null,
-        'price_unit_localized' => null
+        'price_unit_localized' => null,
+        'range_begin' => 'int32',
+        'range_end' => 'int32',
+        'price_block_id' => 'uuid',
+        'price_block_description' => null,
+        'price_status_type' => null,
+        'price_status_type_localized' => null
     ];
 
     /**
@@ -120,7 +132,13 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
         'price_component_type' => 'PriceComponentType',
         'price_component_type_localized' => 'PriceComponentTypeLocalized',
         'price_unit' => 'PriceUnit',
-        'price_unit_localized' => 'PriceUnitLocalized'
+        'price_unit_localized' => 'PriceUnitLocalized',
+        'range_begin' => 'RangeBegin',
+        'range_end' => 'RangeEnd',
+        'price_block_id' => 'PriceBlockId',
+        'price_block_description' => 'PriceBlockDescription',
+        'price_status_type' => 'PriceStatusType',
+        'price_status_type_localized' => 'PriceStatusTypeLocalized'
     ];
 
     /**
@@ -137,7 +155,13 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
         'price_component_type' => 'setPriceComponentType',
         'price_component_type_localized' => 'setPriceComponentTypeLocalized',
         'price_unit' => 'setPriceUnit',
-        'price_unit_localized' => 'setPriceUnitLocalized'
+        'price_unit_localized' => 'setPriceUnitLocalized',
+        'range_begin' => 'setRangeBegin',
+        'range_end' => 'setRangeEnd',
+        'price_block_id' => 'setPriceBlockId',
+        'price_block_description' => 'setPriceBlockDescription',
+        'price_status_type' => 'setPriceStatusType',
+        'price_status_type_localized' => 'setPriceStatusTypeLocalized'
     ];
 
     /**
@@ -154,7 +178,13 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
         'price_component_type' => 'getPriceComponentType',
         'price_component_type_localized' => 'getPriceComponentTypeLocalized',
         'price_unit' => 'getPriceUnit',
-        'price_unit_localized' => 'getPriceUnitLocalized'
+        'price_unit_localized' => 'getPriceUnitLocalized',
+        'range_begin' => 'getRangeBegin',
+        'range_end' => 'getRangeEnd',
+        'price_block_id' => 'getPriceBlockId',
+        'price_block_description' => 'getPriceBlockDescription',
+        'price_status_type' => 'getPriceStatusType',
+        'price_status_type_localized' => 'getPriceStatusTypeLocalized'
     ];
 
     /**
@@ -198,8 +228,23 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
         return self::$swaggerModelName;
     }
 
+    const PRICE_STATUS_TYPE_FINALIZED = 'Finalized';
+    const PRICE_STATUS_TYPE_PROVISIONAL = 'Provisional';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPriceStatusTypeAllowableValues()
+    {
+        return [
+            self::PRICE_STATUS_TYPE_FINALIZED,
+            self::PRICE_STATUS_TYPE_PROVISIONAL,
+        ];
+    }
     
 
     /**
@@ -226,6 +271,12 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
         $this->container['price_component_type_localized'] = isset($data['price_component_type_localized']) ? $data['price_component_type_localized'] : null;
         $this->container['price_unit'] = isset($data['price_unit']) ? $data['price_unit'] : null;
         $this->container['price_unit_localized'] = isset($data['price_unit_localized']) ? $data['price_unit_localized'] : null;
+        $this->container['range_begin'] = isset($data['range_begin']) ? $data['range_begin'] : null;
+        $this->container['range_end'] = isset($data['range_end']) ? $data['range_end'] : null;
+        $this->container['price_block_id'] = isset($data['price_block_id']) ? $data['price_block_id'] : null;
+        $this->container['price_block_description'] = isset($data['price_block_description']) ? $data['price_block_description'] : null;
+        $this->container['price_status_type'] = isset($data['price_status_type']) ? $data['price_status_type'] : null;
+        $this->container['price_status_type_localized'] = isset($data['price_status_type_localized']) ? $data['price_status_type_localized'] : null;
     }
 
     /**
@@ -236,6 +287,14 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
     public function listInvalidProperties()
     {
         $invalidProperties = [];
+
+        $allowedValues = $this->getPriceStatusTypeAllowableValues();
+        if (!is_null($this->container['price_status_type']) && !in_array($this->container['price_status_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'price_status_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
 
         return $invalidProperties;
     }
@@ -464,6 +523,159 @@ class EcedoERPCRMInterfaceApiConnectionContractPrice implements ModelInterface, 
     public function setPriceUnitLocalized($price_unit_localized)
     {
         $this->container['price_unit_localized'] = $price_unit_localized;
+
+        return $this;
+    }
+
+    /**
+     * Gets range_begin
+     *
+     * @return int
+     */
+    public function getRangeBegin()
+    {
+        return $this->container['range_begin'];
+    }
+
+    /**
+     * Sets range_begin
+     *
+     * @param int $range_begin range_begin
+     *
+     * @return $this
+     */
+    public function setRangeBegin($range_begin)
+    {
+        $this->container['range_begin'] = $range_begin;
+
+        return $this;
+    }
+
+    /**
+     * Gets range_end
+     *
+     * @return int
+     */
+    public function getRangeEnd()
+    {
+        return $this->container['range_end'];
+    }
+
+    /**
+     * Sets range_end
+     *
+     * @param int $range_end range_end
+     *
+     * @return $this
+     */
+    public function setRangeEnd($range_end)
+    {
+        $this->container['range_end'] = $range_end;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_block_id
+     *
+     * @return string
+     */
+    public function getPriceBlockId()
+    {
+        return $this->container['price_block_id'];
+    }
+
+    /**
+     * Sets price_block_id
+     *
+     * @param string $price_block_id price_block_id
+     *
+     * @return $this
+     */
+    public function setPriceBlockId($price_block_id)
+    {
+        $this->container['price_block_id'] = $price_block_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_block_description
+     *
+     * @return string
+     */
+    public function getPriceBlockDescription()
+    {
+        return $this->container['price_block_description'];
+    }
+
+    /**
+     * Sets price_block_description
+     *
+     * @param string $price_block_description price_block_description
+     *
+     * @return $this
+     */
+    public function setPriceBlockDescription($price_block_description)
+    {
+        $this->container['price_block_description'] = $price_block_description;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_status_type
+     *
+     * @return string
+     */
+    public function getPriceStatusType()
+    {
+        return $this->container['price_status_type'];
+    }
+
+    /**
+     * Sets price_status_type
+     *
+     * @param string $price_status_type price_status_type
+     *
+     * @return $this
+     */
+    public function setPriceStatusType($price_status_type)
+    {
+        $allowedValues = $this->getPriceStatusTypeAllowableValues();
+        if (!is_null($price_status_type) && !in_array($price_status_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'price_status_type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['price_status_type'] = $price_status_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_status_type_localized
+     *
+     * @return string
+     */
+    public function getPriceStatusTypeLocalized()
+    {
+        return $this->container['price_status_type_localized'];
+    }
+
+    /**
+     * Sets price_status_type_localized
+     *
+     * @param string $price_status_type_localized price_status_type_localized
+     *
+     * @return $this
+     */
+    public function setPriceStatusTypeLocalized($price_status_type_localized)
+    {
+        $this->container['price_status_type_localized'] = $price_status_type_localized;
 
         return $this;
     }

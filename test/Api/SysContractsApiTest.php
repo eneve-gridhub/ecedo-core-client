@@ -40,41 +40,41 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysContractsApiTest extends \PHPUnit_Framework_TestCase
+class SysContractsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
     /**
      * Test case for sysContractsCreateOnbalansFlexContract
      *
-     * Toevoegen van een onbalansflex contract.
+     * Toevoegen van een SmartDevice met onbalansflex contract.
      *
      */
     public function testSysContractsCreateOnbalansFlexContract()
@@ -152,6 +152,16 @@ class SysContractsApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test case for sysContractsGetEnergieInkoopContracts
+     *
+     * Opvragen energie inkoop contracten voor productiemiddelaansluiting op basis van meansOfProductionConnectionId.
+     *
+     */
+    public function testSysContractsGetEnergieInkoopContracts()
+    {
+    }
+
+    /**
      * Test case for sysContractsGetEnergieleveringConnectionContractForContract
      *
      * Ophalen van energieleveringconnectioncontract op basis van contractId.
@@ -168,6 +178,16 @@ class SysContractsApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysContractsGetEnergieleveringConnectionContracts()
+    {
+    }
+
+    /**
+     * Test case for sysContractsGetFirstPossibleContractStartDate
+     *
+     * Bepaalt de eerstmogelijke contract startdatum voor een aansluiting..
+     *
+     */
+    public function testSysContractsGetFirstPossibleContractStartDate()
     {
     }
 
@@ -238,6 +258,16 @@ class SysContractsApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysContractsPostContracts()
+    {
+    }
+
+    /**
+     * Test case for sysContractsPostEnergieInkoopContract
+     *
+     * Aanmaken van een energieinkoopcontract voor een productiemiddelaansluiting.
+     *
+     */
+    public function testSysContractsPostEnergieInkoopContract()
     {
     }
 

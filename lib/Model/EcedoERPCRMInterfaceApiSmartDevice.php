@@ -61,7 +61,10 @@ class EcedoERPCRMInterfaceApiSmartDevice implements ModelInterface, ArrayAccess
         'smart_device_type' => 'string',
         'smart_device_type_localized' => 'string',
         'reference' => 'string',
-        'description' => 'string'
+        'description' => 'string',
+        'connection_id' => 'string',
+        'device_entity_id' => 'string',
+        'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityProperty[]'
     ];
 
     /**
@@ -74,7 +77,10 @@ class EcedoERPCRMInterfaceApiSmartDevice implements ModelInterface, ArrayAccess
         'smart_device_type' => null,
         'smart_device_type_localized' => null,
         'reference' => null,
-        'description' => null
+        'description' => null,
+        'connection_id' => 'uuid',
+        'device_entity_id' => 'uuid',
+        'entity_properties' => null
     ];
 
     /**
@@ -108,7 +114,10 @@ class EcedoERPCRMInterfaceApiSmartDevice implements ModelInterface, ArrayAccess
         'smart_device_type' => 'SmartDeviceType',
         'smart_device_type_localized' => 'SmartDeviceTypeLocalized',
         'reference' => 'Reference',
-        'description' => 'Description'
+        'description' => 'Description',
+        'connection_id' => 'ConnectionId',
+        'device_entity_id' => 'DeviceEntityId',
+        'entity_properties' => 'EntityProperties'
     ];
 
     /**
@@ -121,7 +130,10 @@ class EcedoERPCRMInterfaceApiSmartDevice implements ModelInterface, ArrayAccess
         'smart_device_type' => 'setSmartDeviceType',
         'smart_device_type_localized' => 'setSmartDeviceTypeLocalized',
         'reference' => 'setReference',
-        'description' => 'setDescription'
+        'description' => 'setDescription',
+        'connection_id' => 'setConnectionId',
+        'device_entity_id' => 'setDeviceEntityId',
+        'entity_properties' => 'setEntityProperties'
     ];
 
     /**
@@ -134,7 +146,10 @@ class EcedoERPCRMInterfaceApiSmartDevice implements ModelInterface, ArrayAccess
         'smart_device_type' => 'getSmartDeviceType',
         'smart_device_type_localized' => 'getSmartDeviceTypeLocalized',
         'reference' => 'getReference',
-        'description' => 'getDescription'
+        'description' => 'getDescription',
+        'connection_id' => 'getConnectionId',
+        'device_entity_id' => 'getDeviceEntityId',
+        'entity_properties' => 'getEntityProperties'
     ];
 
     /**
@@ -221,6 +236,9 @@ class EcedoERPCRMInterfaceApiSmartDevice implements ModelInterface, ArrayAccess
         $this->container['smart_device_type_localized'] = isset($data['smart_device_type_localized']) ? $data['smart_device_type_localized'] : null;
         $this->container['reference'] = isset($data['reference']) ? $data['reference'] : null;
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
+        $this->container['connection_id'] = isset($data['connection_id']) ? $data['connection_id'] : null;
+        $this->container['device_entity_id'] = isset($data['device_entity_id']) ? $data['device_entity_id'] : null;
+        $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
     }
 
     /**
@@ -380,6 +398,78 @@ class EcedoERPCRMInterfaceApiSmartDevice implements ModelInterface, ArrayAccess
     public function setDescription($description)
     {
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_id
+     *
+     * @return string
+     */
+    public function getConnectionId()
+    {
+        return $this->container['connection_id'];
+    }
+
+    /**
+     * Sets connection_id
+     *
+     * @param string $connection_id connection_id
+     *
+     * @return $this
+     */
+    public function setConnectionId($connection_id)
+    {
+        $this->container['connection_id'] = $connection_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets device_entity_id
+     *
+     * @return string
+     */
+    public function getDeviceEntityId()
+    {
+        return $this->container['device_entity_id'];
+    }
+
+    /**
+     * Sets device_entity_id
+     *
+     * @param string $device_entity_id device_entity_id
+     *
+     * @return $this
+     */
+    public function setDeviceEntityId($device_entity_id)
+    {
+        $this->container['device_entity_id'] = $device_entity_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets entity_properties
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityProperty[]
+     */
+    public function getEntityProperties()
+    {
+        return $this->container['entity_properties'];
+    }
+
+    /**
+     * Sets entity_properties
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityProperty[] $entity_properties entity_properties
+     *
+     * @return $this
+     */
+    public function setEntityProperties($entity_properties)
+    {
+        $this->container['entity_properties'] = $entity_properties;
 
         return $this;
     }

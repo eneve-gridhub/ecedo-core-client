@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiExpectedAnnualStandardUsagePostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiExpectedAnnualStandardUsagePostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -87,69 +87,6 @@ class EcedoERPCRMInterfaceApiExpectedAnnualStandardUsagePostDataTest extends \PH
      * Test attribute "valid_until"
      */
     public function testPropertyValidUntil()
-    {
-    }
-
-    /**
-     * Test attribute "usage_source"
-     */
-    public function testPropertyUsageSource()
-    {
-    }
-
-    /**
-     * Test attribute "active_annual_standard_usage_type"
-     */
-    public function testPropertyActiveAnnualStandardUsageType()
-    {
-    }
-
-    /**
-     * Test attribute "start_advance_payment_calculation_flow"
-     */
-    public function testPropertyStartAdvancePaymentCalculationFlow()
-    {
-    }
-
-    /**
-     * Test attribute "single_usage"
-     */
-    public function testPropertySingleUsage()
-    {
-    }
-
-    /**
-     * Test attribute "peak_usage"
-     */
-    public function testPropertyPeakUsage()
-    {
-    }
-
-    /**
-     * Test attribute "off_peak_usage"
-     */
-    public function testPropertyOffPeakUsage()
-    {
-    }
-
-    /**
-     * Test attribute "single_usage_odn"
-     */
-    public function testPropertySingleUsageOdn()
-    {
-    }
-
-    /**
-     * Test attribute "peak_usage_odn"
-     */
-    public function testPropertyPeakUsageOdn()
-    {
-    }
-
-    /**
-     * Test attribute "off_peak_usage_odn"
-     */
-    public function testPropertyOffPeakUsageOdn()
     {
     }
 }

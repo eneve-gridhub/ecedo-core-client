@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysConnectionsApiTest extends \PHPUnit_Framework_TestCase
+class SysConnectionsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -122,6 +122,16 @@ class SysConnectionsApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
+     * Test case for sysConnectionsGetSwitchPeriodsForConnection
+     *
+     * Haal switchperiodes op voor specifieke aansluiting.
+     *
+     */
+    public function testSysConnectionsGetSwitchPeriodsForConnection()
+    {
+    }
+
+    /**
      * Test case for sysConnectionsHasContractInPeriod
      *
      * Controleer of EAN in gevraagde periode reeds een contract heeft.
@@ -158,16 +168,6 @@ class SysConnectionsApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysConnectionsReset()
-    {
-    }
-
-    /**
-     * Test case for sysConnectionsUpdateMeteringPoint
-     *
-     * Aansluiting bijwerken met EDSN gegevens.
-     *
-     */
-    public function testSysConnectionsUpdateMeteringPoint()
     {
     }
 }

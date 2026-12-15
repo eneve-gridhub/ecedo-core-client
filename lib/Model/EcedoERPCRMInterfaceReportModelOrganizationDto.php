@@ -59,6 +59,9 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     protected static $swaggerTypes = [
         'company_label_id' => 'string',
         'organization_id' => 'string',
+        'organization_organization_sub_type' => 'string',
+        'organization_category' => 'string',
+        'organization_category_localized' => 'string',
         'organization_reference' => 'string',
         'organization_client_reference' => 'string',
         'organization_origin_reference' => 'string',
@@ -74,6 +77,7 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_is_parent' => 'bool',
         'organization_is_daughter' => 'bool',
         'organization_parent_reference' => 'string',
+        'organization_has_reseller' => 'bool',
         'organization_person_gender_type' => 'string',
         'organization_person_first_name' => 'string',
         'organization_person_initials' => 'string',
@@ -110,7 +114,10 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_representative_correspondence_website' => 'string',
         'organization_productiemiddel_proposition_description' => 'string',
         'organization_organization_property_preferred_contact_method' => 'string',
-        'company_label' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelCompanyLabelDto'
+        'company_label' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelCompanyLabelDto',
+        'reseller' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationResellerDto',
+        'price_blocks' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[]',
+        'organization_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto'
     ];
 
     /**
@@ -121,6 +128,9 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     protected static $swaggerFormats = [
         'company_label_id' => null,
         'organization_id' => null,
+        'organization_organization_sub_type' => null,
+        'organization_category' => null,
+        'organization_category_localized' => null,
         'organization_reference' => null,
         'organization_client_reference' => null,
         'organization_origin_reference' => null,
@@ -136,6 +146,7 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_is_parent' => null,
         'organization_is_daughter' => null,
         'organization_parent_reference' => null,
+        'organization_has_reseller' => null,
         'organization_person_gender_type' => null,
         'organization_person_first_name' => null,
         'organization_person_initials' => null,
@@ -172,7 +183,10 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_representative_correspondence_website' => null,
         'organization_productiemiddel_proposition_description' => null,
         'organization_organization_property_preferred_contact_method' => null,
-        'company_label' => null
+        'company_label' => null,
+        'reseller' => null,
+        'price_blocks' => null,
+        'organization_properties' => null
     ];
 
     /**
@@ -204,6 +218,9 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     protected static $attributeMap = [
         'company_label_id' => 'CompanyLabel_Id',
         'organization_id' => 'Organization_Id',
+        'organization_organization_sub_type' => 'Organization_OrganizationSubType',
+        'organization_category' => 'Organization_Category',
+        'organization_category_localized' => 'Organization_CategoryLocalized',
         'organization_reference' => 'Organization_Reference',
         'organization_client_reference' => 'Organization_ClientReference',
         'organization_origin_reference' => 'Organization_OriginReference',
@@ -219,6 +236,7 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_is_parent' => 'Organization_IsParent',
         'organization_is_daughter' => 'Organization_IsDaughter',
         'organization_parent_reference' => 'Organization_Parent_Reference',
+        'organization_has_reseller' => 'Organization_HasReseller',
         'organization_person_gender_type' => 'Organization_Person_GenderType',
         'organization_person_first_name' => 'Organization_Person_FirstName',
         'organization_person_initials' => 'Organization_Person_Initials',
@@ -255,7 +273,10 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_representative_correspondence_website' => 'Organization_Representative_Correspondence_Website',
         'organization_productiemiddel_proposition_description' => 'Organization_Productiemiddel_Proposition_Description',
         'organization_organization_property_preferred_contact_method' => 'Organization_OrganizationProperty_PreferredContactMethod',
-        'company_label' => 'CompanyLabel'
+        'company_label' => 'CompanyLabel',
+        'reseller' => 'Reseller',
+        'price_blocks' => 'PriceBlocks',
+        'organization_properties' => 'OrganizationProperties'
     ];
 
     /**
@@ -266,6 +287,9 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     protected static $setters = [
         'company_label_id' => 'setCompanyLabelId',
         'organization_id' => 'setOrganizationId',
+        'organization_organization_sub_type' => 'setOrganizationOrganizationSubType',
+        'organization_category' => 'setOrganizationCategory',
+        'organization_category_localized' => 'setOrganizationCategoryLocalized',
         'organization_reference' => 'setOrganizationReference',
         'organization_client_reference' => 'setOrganizationClientReference',
         'organization_origin_reference' => 'setOrganizationOriginReference',
@@ -281,6 +305,7 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_is_parent' => 'setOrganizationIsParent',
         'organization_is_daughter' => 'setOrganizationIsDaughter',
         'organization_parent_reference' => 'setOrganizationParentReference',
+        'organization_has_reseller' => 'setOrganizationHasReseller',
         'organization_person_gender_type' => 'setOrganizationPersonGenderType',
         'organization_person_first_name' => 'setOrganizationPersonFirstName',
         'organization_person_initials' => 'setOrganizationPersonInitials',
@@ -317,7 +342,10 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_representative_correspondence_website' => 'setOrganizationRepresentativeCorrespondenceWebsite',
         'organization_productiemiddel_proposition_description' => 'setOrganizationProductiemiddelPropositionDescription',
         'organization_organization_property_preferred_contact_method' => 'setOrganizationOrganizationPropertyPreferredContactMethod',
-        'company_label' => 'setCompanyLabel'
+        'company_label' => 'setCompanyLabel',
+        'reseller' => 'setReseller',
+        'price_blocks' => 'setPriceBlocks',
+        'organization_properties' => 'setOrganizationProperties'
     ];
 
     /**
@@ -328,6 +356,9 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     protected static $getters = [
         'company_label_id' => 'getCompanyLabelId',
         'organization_id' => 'getOrganizationId',
+        'organization_organization_sub_type' => 'getOrganizationOrganizationSubType',
+        'organization_category' => 'getOrganizationCategory',
+        'organization_category_localized' => 'getOrganizationCategoryLocalized',
         'organization_reference' => 'getOrganizationReference',
         'organization_client_reference' => 'getOrganizationClientReference',
         'organization_origin_reference' => 'getOrganizationOriginReference',
@@ -343,6 +374,7 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_is_parent' => 'getOrganizationIsParent',
         'organization_is_daughter' => 'getOrganizationIsDaughter',
         'organization_parent_reference' => 'getOrganizationParentReference',
+        'organization_has_reseller' => 'getOrganizationHasReseller',
         'organization_person_gender_type' => 'getOrganizationPersonGenderType',
         'organization_person_first_name' => 'getOrganizationPersonFirstName',
         'organization_person_initials' => 'getOrganizationPersonInitials',
@@ -379,7 +411,10 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         'organization_representative_correspondence_website' => 'getOrganizationRepresentativeCorrespondenceWebsite',
         'organization_productiemiddel_proposition_description' => 'getOrganizationProductiemiddelPropositionDescription',
         'organization_organization_property_preferred_contact_method' => 'getOrganizationOrganizationPropertyPreferredContactMethod',
-        'company_label' => 'getCompanyLabel'
+        'company_label' => 'getCompanyLabel',
+        'reseller' => 'getReseller',
+        'price_blocks' => 'getPriceBlocks',
+        'organization_properties' => 'getOrganizationProperties'
     ];
 
     /**
@@ -444,6 +479,9 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     {
         $this->container['company_label_id'] = isset($data['company_label_id']) ? $data['company_label_id'] : null;
         $this->container['organization_id'] = isset($data['organization_id']) ? $data['organization_id'] : null;
+        $this->container['organization_organization_sub_type'] = isset($data['organization_organization_sub_type']) ? $data['organization_organization_sub_type'] : null;
+        $this->container['organization_category'] = isset($data['organization_category']) ? $data['organization_category'] : null;
+        $this->container['organization_category_localized'] = isset($data['organization_category_localized']) ? $data['organization_category_localized'] : null;
         $this->container['organization_reference'] = isset($data['organization_reference']) ? $data['organization_reference'] : null;
         $this->container['organization_client_reference'] = isset($data['organization_client_reference']) ? $data['organization_client_reference'] : null;
         $this->container['organization_origin_reference'] = isset($data['organization_origin_reference']) ? $data['organization_origin_reference'] : null;
@@ -459,6 +497,7 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         $this->container['organization_is_parent'] = isset($data['organization_is_parent']) ? $data['organization_is_parent'] : null;
         $this->container['organization_is_daughter'] = isset($data['organization_is_daughter']) ? $data['organization_is_daughter'] : null;
         $this->container['organization_parent_reference'] = isset($data['organization_parent_reference']) ? $data['organization_parent_reference'] : null;
+        $this->container['organization_has_reseller'] = isset($data['organization_has_reseller']) ? $data['organization_has_reseller'] : null;
         $this->container['organization_person_gender_type'] = isset($data['organization_person_gender_type']) ? $data['organization_person_gender_type'] : null;
         $this->container['organization_person_first_name'] = isset($data['organization_person_first_name']) ? $data['organization_person_first_name'] : null;
         $this->container['organization_person_initials'] = isset($data['organization_person_initials']) ? $data['organization_person_initials'] : null;
@@ -496,6 +535,9 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
         $this->container['organization_productiemiddel_proposition_description'] = isset($data['organization_productiemiddel_proposition_description']) ? $data['organization_productiemiddel_proposition_description'] : null;
         $this->container['organization_organization_property_preferred_contact_method'] = isset($data['organization_organization_property_preferred_contact_method']) ? $data['organization_organization_property_preferred_contact_method'] : null;
         $this->container['company_label'] = isset($data['company_label']) ? $data['company_label'] : null;
+        $this->container['reseller'] = isset($data['reseller']) ? $data['reseller'] : null;
+        $this->container['price_blocks'] = isset($data['price_blocks']) ? $data['price_blocks'] : null;
+        $this->container['organization_properties'] = isset($data['organization_properties']) ? $data['organization_properties'] : null;
     }
 
     /**
@@ -566,6 +608,78 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     public function setOrganizationId($organization_id)
     {
         $this->container['organization_id'] = $organization_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_organization_sub_type
+     *
+     * @return string
+     */
+    public function getOrganizationOrganizationSubType()
+    {
+        return $this->container['organization_organization_sub_type'];
+    }
+
+    /**
+     * Sets organization_organization_sub_type
+     *
+     * @param string $organization_organization_sub_type organization_organization_sub_type
+     *
+     * @return $this
+     */
+    public function setOrganizationOrganizationSubType($organization_organization_sub_type)
+    {
+        $this->container['organization_organization_sub_type'] = $organization_organization_sub_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_category
+     *
+     * @return string
+     */
+    public function getOrganizationCategory()
+    {
+        return $this->container['organization_category'];
+    }
+
+    /**
+     * Sets organization_category
+     *
+     * @param string $organization_category organization_category
+     *
+     * @return $this
+     */
+    public function setOrganizationCategory($organization_category)
+    {
+        $this->container['organization_category'] = $organization_category;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_category_localized
+     *
+     * @return string
+     */
+    public function getOrganizationCategoryLocalized()
+    {
+        return $this->container['organization_category_localized'];
+    }
+
+    /**
+     * Sets organization_category_localized
+     *
+     * @param string $organization_category_localized organization_category_localized
+     *
+     * @return $this
+     */
+    public function setOrganizationCategoryLocalized($organization_category_localized)
+    {
+        $this->container['organization_category_localized'] = $organization_category_localized;
 
         return $this;
     }
@@ -926,6 +1040,30 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     public function setOrganizationParentReference($organization_parent_reference)
     {
         $this->container['organization_parent_reference'] = $organization_parent_reference;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_has_reseller
+     *
+     * @return bool
+     */
+    public function getOrganizationHasReseller()
+    {
+        return $this->container['organization_has_reseller'];
+    }
+
+    /**
+     * Sets organization_has_reseller
+     *
+     * @param bool $organization_has_reseller organization_has_reseller
+     *
+     * @return $this
+     */
+    public function setOrganizationHasReseller($organization_has_reseller)
+    {
+        $this->container['organization_has_reseller'] = $organization_has_reseller;
 
         return $this;
     }
@@ -1814,6 +1952,78 @@ class EcedoERPCRMInterfaceReportModelOrganizationDto implements ModelInterface, 
     public function setCompanyLabel($company_label)
     {
         $this->container['company_label'] = $company_label;
+
+        return $this;
+    }
+
+    /**
+     * Gets reseller
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationResellerDto
+     */
+    public function getReseller()
+    {
+        return $this->container['reseller'];
+    }
+
+    /**
+     * Sets reseller
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationResellerDto $reseller reseller
+     *
+     * @return $this
+     */
+    public function setReseller($reseller)
+    {
+        $this->container['reseller'] = $reseller;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_blocks
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[]
+     */
+    public function getPriceBlocks()
+    {
+        return $this->container['price_blocks'];
+    }
+
+    /**
+     * Sets price_blocks
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelPriceBlockDto[] $price_blocks price_blocks
+     *
+     * @return $this
+     */
+    public function setPriceBlocks($price_blocks)
+    {
+        $this->container['price_blocks'] = $price_blocks;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_properties
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto
+     */
+    public function getOrganizationProperties()
+    {
+        return $this->container['organization_properties'];
+    }
+
+    /**
+     * Sets organization_properties
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceReportModelOrganizationEntityPropertiesDto $organization_properties organization_properties
+     *
+     * @return $this
+     */
+    public function setOrganizationProperties($organization_properties)
+    {
+        $this->container['organization_properties'] = $organization_properties;
 
         return $this;
     }

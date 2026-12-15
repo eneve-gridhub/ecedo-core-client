@@ -59,6 +59,8 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     protected static $swaggerTypes = [
         'process_settings' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiOrganizationPostDataProcessSettingsPostData',
         'organization_type' => 'string',
+        'organization_sub_type' => 'string',
+        'organization_category' => 'string',
         'client_reference' => 'string',
         'sales_reference' => 'string',
         'channel' => 'string',
@@ -83,6 +85,7 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'parent_organization_id' => 'string',
         'organization_group_id' => 'string',
         'invoice_group_reference' => 'string',
+        'energy_tax_group_reference' => 'string',
         'mailing_address' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiAddressPostData',
         'business_address' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiAddressPostData',
         'person' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiPersonPostData',
@@ -91,7 +94,9 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'authorized_signatory' => 'string',
         'representative_id' => 'string',
         'is_intercompany' => 'bool',
-        'company_label_id' => 'string'
+        'company_label_id' => 'string',
+        'reseller_organization_id' => 'string',
+        'entity_properties' => '\Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyValuePostData[]'
     ];
 
     /**
@@ -102,6 +107,8 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     protected static $swaggerFormats = [
         'process_settings' => null,
         'organization_type' => null,
+        'organization_sub_type' => null,
+        'organization_category' => null,
         'client_reference' => null,
         'sales_reference' => null,
         'channel' => null,
@@ -126,6 +133,7 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'parent_organization_id' => 'uuid',
         'organization_group_id' => 'uuid',
         'invoice_group_reference' => null,
+        'energy_tax_group_reference' => null,
         'mailing_address' => null,
         'business_address' => null,
         'person' => null,
@@ -134,7 +142,9 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'authorized_signatory' => null,
         'representative_id' => 'uuid',
         'is_intercompany' => null,
-        'company_label_id' => 'uuid'
+        'company_label_id' => 'uuid',
+        'reseller_organization_id' => 'uuid',
+        'entity_properties' => null
     ];
 
     /**
@@ -166,6 +176,8 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     protected static $attributeMap = [
         'process_settings' => 'ProcessSettings',
         'organization_type' => 'OrganizationType',
+        'organization_sub_type' => 'OrganizationSubType',
+        'organization_category' => 'OrganizationCategory',
         'client_reference' => 'ClientReference',
         'sales_reference' => 'SalesReference',
         'channel' => 'Channel',
@@ -190,6 +202,7 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'parent_organization_id' => 'ParentOrganizationId',
         'organization_group_id' => 'OrganizationGroupId',
         'invoice_group_reference' => 'InvoiceGroupReference',
+        'energy_tax_group_reference' => 'EnergyTaxGroupReference',
         'mailing_address' => 'MailingAddress',
         'business_address' => 'BusinessAddress',
         'person' => 'Person',
@@ -198,7 +211,9 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'authorized_signatory' => 'AuthorizedSignatory',
         'representative_id' => 'RepresentativeId',
         'is_intercompany' => 'IsIntercompany',
-        'company_label_id' => 'CompanyLabelId'
+        'company_label_id' => 'CompanyLabelId',
+        'reseller_organization_id' => 'ResellerOrganizationId',
+        'entity_properties' => 'EntityProperties'
     ];
 
     /**
@@ -209,6 +224,8 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     protected static $setters = [
         'process_settings' => 'setProcessSettings',
         'organization_type' => 'setOrganizationType',
+        'organization_sub_type' => 'setOrganizationSubType',
+        'organization_category' => 'setOrganizationCategory',
         'client_reference' => 'setClientReference',
         'sales_reference' => 'setSalesReference',
         'channel' => 'setChannel',
@@ -233,6 +250,7 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'parent_organization_id' => 'setParentOrganizationId',
         'organization_group_id' => 'setOrganizationGroupId',
         'invoice_group_reference' => 'setInvoiceGroupReference',
+        'energy_tax_group_reference' => 'setEnergyTaxGroupReference',
         'mailing_address' => 'setMailingAddress',
         'business_address' => 'setBusinessAddress',
         'person' => 'setPerson',
@@ -241,7 +259,9 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'authorized_signatory' => 'setAuthorizedSignatory',
         'representative_id' => 'setRepresentativeId',
         'is_intercompany' => 'setIsIntercompany',
-        'company_label_id' => 'setCompanyLabelId'
+        'company_label_id' => 'setCompanyLabelId',
+        'reseller_organization_id' => 'setResellerOrganizationId',
+        'entity_properties' => 'setEntityProperties'
     ];
 
     /**
@@ -252,6 +272,8 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     protected static $getters = [
         'process_settings' => 'getProcessSettings',
         'organization_type' => 'getOrganizationType',
+        'organization_sub_type' => 'getOrganizationSubType',
+        'organization_category' => 'getOrganizationCategory',
         'client_reference' => 'getClientReference',
         'sales_reference' => 'getSalesReference',
         'channel' => 'getChannel',
@@ -276,6 +298,7 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'parent_organization_id' => 'getParentOrganizationId',
         'organization_group_id' => 'getOrganizationGroupId',
         'invoice_group_reference' => 'getInvoiceGroupReference',
+        'energy_tax_group_reference' => 'getEnergyTaxGroupReference',
         'mailing_address' => 'getMailingAddress',
         'business_address' => 'getBusinessAddress',
         'person' => 'getPerson',
@@ -284,7 +307,9 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         'authorized_signatory' => 'getAuthorizedSignatory',
         'representative_id' => 'getRepresentativeId',
         'is_intercompany' => 'getIsIntercompany',
-        'company_label_id' => 'getCompanyLabelId'
+        'company_label_id' => 'getCompanyLabelId',
+        'reseller_organization_id' => 'getResellerOrganizationId',
+        'entity_properties' => 'getEntityProperties'
     ];
 
     /**
@@ -330,6 +355,14 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
 
     const ORGANIZATION_TYPE_BUSINESS = 'Business';
     const ORGANIZATION_TYPE_CONSUMER = 'Consumer';
+    const ORGANIZATION_SUB_TYPE_RESELLER = 'Reseller';
+    const ORGANIZATION_SUB_TYPE_PRODUCER = 'Producer';
+    const ORGANIZATION_CATEGORY_PROTECTED_CONSUMER = 'ProtectedConsumer';
+    const ORGANIZATION_CATEGORY_REGULAR_CONSUMER = 'RegularConsumer';
+    const ORGANIZATION_CATEGORY_MICRO_BUSINESS = 'MicroBusiness';
+    const ORGANIZATION_CATEGORY_SMALL_BUSINESS = 'SmallBusiness';
+    const ORGANIZATION_CATEGORY_MEDIUM_BUSINESS = 'MediumBusiness';
+    const ORGANIZATION_CATEGORY_LARGE_BUSINESS = 'LargeBusiness';
     const PREFERRED_CONTACT_METHOD_EMAIL = 'Email';
     const PREFERRED_CONTACT_METHOD_MAIL = 'Mail';
     
@@ -345,6 +378,36 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         return [
             self::ORGANIZATION_TYPE_BUSINESS,
             self::ORGANIZATION_TYPE_CONSUMER,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getOrganizationSubTypeAllowableValues()
+    {
+        return [
+            self::ORGANIZATION_SUB_TYPE_RESELLER,
+            self::ORGANIZATION_SUB_TYPE_PRODUCER,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getOrganizationCategoryAllowableValues()
+    {
+        return [
+            self::ORGANIZATION_CATEGORY_PROTECTED_CONSUMER,
+            self::ORGANIZATION_CATEGORY_REGULAR_CONSUMER,
+            self::ORGANIZATION_CATEGORY_MICRO_BUSINESS,
+            self::ORGANIZATION_CATEGORY_SMALL_BUSINESS,
+            self::ORGANIZATION_CATEGORY_MEDIUM_BUSINESS,
+            self::ORGANIZATION_CATEGORY_LARGE_BUSINESS,
         ];
     }
     
@@ -379,6 +442,8 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     {
         $this->container['process_settings'] = isset($data['process_settings']) ? $data['process_settings'] : null;
         $this->container['organization_type'] = isset($data['organization_type']) ? $data['organization_type'] : null;
+        $this->container['organization_sub_type'] = isset($data['organization_sub_type']) ? $data['organization_sub_type'] : null;
+        $this->container['organization_category'] = isset($data['organization_category']) ? $data['organization_category'] : null;
         $this->container['client_reference'] = isset($data['client_reference']) ? $data['client_reference'] : null;
         $this->container['sales_reference'] = isset($data['sales_reference']) ? $data['sales_reference'] : null;
         $this->container['channel'] = isset($data['channel']) ? $data['channel'] : null;
@@ -403,6 +468,7 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         $this->container['parent_organization_id'] = isset($data['parent_organization_id']) ? $data['parent_organization_id'] : null;
         $this->container['organization_group_id'] = isset($data['organization_group_id']) ? $data['organization_group_id'] : null;
         $this->container['invoice_group_reference'] = isset($data['invoice_group_reference']) ? $data['invoice_group_reference'] : null;
+        $this->container['energy_tax_group_reference'] = isset($data['energy_tax_group_reference']) ? $data['energy_tax_group_reference'] : null;
         $this->container['mailing_address'] = isset($data['mailing_address']) ? $data['mailing_address'] : null;
         $this->container['business_address'] = isset($data['business_address']) ? $data['business_address'] : null;
         $this->container['person'] = isset($data['person']) ? $data['person'] : null;
@@ -412,6 +478,8 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         $this->container['representative_id'] = isset($data['representative_id']) ? $data['representative_id'] : null;
         $this->container['is_intercompany'] = isset($data['is_intercompany']) ? $data['is_intercompany'] : null;
         $this->container['company_label_id'] = isset($data['company_label_id']) ? $data['company_label_id'] : null;
+        $this->container['reseller_organization_id'] = isset($data['reseller_organization_id']) ? $data['reseller_organization_id'] : null;
+        $this->container['entity_properties'] = isset($data['entity_properties']) ? $data['entity_properties'] : null;
     }
 
     /**
@@ -427,6 +495,22 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
         if (!is_null($this->container['organization_type']) && !in_array($this->container['organization_type'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value for 'organization_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getOrganizationSubTypeAllowableValues();
+        if (!is_null($this->container['organization_sub_type']) && !in_array($this->container['organization_sub_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'organization_sub_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getOrganizationCategoryAllowableValues();
+        if (!is_null($this->container['organization_category']) && !in_array($this->container['organization_category'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'organization_category', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -507,6 +591,72 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
             );
         }
         $this->container['organization_type'] = $organization_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_sub_type
+     *
+     * @return string
+     */
+    public function getOrganizationSubType()
+    {
+        return $this->container['organization_sub_type'];
+    }
+
+    /**
+     * Sets organization_sub_type
+     *
+     * @param string $organization_sub_type Optioneel veld. Als de klant een zakelijke klant is kan hier het type zakelijke klant vastgelegd worden
+     *
+     * @return $this
+     */
+    public function setOrganizationSubType($organization_sub_type)
+    {
+        $allowedValues = $this->getOrganizationSubTypeAllowableValues();
+        if (!is_null($organization_sub_type) && !in_array($organization_sub_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'organization_sub_type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['organization_sub_type'] = $organization_sub_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets organization_category
+     *
+     * @return string
+     */
+    public function getOrganizationCategory()
+    {
+        return $this->container['organization_category'];
+    }
+
+    /**
+     * Sets organization_category
+     *
+     * @param string $organization_category Optioneel veld waarmee de klantcategorie volgens de Energiewet vastgelegd kan worden
+     *
+     * @return $this
+     */
+    public function setOrganizationCategory($organization_category)
+    {
+        $allowedValues = $this->getOrganizationCategoryAllowableValues();
+        if (!is_null($organization_category) && !in_array($organization_category, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'organization_category', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['organization_category'] = $organization_category;
 
         return $this;
     }
@@ -1061,7 +1211,7 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     /**
      * Sets organization_group_id
      *
-     * @param string $organization_group_id Optioneel veld waarmee de klant in een specifieke klantgroep geplaatst kan worden. Als dit veld niet wordt meegegeven wordt de klant automatisch in de klantgroep \"Algemeen\" geplaatst
+     * @param string $organization_group_id Optioneel veld waarmee de klant in een specifieke klantgroep geplaatst kan worden. Als dit veld niet wordt meegegeven wordt de klant automatisch in de default klantgroep geplaatst
      *
      * @return $this
      */
@@ -1092,6 +1242,30 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     public function setInvoiceGroupReference($invoice_group_reference)
     {
         $this->container['invoice_group_reference'] = $invoice_group_reference;
+
+        return $this;
+    }
+
+    /**
+     * Gets energy_tax_group_reference
+     *
+     * @return string
+     */
+    public function getEnergyTaxGroupReference()
+    {
+        return $this->container['energy_tax_group_reference'];
+    }
+
+    /**
+     * Sets energy_tax_group_reference
+     *
+     * @param string $energy_tax_group_reference Dochterorganisaties kunnen in een energiebelastinggroep geplaatst worden. De referentie van de energiebelastinggroep (die bij de moeder aangemaakt moet zijn) kan in deze variabele worden meegegeven.
+     *
+     * @return $this
+     */
+    public function setEnergyTaxGroupReference($energy_tax_group_reference)
+    {
+        $this->container['energy_tax_group_reference'] = $energy_tax_group_reference;
 
         return $this;
     }
@@ -1308,6 +1482,54 @@ class EcedoERPCRMInterfaceApiOrganizationPostData implements ModelInterface, Arr
     public function setCompanyLabelId($company_label_id)
     {
         $this->container['company_label_id'] = $company_label_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets reseller_organization_id
+     *
+     * @return string
+     */
+    public function getResellerOrganizationId()
+    {
+        return $this->container['reseller_organization_id'];
+    }
+
+    /**
+     * Sets reseller_organization_id
+     *
+     * @param string $reseller_organization_id Wederverkoper van deze organisatie
+     *
+     * @return $this
+     */
+    public function setResellerOrganizationId($reseller_organization_id)
+    {
+        $this->container['reseller_organization_id'] = $reseller_organization_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets entity_properties
+     *
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyValuePostData[]
+     */
+    public function getEntityProperties()
+    {
+        return $this->container['entity_properties'];
+    }
+
+    /**
+     * Sets entity_properties
+     *
+     * @param \Swagger\Client\Model\EcedoERPCRMInterfaceApiEntityPropertyValuePostData[] $entity_properties Generieke kenmerken van deze organisatie
+     *
+     * @return $this
+     */
+    public function setEntityProperties($entity_properties)
+    {
+        $this->container['entity_properties'] = $entity_properties;
 
         return $this;
     }

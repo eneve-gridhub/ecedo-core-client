@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiPricePostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiPricePostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -112,6 +112,13 @@ class EcedoERPCRMInterfaceApiPricePostDataTest extends \PHPUnit_Framework_TestCa
     }
 
     /**
+     * Test attribute "price_unit"
+     */
+    public function testPropertyPriceUnit()
+    {
+    }
+
+    /**
      * Test attribute "vat_inclusive"
      */
     public function testPropertyVatInclusive()
@@ -122,6 +129,27 @@ class EcedoERPCRMInterfaceApiPricePostDataTest extends \PHPUnit_Framework_TestCa
      * Test attribute "gos_region"
      */
     public function testPropertyGosRegion()
+    {
+    }
+
+    /**
+     * Test attribute "range_begin"
+     */
+    public function testPropertyRangeBegin()
+    {
+    }
+
+    /**
+     * Test attribute "range_end"
+     */
+    public function testPropertyRangeEnd()
+    {
+    }
+
+    /**
+     * Test attribute "price_block_id"
+     */
+    public function testPropertyPriceBlockId()
     {
     }
 }

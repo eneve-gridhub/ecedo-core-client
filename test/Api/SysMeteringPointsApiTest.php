@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysMeteringPointsApiTest extends \PHPUnit_Framework_TestCase
+class SysMeteringPointsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -82,32 +82,12 @@ class SysMeteringPointsApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
-     * Test case for sysMeteringPointsCreateClientKey
-     *
-     * Toevoegen van klantsleutels  aan het C-AR.
-     *
-     */
-    public function testSysMeteringPointsCreateClientKey()
-    {
-    }
-
-    /**
      * Test case for sysMeteringPointsGet
      *
      * Opvragen van aansluitingdetails uit het C-AR.
      *
      */
     public function testSysMeteringPointsGet()
-    {
-    }
-
-    /**
-     * Test case for sysMeteringPointsGetProposalMeteringPoint
-     *
-     * Opvragen van aansluitingdetails uit het C-AR tijdens het offerte-traject.
-     *
-     */
-    public function testSysMeteringPointsGetProposalMeteringPoint()
     {
     }
 

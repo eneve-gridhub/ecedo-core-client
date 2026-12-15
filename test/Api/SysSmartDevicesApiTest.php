@@ -40,34 +40,44 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysSmartDevicesApiTest extends \PHPUnit_Framework_TestCase
+class SysSmartDevicesApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
+    {
+    }
+
+    /**
+     * Test case for sysSmartDevicesAddServiceContract
+     *
+     * Toevoegen van een servicecontract aan een slim apparaat.
+     *
+     */
+    public function testSysSmartDevicesAddServiceContract()
     {
     }
 
@@ -78,6 +88,36 @@ class SysSmartDevicesApiTest extends \PHPUnit_Framework_TestCase
      *
      */
     public function testSysSmartDevicesGetSmartChargingSessions()
+    {
+    }
+
+    /**
+     * Test case for sysSmartDevicesGetSmartDevice
+     *
+     * Verkrijg slimme apparaten van organisatie.
+     *
+     */
+    public function testSysSmartDevicesGetSmartDevice()
+    {
+    }
+
+    /**
+     * Test case for sysSmartDevicesGetSmartDeviceServiceContract
+     *
+     * Ophalen van een slim apparaat service contract op basis van contractId.
+     *
+     */
+    public function testSysSmartDevicesGetSmartDeviceServiceContract()
+    {
+    }
+
+    /**
+     * Test case for sysSmartDevicesGetSmartDeviceServiceContracts
+     *
+     * Ophalen van alle service contracten van een slim apparaat op basis van smartDeviceId.
+     *
+     */
+    public function testSysSmartDevicesGetSmartDeviceServiceContracts()
     {
     }
 

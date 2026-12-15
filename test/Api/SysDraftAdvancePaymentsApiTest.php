@@ -40,41 +40,61 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysDraftAdvancePaymentsApiTest extends \PHPUnit_Framework_TestCase
+class SysDraftAdvancePaymentsApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
+    {
+    }
+
+    /**
+     * Test case for sysDraftAdvancePaymentsCalculateAnnualPriceBreakdownForNonOrganization
+     *
+     * Berekenen van de jaarlijkse kosten obv aangegeven verbruik.
+     *
+     */
+    public function testSysDraftAdvancePaymentsCalculateAnnualPriceBreakdownForNonOrganization()
+    {
+    }
+
+    /**
+     * Test case for sysDraftAdvancePaymentsCalculateAnnualPriceBreakdownForNonOrganizationWithSplits
+     *
+     * Berekenen van de jaarlijkse kosten obv aangegeven verbruik.
+     *
+     */
+    public function testSysDraftAdvancePaymentsCalculateAnnualPriceBreakdownForNonOrganizationWithSplits()
     {
     }
 
     /**
      * Test case for sysDraftAdvancePaymentsCalculateDraftAdvancePayment
      *
-     * Aanmaken proefvoorschot.
+     * Aanmaken proefvoorschot voor bestaande klant.
      *
      */
     public function testSysDraftAdvancePaymentsCalculateDraftAdvancePayment()
@@ -84,7 +104,7 @@ class SysDraftAdvancePaymentsApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysDraftAdvancePaymentsCalculateDraftAdvancePaymentForNonOrganization
      *
-     * Aanmaken proefvoorschot.
+     * Aanmaken proefvoorschot voor een nieuwe klant.
      *
      */
     public function testSysDraftAdvancePaymentsCalculateDraftAdvancePaymentForNonOrganization()

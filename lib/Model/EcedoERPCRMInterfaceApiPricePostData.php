@@ -62,8 +62,12 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         'start_date' => '\DateTime',
         'end_date' => '\DateTime',
         'status' => 'string',
+        'price_unit' => 'string',
         'vat_inclusive' => 'bool',
-        'gos_region' => 'string'
+        'gos_region' => 'string',
+        'range_begin' => 'int',
+        'range_end' => 'int',
+        'price_block_id' => 'string'
     ];
 
     /**
@@ -77,8 +81,12 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         'start_date' => 'date',
         'end_date' => 'date',
         'status' => null,
+        'price_unit' => null,
         'vat_inclusive' => null,
-        'gos_region' => null
+        'gos_region' => null,
+        'range_begin' => 'int32',
+        'range_end' => 'int32',
+        'price_block_id' => 'uuid'
     ];
 
     /**
@@ -113,8 +121,12 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         'start_date' => 'StartDate',
         'end_date' => 'EndDate',
         'status' => 'Status',
+        'price_unit' => 'PriceUnit',
         'vat_inclusive' => 'VatInclusive',
-        'gos_region' => 'GosRegion'
+        'gos_region' => 'GosRegion',
+        'range_begin' => 'RangeBegin',
+        'range_end' => 'RangeEnd',
+        'price_block_id' => 'PriceBlockId'
     ];
 
     /**
@@ -128,8 +140,12 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         'start_date' => 'setStartDate',
         'end_date' => 'setEndDate',
         'status' => 'setStatus',
+        'price_unit' => 'setPriceUnit',
         'vat_inclusive' => 'setVatInclusive',
-        'gos_region' => 'setGosRegion'
+        'gos_region' => 'setGosRegion',
+        'range_begin' => 'setRangeBegin',
+        'range_end' => 'setRangeEnd',
+        'price_block_id' => 'setPriceBlockId'
     ];
 
     /**
@@ -143,8 +159,12 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         'start_date' => 'getStartDate',
         'end_date' => 'getEndDate',
         'status' => 'getStatus',
+        'price_unit' => 'getPriceUnit',
         'vat_inclusive' => 'getVatInclusive',
-        'gos_region' => 'getGosRegion'
+        'gos_region' => 'getGosRegion',
+        'range_begin' => 'getRangeBegin',
+        'range_end' => 'getRangeEnd',
+        'price_block_id' => 'getPriceBlockId'
     ];
 
     /**
@@ -190,6 +210,20 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
 
     const STATUS_FINALIZED = 'Finalized';
     const STATUS_PROVISIONAL = 'Provisional';
+    const PRICE_UNIT_YEAR = 'Year';
+    const PRICE_UNIT_DAY = 'Day';
+    const PRICE_UNIT_KWH = 'KWh';
+    const PRICE_UNIT_M3 = 'M3';
+    const PRICE_UNIT_ONE_OFF = 'OneOff';
+    const PRICE_UNIT_MONTH = 'Month';
+    const PRICE_UNIT_MWH = 'MWh';
+    const PRICE_UNIT_WH = 'Wh';
+    const PRICE_UNIT_INVOICE = 'Invoice';
+    const PRICE_UNIT_PERCENTAGE = 'Percentage';
+    const PRICE_UNIT_SECONDS = 'Seconds';
+    const PRICE_UNIT_CHARGE_SESSION = 'ChargeSession';
+    const PRICE_UNIT_CREDIT = 'Credit';
+    const PRICE_UNIT_HOUR = 'Hour';
     const GOS_REGION_REGION1 = 'Region1';
     const GOS_REGION_REGION2 = 'Region2';
     const GOS_REGION_REGION3 = 'Region3';
@@ -213,6 +247,31 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         return [
             self::STATUS_FINALIZED,
             self::STATUS_PROVISIONAL,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getPriceUnitAllowableValues()
+    {
+        return [
+            self::PRICE_UNIT_YEAR,
+            self::PRICE_UNIT_DAY,
+            self::PRICE_UNIT_KWH,
+            self::PRICE_UNIT_M3,
+            self::PRICE_UNIT_ONE_OFF,
+            self::PRICE_UNIT_MONTH,
+            self::PRICE_UNIT_MWH,
+            self::PRICE_UNIT_WH,
+            self::PRICE_UNIT_INVOICE,
+            self::PRICE_UNIT_PERCENTAGE,
+            self::PRICE_UNIT_SECONDS,
+            self::PRICE_UNIT_CHARGE_SESSION,
+            self::PRICE_UNIT_CREDIT,
+            self::PRICE_UNIT_HOUR,
         ];
     }
     
@@ -258,8 +317,12 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         $this->container['start_date'] = isset($data['start_date']) ? $data['start_date'] : null;
         $this->container['end_date'] = isset($data['end_date']) ? $data['end_date'] : null;
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
+        $this->container['price_unit'] = isset($data['price_unit']) ? $data['price_unit'] : null;
         $this->container['vat_inclusive'] = isset($data['vat_inclusive']) ? $data['vat_inclusive'] : null;
         $this->container['gos_region'] = isset($data['gos_region']) ? $data['gos_region'] : null;
+        $this->container['range_begin'] = isset($data['range_begin']) ? $data['range_begin'] : null;
+        $this->container['range_end'] = isset($data['range_end']) ? $data['range_end'] : null;
+        $this->container['price_block_id'] = isset($data['price_block_id']) ? $data['price_block_id'] : null;
     }
 
     /**
@@ -281,6 +344,14 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
         if (!is_null($this->container['status']) && !in_array($this->container['status'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
                 "invalid value for 'status', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getPriceUnitAllowableValues();
+        if (!is_null($this->container['price_unit']) && !in_array($this->container['price_unit'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'price_unit', must be one of '%s'",
                 implode("', '", $allowedValues)
             );
         }
@@ -438,6 +509,39 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
     }
 
     /**
+     * Gets price_unit
+     *
+     * @return string
+     */
+    public function getPriceUnit()
+    {
+        return $this->container['price_unit'];
+    }
+
+    /**
+     * Sets price_unit
+     *
+     * @param string $price_unit price_unit
+     *
+     * @return $this
+     */
+    public function setPriceUnit($price_unit)
+    {
+        $allowedValues = $this->getPriceUnitAllowableValues();
+        if (!is_null($price_unit) && !in_array($price_unit, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'price_unit', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['price_unit'] = $price_unit;
+
+        return $this;
+    }
+
+    /**
      * Gets vat_inclusive
      *
      * @return bool
@@ -490,6 +594,78 @@ class EcedoERPCRMInterfaceApiPricePostData implements ModelInterface, ArrayAcces
             );
         }
         $this->container['gos_region'] = $gos_region;
+
+        return $this;
+    }
+
+    /**
+     * Gets range_begin
+     *
+     * @return int
+     */
+    public function getRangeBegin()
+    {
+        return $this->container['range_begin'];
+    }
+
+    /**
+     * Sets range_begin
+     *
+     * @param int $range_begin range_begin
+     *
+     * @return $this
+     */
+    public function setRangeBegin($range_begin)
+    {
+        $this->container['range_begin'] = $range_begin;
+
+        return $this;
+    }
+
+    /**
+     * Gets range_end
+     *
+     * @return int
+     */
+    public function getRangeEnd()
+    {
+        return $this->container['range_end'];
+    }
+
+    /**
+     * Sets range_end
+     *
+     * @param int $range_end range_end
+     *
+     * @return $this
+     */
+    public function setRangeEnd($range_end)
+    {
+        $this->container['range_end'] = $range_end;
+
+        return $this;
+    }
+
+    /**
+     * Gets price_block_id
+     *
+     * @return string
+     */
+    public function getPriceBlockId()
+    {
+        return $this->container['price_block_id'];
+    }
+
+    /**
+     * Sets price_block_id
+     *
+     * @param string $price_block_id price_block_id
+     *
+     * @return $this
+     */
+    public function setPriceBlockId($price_block_id)
+    {
+        $this->container['price_block_id'] = $price_block_id;
 
         return $this;
     }

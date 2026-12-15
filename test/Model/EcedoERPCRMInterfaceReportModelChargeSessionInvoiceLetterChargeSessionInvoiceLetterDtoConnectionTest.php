@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvoiceLetterDtoConnectionTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvoiceLetterDtoConnectionTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -133,6 +133,13 @@ class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvo
     }
 
     /**
+     * Test attribute "connection_is_excluded_from_energy_tax"
+     */
+    public function testPropertyConnectionIsExcludedFromEnergyTax()
+    {
+    }
+
+    /**
      * Test attribute "connection_contract_proposition_has_termination_fee"
      */
     public function testPropertyConnectionContractPropositionHasTerminationFee()
@@ -168,9 +175,93 @@ class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvo
     }
 
     /**
+     * Test attribute "connection_vat"
+     */
+    public function testPropertyConnectionVat()
+    {
+    }
+
+    /**
      * Test attribute "connection_grid_operator"
      */
     public function testPropertyConnectionGridOperator()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_phone_number"
+     */
+    public function testPropertyConnectionGridOperatorPhoneNumber()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_email_address"
+     */
+    public function testPropertyConnectionGridOperatorEmailAddress()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_website"
+     */
+    public function testPropertyConnectionGridOperatorWebsite()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_ean"
+     */
+    public function testPropertyConnectionGridOperatorEan()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_street"
+     */
+    public function testPropertyConnectionGridOperatorAddressStreet()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_number"
+     */
+    public function testPropertyConnectionGridOperatorAddressNumber()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_addition"
+     */
+    public function testPropertyConnectionGridOperatorAddressAddition()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_zip_code"
+     */
+    public function testPropertyConnectionGridOperatorAddressZipCode()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_city"
+     */
+    public function testPropertyConnectionGridOperatorAddressCity()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_address_country"
+     */
+    public function testPropertyConnectionGridOperatorAddressCountry()
+    {
+    }
+
+    /**
+     * Test attribute "connection_grid_operator_tariff_page_website"
+     */
+    public function testPropertyConnectionGridOperatorTariffPageWebsite()
     {
     }
 
@@ -315,6 +406,13 @@ class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvo
     }
 
     /**
+     * Test attribute "connection_contract_end_date_on_loss"
+     */
+    public function testPropertyConnectionContractEndDateOnLoss()
+    {
+    }
+
+    /**
      * Test attribute "connection_contract_proposition_description"
      */
     public function testPropertyConnectionContractPropositionDescription()
@@ -353,6 +451,41 @@ class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvo
      * Test attribute "connection_contract_proposition_is_market_price_proposition"
      */
     public function testPropertyConnectionContractPropositionIsMarketPriceProposition()
+    {
+    }
+
+    /**
+     * Test attribute "connection_contract_proposition_is_price_block_proposition"
+     */
+    public function testPropertyConnectionContractPropositionIsPriceBlockProposition()
+    {
+    }
+
+    /**
+     * Test attribute "connection_contract_proposition_price_block_group_price_block_group_id"
+     */
+    public function testPropertyConnectionContractPropositionPriceBlockGroupPriceBlockGroupId()
+    {
+    }
+
+    /**
+     * Test attribute "connection_contract_proposition_price_block_group_price_block_group_description"
+     */
+    public function testPropertyConnectionContractPropositionPriceBlockGroupPriceBlockGroupDescription()
+    {
+    }
+
+    /**
+     * Test attribute "connection_contract_proposition_market_price_source"
+     */
+    public function testPropertyConnectionContractPropositionMarketPriceSource()
+    {
+    }
+
+    /**
+     * Test attribute "connection_contract_proposition_market_price_source_localized"
+     */
+    public function testPropertyConnectionContractPropositionMarketPriceSourceLocalized()
     {
     }
 
@@ -406,6 +539,13 @@ class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvo
     }
 
     /**
+     * Test attribute "connection_cluster_description"
+     */
+    public function testPropertyConnectionClusterDescription()
+    {
+    }
+
+    /**
      * Test attribute "connection_cluster_comment"
      */
     public function testPropertyConnectionClusterComment()
@@ -416,6 +556,13 @@ class EcedoERPCRMInterfaceReportModelChargeSessionInvoiceLetterChargeSessionInvo
      * Test attribute "connection_fiscal_grid_operator"
      */
     public function testPropertyConnectionFiscalGridOperator()
+    {
+    }
+
+    /**
+     * Test attribute "connection_fiscal_grid_operator_vat_number"
+     */
+    public function testPropertyConnectionFiscalGridOperatorVatNumber()
     {
     }
 

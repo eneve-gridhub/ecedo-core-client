@@ -57,6 +57,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
       * @var string[]
       */
     protected static $swaggerTypes = [
+        'connection_average_fixed_production_fee_per_kwh' => 'double',
         'connection_bill_as_single' => 'bool',
         'connection_contract_sales_reference' => 'string',
         'connection_is_residential' => 'bool',
@@ -65,12 +66,25 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_capacity_physic' => 'string',
         'connection_contract_power_type' => 'string',
         'connection_is_charging_station' => 'bool',
+        'connection_is_excluded_from_energy_tax' => 'bool',
         'connection_contract_proposition_has_termination_fee' => 'bool',
         'connection_id' => 'string',
         'organization_id' => 'string',
         'connection_type' => 'string',
         'connection_ean' => 'string',
+        'connection_vat' => 'string',
         'connection_grid_operator' => 'string',
+        'connection_grid_operator_phone_number' => 'string',
+        'connection_grid_operator_email_address' => 'string',
+        'connection_grid_operator_website' => 'string',
+        'connection_grid_operator_ean' => 'string',
+        'connection_grid_operator_address_street' => 'string',
+        'connection_grid_operator_address_number' => 'string',
+        'connection_grid_operator_address_addition' => 'string',
+        'connection_grid_operator_address_zip_code' => 'string',
+        'connection_grid_operator_address_city' => 'string',
+        'connection_grid_operator_address_country' => 'string',
+        'connection_grid_operator_tariff_page_website' => 'string',
         'connection_region' => 'string',
         'connection_switch_type' => 'string',
         'connection_description' => 'string',
@@ -91,12 +105,18 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_contract_agreement_date' => '\DateTime',
         'connection_contract_start_date' => '\DateTime',
         'connection_contract_end_date' => '\DateTime',
+        'connection_contract_end_date_on_loss' => '\DateTime',
         'connection_contract_proposition_description' => 'string',
         'connection_contract_proposition_duration' => 'string',
         'connection_contract_proposition_reference' => 'string',
         'connection_contract_proposition_is_model_contract' => 'bool',
         'connection_contract_proposition_pricing_type' => 'string',
         'connection_contract_proposition_is_market_price_proposition' => 'bool',
+        'connection_contract_proposition_is_price_block_proposition' => 'bool',
+        'connection_contract_proposition_price_block_group_price_block_group_id' => 'string',
+        'connection_contract_proposition_price_block_group_price_block_group_description' => 'string',
+        'connection_contract_proposition_market_price_source' => 'string',
+        'connection_contract_proposition_market_price_source_localized' => 'string',
         'connection_meelift_contract_proposition_description' => 'string',
         'connection_switch_period_start_date' => '\DateTime',
         'connection_switch_period_end_date' => '\DateTime',
@@ -104,8 +124,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_meter_number' => 'string',
         'connection_cluster_id' => 'string',
         'connection_cluster_reference' => 'string',
+        'connection_cluster_description' => 'string',
         'connection_cluster_comment' => 'string',
         'connection_fiscal_grid_operator' => 'string',
+        'connection_fiscal_grid_operator_vat_number' => 'string',
         'connection_treat_as_consumer' => 'bool',
         'connection_meter_administrative_status' => 'string',
         'connection_contract_duration_months' => 'int',
@@ -125,6 +147,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
       * @var string[]
       */
     protected static $swaggerFormats = [
+        'connection_average_fixed_production_fee_per_kwh' => 'double',
         'connection_bill_as_single' => null,
         'connection_contract_sales_reference' => null,
         'connection_is_residential' => null,
@@ -133,12 +156,25 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_capacity_physic' => null,
         'connection_contract_power_type' => null,
         'connection_is_charging_station' => null,
+        'connection_is_excluded_from_energy_tax' => null,
         'connection_contract_proposition_has_termination_fee' => null,
         'connection_id' => null,
         'organization_id' => null,
         'connection_type' => null,
         'connection_ean' => null,
+        'connection_vat' => null,
         'connection_grid_operator' => null,
+        'connection_grid_operator_phone_number' => null,
+        'connection_grid_operator_email_address' => null,
+        'connection_grid_operator_website' => null,
+        'connection_grid_operator_ean' => null,
+        'connection_grid_operator_address_street' => null,
+        'connection_grid_operator_address_number' => null,
+        'connection_grid_operator_address_addition' => null,
+        'connection_grid_operator_address_zip_code' => null,
+        'connection_grid_operator_address_city' => null,
+        'connection_grid_operator_address_country' => null,
+        'connection_grid_operator_tariff_page_website' => null,
         'connection_region' => null,
         'connection_switch_type' => null,
         'connection_description' => null,
@@ -159,12 +195,18 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_contract_agreement_date' => 'date',
         'connection_contract_start_date' => 'date',
         'connection_contract_end_date' => 'date',
+        'connection_contract_end_date_on_loss' => 'date',
         'connection_contract_proposition_description' => null,
         'connection_contract_proposition_duration' => null,
         'connection_contract_proposition_reference' => null,
         'connection_contract_proposition_is_model_contract' => null,
         'connection_contract_proposition_pricing_type' => null,
         'connection_contract_proposition_is_market_price_proposition' => null,
+        'connection_contract_proposition_is_price_block_proposition' => null,
+        'connection_contract_proposition_price_block_group_price_block_group_id' => 'uuid',
+        'connection_contract_proposition_price_block_group_price_block_group_description' => null,
+        'connection_contract_proposition_market_price_source' => null,
+        'connection_contract_proposition_market_price_source_localized' => null,
         'connection_meelift_contract_proposition_description' => null,
         'connection_switch_period_start_date' => 'date',
         'connection_switch_period_end_date' => 'date',
@@ -172,8 +214,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_meter_number' => null,
         'connection_cluster_id' => 'uuid',
         'connection_cluster_reference' => null,
+        'connection_cluster_description' => null,
         'connection_cluster_comment' => null,
         'connection_fiscal_grid_operator' => null,
+        'connection_fiscal_grid_operator_vat_number' => null,
         'connection_treat_as_consumer' => null,
         'connection_meter_administrative_status' => null,
         'connection_contract_duration_months' => 'int32',
@@ -214,6 +258,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
      * @var string[]
      */
     protected static $attributeMap = [
+        'connection_average_fixed_production_fee_per_kwh' => 'Connection_AverageFixedProductionFeePerKWh',
         'connection_bill_as_single' => 'Connection_BillAsSingle',
         'connection_contract_sales_reference' => 'Connection_Contract_SalesReference',
         'connection_is_residential' => 'Connection_IsResidential',
@@ -222,12 +267,25 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_capacity_physic' => 'Connection_CapacityPhysic',
         'connection_contract_power_type' => 'Connection_Contract_PowerType',
         'connection_is_charging_station' => 'Connection_IsChargingStation',
+        'connection_is_excluded_from_energy_tax' => 'Connection_IsExcludedFromEnergyTax',
         'connection_contract_proposition_has_termination_fee' => 'Connection_Contract_Proposition_HasTerminationFee',
         'connection_id' => 'Connection_Id',
         'organization_id' => 'Organization_Id',
         'connection_type' => 'Connection_Type',
         'connection_ean' => 'Connection_EAN',
+        'connection_vat' => 'Connection_VAT',
         'connection_grid_operator' => 'Connection_GridOperator',
+        'connection_grid_operator_phone_number' => 'Connection_GridOperator_PhoneNumber',
+        'connection_grid_operator_email_address' => 'Connection_GridOperator_EmailAddress',
+        'connection_grid_operator_website' => 'Connection_GridOperator_Website',
+        'connection_grid_operator_ean' => 'Connection_GridOperator_EAN',
+        'connection_grid_operator_address_street' => 'Connection_GridOperator_Address_Street',
+        'connection_grid_operator_address_number' => 'Connection_GridOperator_Address_Number',
+        'connection_grid_operator_address_addition' => 'Connection_GridOperator_Address_Addition',
+        'connection_grid_operator_address_zip_code' => 'Connection_GridOperator_Address_ZipCode',
+        'connection_grid_operator_address_city' => 'Connection_GridOperator_Address_City',
+        'connection_grid_operator_address_country' => 'Connection_GridOperator_Address_Country',
+        'connection_grid_operator_tariff_page_website' => 'Connection_GridOperator_TariffPageWebsite',
         'connection_region' => 'Connection_Region',
         'connection_switch_type' => 'Connection_SwitchType',
         'connection_description' => 'Connection_Description',
@@ -248,12 +306,18 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_contract_agreement_date' => 'Connection_Contract_AgreementDate',
         'connection_contract_start_date' => 'Connection_Contract_StartDate',
         'connection_contract_end_date' => 'Connection_Contract_EndDate',
+        'connection_contract_end_date_on_loss' => 'Connection_Contract_EndDateOnLoss',
         'connection_contract_proposition_description' => 'Connection_Contract_Proposition_Description',
         'connection_contract_proposition_duration' => 'Connection_Contract_Proposition_Duration',
         'connection_contract_proposition_reference' => 'Connection_Contract_Proposition_Reference',
         'connection_contract_proposition_is_model_contract' => 'Connection_Contract_Proposition_IsModelContract',
         'connection_contract_proposition_pricing_type' => 'Connection_Contract_Proposition_PricingType',
         'connection_contract_proposition_is_market_price_proposition' => 'Connection_Contract_Proposition_IsMarketPriceProposition',
+        'connection_contract_proposition_is_price_block_proposition' => 'Connection_Contract_Proposition_IsPriceBlockProposition',
+        'connection_contract_proposition_price_block_group_price_block_group_id' => 'Connection_Contract_Proposition_PriceBlockGroup_PriceBlockGroupId',
+        'connection_contract_proposition_price_block_group_price_block_group_description' => 'Connection_Contract_Proposition_PriceBlockGroup_PriceBlockGroupDescription',
+        'connection_contract_proposition_market_price_source' => 'Connection_Contract_Proposition_MarketPriceSource',
+        'connection_contract_proposition_market_price_source_localized' => 'Connection_Contract_Proposition_MarketPriceSourceLocalized',
         'connection_meelift_contract_proposition_description' => 'Connection_MeeliftContract_Proposition_Description',
         'connection_switch_period_start_date' => 'Connection_SwitchPeriod_StartDate',
         'connection_switch_period_end_date' => 'Connection_SwitchPeriod_EndDate',
@@ -261,8 +325,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_meter_number' => 'Connection_Meter_Number',
         'connection_cluster_id' => 'Connection_Cluster_Id',
         'connection_cluster_reference' => 'Connection_Cluster_Reference',
+        'connection_cluster_description' => 'Connection_Cluster_Description',
         'connection_cluster_comment' => 'Connection_Cluster_Comment',
         'connection_fiscal_grid_operator' => 'Connection_FiscalGridOperator',
+        'connection_fiscal_grid_operator_vat_number' => 'Connection_FiscalGridOperator_VatNumber',
         'connection_treat_as_consumer' => 'Connection_TreatAsConsumer',
         'connection_meter_administrative_status' => 'Connection_Meter_AdministrativeStatus',
         'connection_contract_duration_months' => 'Connection_Contract_Duration_Months',
@@ -282,6 +348,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
      * @var string[]
      */
     protected static $setters = [
+        'connection_average_fixed_production_fee_per_kwh' => 'setConnectionAverageFixedProductionFeePerKwh',
         'connection_bill_as_single' => 'setConnectionBillAsSingle',
         'connection_contract_sales_reference' => 'setConnectionContractSalesReference',
         'connection_is_residential' => 'setConnectionIsResidential',
@@ -290,12 +357,25 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_capacity_physic' => 'setConnectionCapacityPhysic',
         'connection_contract_power_type' => 'setConnectionContractPowerType',
         'connection_is_charging_station' => 'setConnectionIsChargingStation',
+        'connection_is_excluded_from_energy_tax' => 'setConnectionIsExcludedFromEnergyTax',
         'connection_contract_proposition_has_termination_fee' => 'setConnectionContractPropositionHasTerminationFee',
         'connection_id' => 'setConnectionId',
         'organization_id' => 'setOrganizationId',
         'connection_type' => 'setConnectionType',
         'connection_ean' => 'setConnectionEan',
+        'connection_vat' => 'setConnectionVat',
         'connection_grid_operator' => 'setConnectionGridOperator',
+        'connection_grid_operator_phone_number' => 'setConnectionGridOperatorPhoneNumber',
+        'connection_grid_operator_email_address' => 'setConnectionGridOperatorEmailAddress',
+        'connection_grid_operator_website' => 'setConnectionGridOperatorWebsite',
+        'connection_grid_operator_ean' => 'setConnectionGridOperatorEan',
+        'connection_grid_operator_address_street' => 'setConnectionGridOperatorAddressStreet',
+        'connection_grid_operator_address_number' => 'setConnectionGridOperatorAddressNumber',
+        'connection_grid_operator_address_addition' => 'setConnectionGridOperatorAddressAddition',
+        'connection_grid_operator_address_zip_code' => 'setConnectionGridOperatorAddressZipCode',
+        'connection_grid_operator_address_city' => 'setConnectionGridOperatorAddressCity',
+        'connection_grid_operator_address_country' => 'setConnectionGridOperatorAddressCountry',
+        'connection_grid_operator_tariff_page_website' => 'setConnectionGridOperatorTariffPageWebsite',
         'connection_region' => 'setConnectionRegion',
         'connection_switch_type' => 'setConnectionSwitchType',
         'connection_description' => 'setConnectionDescription',
@@ -316,12 +396,18 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_contract_agreement_date' => 'setConnectionContractAgreementDate',
         'connection_contract_start_date' => 'setConnectionContractStartDate',
         'connection_contract_end_date' => 'setConnectionContractEndDate',
+        'connection_contract_end_date_on_loss' => 'setConnectionContractEndDateOnLoss',
         'connection_contract_proposition_description' => 'setConnectionContractPropositionDescription',
         'connection_contract_proposition_duration' => 'setConnectionContractPropositionDuration',
         'connection_contract_proposition_reference' => 'setConnectionContractPropositionReference',
         'connection_contract_proposition_is_model_contract' => 'setConnectionContractPropositionIsModelContract',
         'connection_contract_proposition_pricing_type' => 'setConnectionContractPropositionPricingType',
         'connection_contract_proposition_is_market_price_proposition' => 'setConnectionContractPropositionIsMarketPriceProposition',
+        'connection_contract_proposition_is_price_block_proposition' => 'setConnectionContractPropositionIsPriceBlockProposition',
+        'connection_contract_proposition_price_block_group_price_block_group_id' => 'setConnectionContractPropositionPriceBlockGroupPriceBlockGroupId',
+        'connection_contract_proposition_price_block_group_price_block_group_description' => 'setConnectionContractPropositionPriceBlockGroupPriceBlockGroupDescription',
+        'connection_contract_proposition_market_price_source' => 'setConnectionContractPropositionMarketPriceSource',
+        'connection_contract_proposition_market_price_source_localized' => 'setConnectionContractPropositionMarketPriceSourceLocalized',
         'connection_meelift_contract_proposition_description' => 'setConnectionMeeliftContractPropositionDescription',
         'connection_switch_period_start_date' => 'setConnectionSwitchPeriodStartDate',
         'connection_switch_period_end_date' => 'setConnectionSwitchPeriodEndDate',
@@ -329,8 +415,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_meter_number' => 'setConnectionMeterNumber',
         'connection_cluster_id' => 'setConnectionClusterId',
         'connection_cluster_reference' => 'setConnectionClusterReference',
+        'connection_cluster_description' => 'setConnectionClusterDescription',
         'connection_cluster_comment' => 'setConnectionClusterComment',
         'connection_fiscal_grid_operator' => 'setConnectionFiscalGridOperator',
+        'connection_fiscal_grid_operator_vat_number' => 'setConnectionFiscalGridOperatorVatNumber',
         'connection_treat_as_consumer' => 'setConnectionTreatAsConsumer',
         'connection_meter_administrative_status' => 'setConnectionMeterAdministrativeStatus',
         'connection_contract_duration_months' => 'setConnectionContractDurationMonths',
@@ -350,6 +438,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
      * @var string[]
      */
     protected static $getters = [
+        'connection_average_fixed_production_fee_per_kwh' => 'getConnectionAverageFixedProductionFeePerKwh',
         'connection_bill_as_single' => 'getConnectionBillAsSingle',
         'connection_contract_sales_reference' => 'getConnectionContractSalesReference',
         'connection_is_residential' => 'getConnectionIsResidential',
@@ -358,12 +447,25 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_capacity_physic' => 'getConnectionCapacityPhysic',
         'connection_contract_power_type' => 'getConnectionContractPowerType',
         'connection_is_charging_station' => 'getConnectionIsChargingStation',
+        'connection_is_excluded_from_energy_tax' => 'getConnectionIsExcludedFromEnergyTax',
         'connection_contract_proposition_has_termination_fee' => 'getConnectionContractPropositionHasTerminationFee',
         'connection_id' => 'getConnectionId',
         'organization_id' => 'getOrganizationId',
         'connection_type' => 'getConnectionType',
         'connection_ean' => 'getConnectionEan',
+        'connection_vat' => 'getConnectionVat',
         'connection_grid_operator' => 'getConnectionGridOperator',
+        'connection_grid_operator_phone_number' => 'getConnectionGridOperatorPhoneNumber',
+        'connection_grid_operator_email_address' => 'getConnectionGridOperatorEmailAddress',
+        'connection_grid_operator_website' => 'getConnectionGridOperatorWebsite',
+        'connection_grid_operator_ean' => 'getConnectionGridOperatorEan',
+        'connection_grid_operator_address_street' => 'getConnectionGridOperatorAddressStreet',
+        'connection_grid_operator_address_number' => 'getConnectionGridOperatorAddressNumber',
+        'connection_grid_operator_address_addition' => 'getConnectionGridOperatorAddressAddition',
+        'connection_grid_operator_address_zip_code' => 'getConnectionGridOperatorAddressZipCode',
+        'connection_grid_operator_address_city' => 'getConnectionGridOperatorAddressCity',
+        'connection_grid_operator_address_country' => 'getConnectionGridOperatorAddressCountry',
+        'connection_grid_operator_tariff_page_website' => 'getConnectionGridOperatorTariffPageWebsite',
         'connection_region' => 'getConnectionRegion',
         'connection_switch_type' => 'getConnectionSwitchType',
         'connection_description' => 'getConnectionDescription',
@@ -384,12 +486,18 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_contract_agreement_date' => 'getConnectionContractAgreementDate',
         'connection_contract_start_date' => 'getConnectionContractStartDate',
         'connection_contract_end_date' => 'getConnectionContractEndDate',
+        'connection_contract_end_date_on_loss' => 'getConnectionContractEndDateOnLoss',
         'connection_contract_proposition_description' => 'getConnectionContractPropositionDescription',
         'connection_contract_proposition_duration' => 'getConnectionContractPropositionDuration',
         'connection_contract_proposition_reference' => 'getConnectionContractPropositionReference',
         'connection_contract_proposition_is_model_contract' => 'getConnectionContractPropositionIsModelContract',
         'connection_contract_proposition_pricing_type' => 'getConnectionContractPropositionPricingType',
         'connection_contract_proposition_is_market_price_proposition' => 'getConnectionContractPropositionIsMarketPriceProposition',
+        'connection_contract_proposition_is_price_block_proposition' => 'getConnectionContractPropositionIsPriceBlockProposition',
+        'connection_contract_proposition_price_block_group_price_block_group_id' => 'getConnectionContractPropositionPriceBlockGroupPriceBlockGroupId',
+        'connection_contract_proposition_price_block_group_price_block_group_description' => 'getConnectionContractPropositionPriceBlockGroupPriceBlockGroupDescription',
+        'connection_contract_proposition_market_price_source' => 'getConnectionContractPropositionMarketPriceSource',
+        'connection_contract_proposition_market_price_source_localized' => 'getConnectionContractPropositionMarketPriceSourceLocalized',
         'connection_meelift_contract_proposition_description' => 'getConnectionMeeliftContractPropositionDescription',
         'connection_switch_period_start_date' => 'getConnectionSwitchPeriodStartDate',
         'connection_switch_period_end_date' => 'getConnectionSwitchPeriodEndDate',
@@ -397,8 +505,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         'connection_meter_number' => 'getConnectionMeterNumber',
         'connection_cluster_id' => 'getConnectionClusterId',
         'connection_cluster_reference' => 'getConnectionClusterReference',
+        'connection_cluster_description' => 'getConnectionClusterDescription',
         'connection_cluster_comment' => 'getConnectionClusterComment',
         'connection_fiscal_grid_operator' => 'getConnectionFiscalGridOperator',
+        'connection_fiscal_grid_operator_vat_number' => 'getConnectionFiscalGridOperatorVatNumber',
         'connection_treat_as_consumer' => 'getConnectionTreatAsConsumer',
         'connection_meter_administrative_status' => 'getConnectionMeterAdministrativeStatus',
         'connection_contract_duration_months' => 'getConnectionContractDurationMonths',
@@ -472,6 +582,7 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
      */
     public function __construct(array $data = null)
     {
+        $this->container['connection_average_fixed_production_fee_per_kwh'] = isset($data['connection_average_fixed_production_fee_per_kwh']) ? $data['connection_average_fixed_production_fee_per_kwh'] : null;
         $this->container['connection_bill_as_single'] = isset($data['connection_bill_as_single']) ? $data['connection_bill_as_single'] : null;
         $this->container['connection_contract_sales_reference'] = isset($data['connection_contract_sales_reference']) ? $data['connection_contract_sales_reference'] : null;
         $this->container['connection_is_residential'] = isset($data['connection_is_residential']) ? $data['connection_is_residential'] : null;
@@ -480,12 +591,25 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['connection_capacity_physic'] = isset($data['connection_capacity_physic']) ? $data['connection_capacity_physic'] : null;
         $this->container['connection_contract_power_type'] = isset($data['connection_contract_power_type']) ? $data['connection_contract_power_type'] : null;
         $this->container['connection_is_charging_station'] = isset($data['connection_is_charging_station']) ? $data['connection_is_charging_station'] : null;
+        $this->container['connection_is_excluded_from_energy_tax'] = isset($data['connection_is_excluded_from_energy_tax']) ? $data['connection_is_excluded_from_energy_tax'] : null;
         $this->container['connection_contract_proposition_has_termination_fee'] = isset($data['connection_contract_proposition_has_termination_fee']) ? $data['connection_contract_proposition_has_termination_fee'] : null;
         $this->container['connection_id'] = isset($data['connection_id']) ? $data['connection_id'] : null;
         $this->container['organization_id'] = isset($data['organization_id']) ? $data['organization_id'] : null;
         $this->container['connection_type'] = isset($data['connection_type']) ? $data['connection_type'] : null;
         $this->container['connection_ean'] = isset($data['connection_ean']) ? $data['connection_ean'] : null;
+        $this->container['connection_vat'] = isset($data['connection_vat']) ? $data['connection_vat'] : null;
         $this->container['connection_grid_operator'] = isset($data['connection_grid_operator']) ? $data['connection_grid_operator'] : null;
+        $this->container['connection_grid_operator_phone_number'] = isset($data['connection_grid_operator_phone_number']) ? $data['connection_grid_operator_phone_number'] : null;
+        $this->container['connection_grid_operator_email_address'] = isset($data['connection_grid_operator_email_address']) ? $data['connection_grid_operator_email_address'] : null;
+        $this->container['connection_grid_operator_website'] = isset($data['connection_grid_operator_website']) ? $data['connection_grid_operator_website'] : null;
+        $this->container['connection_grid_operator_ean'] = isset($data['connection_grid_operator_ean']) ? $data['connection_grid_operator_ean'] : null;
+        $this->container['connection_grid_operator_address_street'] = isset($data['connection_grid_operator_address_street']) ? $data['connection_grid_operator_address_street'] : null;
+        $this->container['connection_grid_operator_address_number'] = isset($data['connection_grid_operator_address_number']) ? $data['connection_grid_operator_address_number'] : null;
+        $this->container['connection_grid_operator_address_addition'] = isset($data['connection_grid_operator_address_addition']) ? $data['connection_grid_operator_address_addition'] : null;
+        $this->container['connection_grid_operator_address_zip_code'] = isset($data['connection_grid_operator_address_zip_code']) ? $data['connection_grid_operator_address_zip_code'] : null;
+        $this->container['connection_grid_operator_address_city'] = isset($data['connection_grid_operator_address_city']) ? $data['connection_grid_operator_address_city'] : null;
+        $this->container['connection_grid_operator_address_country'] = isset($data['connection_grid_operator_address_country']) ? $data['connection_grid_operator_address_country'] : null;
+        $this->container['connection_grid_operator_tariff_page_website'] = isset($data['connection_grid_operator_tariff_page_website']) ? $data['connection_grid_operator_tariff_page_website'] : null;
         $this->container['connection_region'] = isset($data['connection_region']) ? $data['connection_region'] : null;
         $this->container['connection_switch_type'] = isset($data['connection_switch_type']) ? $data['connection_switch_type'] : null;
         $this->container['connection_description'] = isset($data['connection_description']) ? $data['connection_description'] : null;
@@ -506,12 +630,18 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['connection_contract_agreement_date'] = isset($data['connection_contract_agreement_date']) ? $data['connection_contract_agreement_date'] : null;
         $this->container['connection_contract_start_date'] = isset($data['connection_contract_start_date']) ? $data['connection_contract_start_date'] : null;
         $this->container['connection_contract_end_date'] = isset($data['connection_contract_end_date']) ? $data['connection_contract_end_date'] : null;
+        $this->container['connection_contract_end_date_on_loss'] = isset($data['connection_contract_end_date_on_loss']) ? $data['connection_contract_end_date_on_loss'] : null;
         $this->container['connection_contract_proposition_description'] = isset($data['connection_contract_proposition_description']) ? $data['connection_contract_proposition_description'] : null;
         $this->container['connection_contract_proposition_duration'] = isset($data['connection_contract_proposition_duration']) ? $data['connection_contract_proposition_duration'] : null;
         $this->container['connection_contract_proposition_reference'] = isset($data['connection_contract_proposition_reference']) ? $data['connection_contract_proposition_reference'] : null;
         $this->container['connection_contract_proposition_is_model_contract'] = isset($data['connection_contract_proposition_is_model_contract']) ? $data['connection_contract_proposition_is_model_contract'] : null;
         $this->container['connection_contract_proposition_pricing_type'] = isset($data['connection_contract_proposition_pricing_type']) ? $data['connection_contract_proposition_pricing_type'] : null;
         $this->container['connection_contract_proposition_is_market_price_proposition'] = isset($data['connection_contract_proposition_is_market_price_proposition']) ? $data['connection_contract_proposition_is_market_price_proposition'] : null;
+        $this->container['connection_contract_proposition_is_price_block_proposition'] = isset($data['connection_contract_proposition_is_price_block_proposition']) ? $data['connection_contract_proposition_is_price_block_proposition'] : null;
+        $this->container['connection_contract_proposition_price_block_group_price_block_group_id'] = isset($data['connection_contract_proposition_price_block_group_price_block_group_id']) ? $data['connection_contract_proposition_price_block_group_price_block_group_id'] : null;
+        $this->container['connection_contract_proposition_price_block_group_price_block_group_description'] = isset($data['connection_contract_proposition_price_block_group_price_block_group_description']) ? $data['connection_contract_proposition_price_block_group_price_block_group_description'] : null;
+        $this->container['connection_contract_proposition_market_price_source'] = isset($data['connection_contract_proposition_market_price_source']) ? $data['connection_contract_proposition_market_price_source'] : null;
+        $this->container['connection_contract_proposition_market_price_source_localized'] = isset($data['connection_contract_proposition_market_price_source_localized']) ? $data['connection_contract_proposition_market_price_source_localized'] : null;
         $this->container['connection_meelift_contract_proposition_description'] = isset($data['connection_meelift_contract_proposition_description']) ? $data['connection_meelift_contract_proposition_description'] : null;
         $this->container['connection_switch_period_start_date'] = isset($data['connection_switch_period_start_date']) ? $data['connection_switch_period_start_date'] : null;
         $this->container['connection_switch_period_end_date'] = isset($data['connection_switch_period_end_date']) ? $data['connection_switch_period_end_date'] : null;
@@ -519,8 +649,10 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         $this->container['connection_meter_number'] = isset($data['connection_meter_number']) ? $data['connection_meter_number'] : null;
         $this->container['connection_cluster_id'] = isset($data['connection_cluster_id']) ? $data['connection_cluster_id'] : null;
         $this->container['connection_cluster_reference'] = isset($data['connection_cluster_reference']) ? $data['connection_cluster_reference'] : null;
+        $this->container['connection_cluster_description'] = isset($data['connection_cluster_description']) ? $data['connection_cluster_description'] : null;
         $this->container['connection_cluster_comment'] = isset($data['connection_cluster_comment']) ? $data['connection_cluster_comment'] : null;
         $this->container['connection_fiscal_grid_operator'] = isset($data['connection_fiscal_grid_operator']) ? $data['connection_fiscal_grid_operator'] : null;
+        $this->container['connection_fiscal_grid_operator_vat_number'] = isset($data['connection_fiscal_grid_operator_vat_number']) ? $data['connection_fiscal_grid_operator_vat_number'] : null;
         $this->container['connection_treat_as_consumer'] = isset($data['connection_treat_as_consumer']) ? $data['connection_treat_as_consumer'] : null;
         $this->container['connection_meter_administrative_status'] = isset($data['connection_meter_administrative_status']) ? $data['connection_meter_administrative_status'] : null;
         $this->container['connection_contract_duration_months'] = isset($data['connection_contract_duration_months']) ? $data['connection_contract_duration_months'] : null;
@@ -557,6 +689,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
         return count($this->listInvalidProperties()) === 0;
     }
 
+
+    /**
+     * Gets connection_average_fixed_production_fee_per_kwh
+     *
+     * @return double
+     */
+    public function getConnectionAverageFixedProductionFeePerKwh()
+    {
+        return $this->container['connection_average_fixed_production_fee_per_kwh'];
+    }
+
+    /**
+     * Sets connection_average_fixed_production_fee_per_kwh
+     *
+     * @param double $connection_average_fixed_production_fee_per_kwh connection_average_fixed_production_fee_per_kwh
+     *
+     * @return $this
+     */
+    public function setConnectionAverageFixedProductionFeePerKwh($connection_average_fixed_production_fee_per_kwh)
+    {
+        $this->container['connection_average_fixed_production_fee_per_kwh'] = $connection_average_fixed_production_fee_per_kwh;
+
+        return $this;
+    }
 
     /**
      * Gets connection_bill_as_single
@@ -751,6 +907,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     }
 
     /**
+     * Gets connection_is_excluded_from_energy_tax
+     *
+     * @return bool
+     */
+    public function getConnectionIsExcludedFromEnergyTax()
+    {
+        return $this->container['connection_is_excluded_from_energy_tax'];
+    }
+
+    /**
+     * Sets connection_is_excluded_from_energy_tax
+     *
+     * @param bool $connection_is_excluded_from_energy_tax connection_is_excluded_from_energy_tax
+     *
+     * @return $this
+     */
+    public function setConnectionIsExcludedFromEnergyTax($connection_is_excluded_from_energy_tax)
+    {
+        $this->container['connection_is_excluded_from_energy_tax'] = $connection_is_excluded_from_energy_tax;
+
+        return $this;
+    }
+
+    /**
      * Gets connection_contract_proposition_has_termination_fee
      *
      * @return bool
@@ -871,6 +1051,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     }
 
     /**
+     * Gets connection_vat
+     *
+     * @return string
+     */
+    public function getConnectionVat()
+    {
+        return $this->container['connection_vat'];
+    }
+
+    /**
+     * Sets connection_vat
+     *
+     * @param string $connection_vat connection_vat
+     *
+     * @return $this
+     */
+    public function setConnectionVat($connection_vat)
+    {
+        $this->container['connection_vat'] = $connection_vat;
+
+        return $this;
+    }
+
+    /**
      * Gets connection_grid_operator
      *
      * @return string
@@ -890,6 +1094,270 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     public function setConnectionGridOperator($connection_grid_operator)
     {
         $this->container['connection_grid_operator'] = $connection_grid_operator;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_phone_number
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorPhoneNumber()
+    {
+        return $this->container['connection_grid_operator_phone_number'];
+    }
+
+    /**
+     * Sets connection_grid_operator_phone_number
+     *
+     * @param string $connection_grid_operator_phone_number connection_grid_operator_phone_number
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorPhoneNumber($connection_grid_operator_phone_number)
+    {
+        $this->container['connection_grid_operator_phone_number'] = $connection_grid_operator_phone_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_email_address
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorEmailAddress()
+    {
+        return $this->container['connection_grid_operator_email_address'];
+    }
+
+    /**
+     * Sets connection_grid_operator_email_address
+     *
+     * @param string $connection_grid_operator_email_address connection_grid_operator_email_address
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorEmailAddress($connection_grid_operator_email_address)
+    {
+        $this->container['connection_grid_operator_email_address'] = $connection_grid_operator_email_address;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_website
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorWebsite()
+    {
+        return $this->container['connection_grid_operator_website'];
+    }
+
+    /**
+     * Sets connection_grid_operator_website
+     *
+     * @param string $connection_grid_operator_website connection_grid_operator_website
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorWebsite($connection_grid_operator_website)
+    {
+        $this->container['connection_grid_operator_website'] = $connection_grid_operator_website;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_ean
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorEan()
+    {
+        return $this->container['connection_grid_operator_ean'];
+    }
+
+    /**
+     * Sets connection_grid_operator_ean
+     *
+     * @param string $connection_grid_operator_ean connection_grid_operator_ean
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorEan($connection_grid_operator_ean)
+    {
+        $this->container['connection_grid_operator_ean'] = $connection_grid_operator_ean;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_address_street
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorAddressStreet()
+    {
+        return $this->container['connection_grid_operator_address_street'];
+    }
+
+    /**
+     * Sets connection_grid_operator_address_street
+     *
+     * @param string $connection_grid_operator_address_street connection_grid_operator_address_street
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorAddressStreet($connection_grid_operator_address_street)
+    {
+        $this->container['connection_grid_operator_address_street'] = $connection_grid_operator_address_street;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_address_number
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorAddressNumber()
+    {
+        return $this->container['connection_grid_operator_address_number'];
+    }
+
+    /**
+     * Sets connection_grid_operator_address_number
+     *
+     * @param string $connection_grid_operator_address_number connection_grid_operator_address_number
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorAddressNumber($connection_grid_operator_address_number)
+    {
+        $this->container['connection_grid_operator_address_number'] = $connection_grid_operator_address_number;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_address_addition
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorAddressAddition()
+    {
+        return $this->container['connection_grid_operator_address_addition'];
+    }
+
+    /**
+     * Sets connection_grid_operator_address_addition
+     *
+     * @param string $connection_grid_operator_address_addition connection_grid_operator_address_addition
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorAddressAddition($connection_grid_operator_address_addition)
+    {
+        $this->container['connection_grid_operator_address_addition'] = $connection_grid_operator_address_addition;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_address_zip_code
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorAddressZipCode()
+    {
+        return $this->container['connection_grid_operator_address_zip_code'];
+    }
+
+    /**
+     * Sets connection_grid_operator_address_zip_code
+     *
+     * @param string $connection_grid_operator_address_zip_code connection_grid_operator_address_zip_code
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorAddressZipCode($connection_grid_operator_address_zip_code)
+    {
+        $this->container['connection_grid_operator_address_zip_code'] = $connection_grid_operator_address_zip_code;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_address_city
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorAddressCity()
+    {
+        return $this->container['connection_grid_operator_address_city'];
+    }
+
+    /**
+     * Sets connection_grid_operator_address_city
+     *
+     * @param string $connection_grid_operator_address_city connection_grid_operator_address_city
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorAddressCity($connection_grid_operator_address_city)
+    {
+        $this->container['connection_grid_operator_address_city'] = $connection_grid_operator_address_city;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_address_country
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorAddressCountry()
+    {
+        return $this->container['connection_grid_operator_address_country'];
+    }
+
+    /**
+     * Sets connection_grid_operator_address_country
+     *
+     * @param string $connection_grid_operator_address_country connection_grid_operator_address_country
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorAddressCountry($connection_grid_operator_address_country)
+    {
+        $this->container['connection_grid_operator_address_country'] = $connection_grid_operator_address_country;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_grid_operator_tariff_page_website
+     *
+     * @return string
+     */
+    public function getConnectionGridOperatorTariffPageWebsite()
+    {
+        return $this->container['connection_grid_operator_tariff_page_website'];
+    }
+
+    /**
+     * Sets connection_grid_operator_tariff_page_website
+     *
+     * @param string $connection_grid_operator_tariff_page_website connection_grid_operator_tariff_page_website
+     *
+     * @return $this
+     */
+    public function setConnectionGridOperatorTariffPageWebsite($connection_grid_operator_tariff_page_website)
+    {
+        $this->container['connection_grid_operator_tariff_page_website'] = $connection_grid_operator_tariff_page_website;
 
         return $this;
     }
@@ -1375,6 +1843,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     }
 
     /**
+     * Gets connection_contract_end_date_on_loss
+     *
+     * @return \DateTime
+     */
+    public function getConnectionContractEndDateOnLoss()
+    {
+        return $this->container['connection_contract_end_date_on_loss'];
+    }
+
+    /**
+     * Sets connection_contract_end_date_on_loss
+     *
+     * @param \DateTime $connection_contract_end_date_on_loss connection_contract_end_date_on_loss
+     *
+     * @return $this
+     */
+    public function setConnectionContractEndDateOnLoss($connection_contract_end_date_on_loss)
+    {
+        $this->container['connection_contract_end_date_on_loss'] = $connection_contract_end_date_on_loss;
+
+        return $this;
+    }
+
+    /**
      * Gets connection_contract_proposition_description
      *
      * @return string
@@ -1514,6 +2006,126 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     public function setConnectionContractPropositionIsMarketPriceProposition($connection_contract_proposition_is_market_price_proposition)
     {
         $this->container['connection_contract_proposition_is_market_price_proposition'] = $connection_contract_proposition_is_market_price_proposition;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_contract_proposition_is_price_block_proposition
+     *
+     * @return bool
+     */
+    public function getConnectionContractPropositionIsPriceBlockProposition()
+    {
+        return $this->container['connection_contract_proposition_is_price_block_proposition'];
+    }
+
+    /**
+     * Sets connection_contract_proposition_is_price_block_proposition
+     *
+     * @param bool $connection_contract_proposition_is_price_block_proposition connection_contract_proposition_is_price_block_proposition
+     *
+     * @return $this
+     */
+    public function setConnectionContractPropositionIsPriceBlockProposition($connection_contract_proposition_is_price_block_proposition)
+    {
+        $this->container['connection_contract_proposition_is_price_block_proposition'] = $connection_contract_proposition_is_price_block_proposition;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_contract_proposition_price_block_group_price_block_group_id
+     *
+     * @return string
+     */
+    public function getConnectionContractPropositionPriceBlockGroupPriceBlockGroupId()
+    {
+        return $this->container['connection_contract_proposition_price_block_group_price_block_group_id'];
+    }
+
+    /**
+     * Sets connection_contract_proposition_price_block_group_price_block_group_id
+     *
+     * @param string $connection_contract_proposition_price_block_group_price_block_group_id connection_contract_proposition_price_block_group_price_block_group_id
+     *
+     * @return $this
+     */
+    public function setConnectionContractPropositionPriceBlockGroupPriceBlockGroupId($connection_contract_proposition_price_block_group_price_block_group_id)
+    {
+        $this->container['connection_contract_proposition_price_block_group_price_block_group_id'] = $connection_contract_proposition_price_block_group_price_block_group_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_contract_proposition_price_block_group_price_block_group_description
+     *
+     * @return string
+     */
+    public function getConnectionContractPropositionPriceBlockGroupPriceBlockGroupDescription()
+    {
+        return $this->container['connection_contract_proposition_price_block_group_price_block_group_description'];
+    }
+
+    /**
+     * Sets connection_contract_proposition_price_block_group_price_block_group_description
+     *
+     * @param string $connection_contract_proposition_price_block_group_price_block_group_description connection_contract_proposition_price_block_group_price_block_group_description
+     *
+     * @return $this
+     */
+    public function setConnectionContractPropositionPriceBlockGroupPriceBlockGroupDescription($connection_contract_proposition_price_block_group_price_block_group_description)
+    {
+        $this->container['connection_contract_proposition_price_block_group_price_block_group_description'] = $connection_contract_proposition_price_block_group_price_block_group_description;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_contract_proposition_market_price_source
+     *
+     * @return string
+     */
+    public function getConnectionContractPropositionMarketPriceSource()
+    {
+        return $this->container['connection_contract_proposition_market_price_source'];
+    }
+
+    /**
+     * Sets connection_contract_proposition_market_price_source
+     *
+     * @param string $connection_contract_proposition_market_price_source connection_contract_proposition_market_price_source
+     *
+     * @return $this
+     */
+    public function setConnectionContractPropositionMarketPriceSource($connection_contract_proposition_market_price_source)
+    {
+        $this->container['connection_contract_proposition_market_price_source'] = $connection_contract_proposition_market_price_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_contract_proposition_market_price_source_localized
+     *
+     * @return string
+     */
+    public function getConnectionContractPropositionMarketPriceSourceLocalized()
+    {
+        return $this->container['connection_contract_proposition_market_price_source_localized'];
+    }
+
+    /**
+     * Sets connection_contract_proposition_market_price_source_localized
+     *
+     * @param string $connection_contract_proposition_market_price_source_localized connection_contract_proposition_market_price_source_localized
+     *
+     * @return $this
+     */
+    public function setConnectionContractPropositionMarketPriceSourceLocalized($connection_contract_proposition_market_price_source_localized)
+    {
+        $this->container['connection_contract_proposition_market_price_source_localized'] = $connection_contract_proposition_market_price_source_localized;
 
         return $this;
     }
@@ -1687,6 +2299,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     }
 
     /**
+     * Gets connection_cluster_description
+     *
+     * @return string
+     */
+    public function getConnectionClusterDescription()
+    {
+        return $this->container['connection_cluster_description'];
+    }
+
+    /**
+     * Sets connection_cluster_description
+     *
+     * @param string $connection_cluster_description connection_cluster_description
+     *
+     * @return $this
+     */
+    public function setConnectionClusterDescription($connection_cluster_description)
+    {
+        $this->container['connection_cluster_description'] = $connection_cluster_description;
+
+        return $this;
+    }
+
+    /**
      * Gets connection_cluster_comment
      *
      * @return string
@@ -1730,6 +2366,30 @@ class EcedoERPCRMInterfaceReportModelSettlementInvoiceLetterSettlementInvoiceLet
     public function setConnectionFiscalGridOperator($connection_fiscal_grid_operator)
     {
         $this->container['connection_fiscal_grid_operator'] = $connection_fiscal_grid_operator;
+
+        return $this;
+    }
+
+    /**
+     * Gets connection_fiscal_grid_operator_vat_number
+     *
+     * @return string
+     */
+    public function getConnectionFiscalGridOperatorVatNumber()
+    {
+        return $this->container['connection_fiscal_grid_operator_vat_number'];
+    }
+
+    /**
+     * Sets connection_fiscal_grid_operator_vat_number
+     *
+     * @param string $connection_fiscal_grid_operator_vat_number connection_fiscal_grid_operator_vat_number
+     *
+     * @return $this
+     */
+    public function setConnectionFiscalGridOperatorVatNumber($connection_fiscal_grid_operator_vat_number)
+    {
+        $this->container['connection_fiscal_grid_operator_vat_number'] = $connection_fiscal_grid_operator_vat_number;
 
         return $this;
     }

@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiMeterReadingCollectionEventTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiMeterReadingCollectionEventTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -91,121 +91,16 @@ class EcedoERPCRMInterfaceApiMeterReadingCollectionEventTest extends \PHPUnit_Fr
     }
 
     /**
-     * Test attribute "organization_event_id"
+     * Test attribute "meter_reading_event_type"
      */
-    public function testPropertyOrganizationEventId()
+    public function testPropertyMeterReadingEventType()
     {
     }
 
     /**
-     * Test attribute "organization_id"
+     * Test attribute "meter_reading_event_type_localized"
      */
-    public function testPropertyOrganizationId()
-    {
-    }
-
-    /**
-     * Test attribute "cluster_id"
-     */
-    public function testPropertyClusterId()
-    {
-    }
-
-    /**
-     * Test attribute "cluster_reference"
-     */
-    public function testPropertyClusterReference()
-    {
-    }
-
-    /**
-     * Test attribute "connection_id"
-     */
-    public function testPropertyConnectionId()
-    {
-    }
-
-    /**
-     * Test attribute "date_created"
-     */
-    public function testPropertyDateCreated()
-    {
-    }
-
-    /**
-     * Test attribute "external_reference"
-     */
-    public function testPropertyExternalReference()
-    {
-    }
-
-    /**
-     * Test attribute "event_type"
-     */
-    public function testPropertyEventType()
-    {
-    }
-
-    /**
-     * Test attribute "event_type_localized"
-     */
-    public function testPropertyEventTypeLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "status"
-     */
-    public function testPropertyStatus()
-    {
-    }
-
-    /**
-     * Test attribute "status_localized"
-     */
-    public function testPropertyStatusLocalized()
-    {
-    }
-
-    /**
-     * Test attribute "event_date"
-     */
-    public function testPropertyEventDate()
-    {
-    }
-
-    /**
-     * Test attribute "escalation_date"
-     */
-    public function testPropertyEscalationDate()
-    {
-    }
-
-    /**
-     * Test attribute "final_date"
-     */
-    public function testPropertyFinalDate()
-    {
-    }
-
-    /**
-     * Test attribute "terminal_date"
-     */
-    public function testPropertyTerminalDate()
-    {
-    }
-
-    /**
-     * Test attribute "comment"
-     */
-    public function testPropertyComment()
-    {
-    }
-
-    /**
-     * Test attribute "parent_organization_event"
-     */
-    public function testPropertyParentOrganizationEvent()
+    public function testPropertyMeterReadingEventTypeLocalized()
     {
     }
 }

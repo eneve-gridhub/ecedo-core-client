@@ -40,34 +40,34 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class SysInvoicesApiTest extends \PHPUnit_Framework_TestCase
+class SysInvoicesApiTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test cases
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -94,7 +94,7 @@ class SysInvoicesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysInvoicesCalculateExpectedSettlementInvoice
      *
-     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op.
+     * Berekend en haalt de verwachte jaarafrekening voor een specifiek cluster op. Deze jaarafrekening bevat ook de factuurregels..
      *
      */
     public function testSysInvoicesCalculateExpectedSettlementInvoice()
@@ -104,7 +104,7 @@ class SysInvoicesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysInvoicesCredit
      *
-     * Voorschot-, borg- of afrekenfactuur crediteren.
+     * Opzegvergoedingen, algemene facturen, voorschot-, borg- of afrekenfactuur crediteren.
      *
      */
     public function testSysInvoicesCredit()
@@ -134,10 +134,20 @@ class SysInvoicesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysInvoicesGet
      *
-     * Haal facturen van een specifieke klant op (op basis van InvoiceId).
+     * Haal facturen van een specifieke klant op..
      *
      */
     public function testSysInvoicesGet()
+    {
+    }
+
+    /**
+     * Test case for sysInvoicesGetFinancialDetails
+     *
+     * Haal betaalstatus van een factuur op bij extern financieel systeem.  Niet elk financieel systeem ondersteunt dit..
+     *
+     */
+    public function testSysInvoicesGetFinancialDetails()
     {
     }
 
@@ -164,7 +174,7 @@ class SysInvoicesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysInvoicesGetInvoicesByCompany
      *
-     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>      Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned.
+     * Haal facturen van een een specifieke label op, met factuurnummers hoger dan het meegegeven factuurnummer<br></br>  Fetch invoices with invoice number greater than \"invoiceNumber\" for a company label: \"companyLabelId\"<br></br>                 Maximum of 1000 records are returned. Additional calls are needed if more than 1000 records are returned.
      *
      */
     public function testSysInvoicesGetInvoicesByCompany()
@@ -172,12 +182,12 @@ class SysInvoicesApiTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
-     * Test case for sysInvoicesGetInvoicesWithPrettySmaUsages
+     * Test case for sysInvoicesGetInvoicesPaginated
      *
-     * Haal verbruiksregels van een factuur op.
+     * Haal facturen van een specifieke klant op.
      *
      */
-    public function testSysInvoicesGetInvoicesWithPrettySmaUsages()
+    public function testSysInvoicesGetInvoicesPaginated()
     {
     }
 
@@ -194,10 +204,20 @@ class SysInvoicesApiTest extends \PHPUnit_Framework_TestCase
     /**
      * Test case for sysInvoicesGetInvoicesWithSmaUsagesV11
      *
-     * Haal verbruiksregels van een factuur op.
+     * Haal verbruiksregels van een factuur op. Dit zijn altijd niet-gesaldeerde regels ook al is er in de bijbehorende factuur wel gesaldeerd. Dus voor elektriciteit komen er regels per kwartier terug en voor gas per uur..
      *
      */
     public function testSysInvoicesGetInvoicesWithSmaUsagesV11()
+    {
+    }
+
+    /**
+     * Test case for sysInvoicesGetInvoicesWithSmaUsagesV12
+     *
+     * Haal verbruiksregels van een factuur op. De regels zijn gesaldeerd als er in de bijbehorende factuur gesaldeerd is. Als er gesaldeerd is komen er voor elektriciteit regels per uur terug en voor gas ook. Als er niet gesaldeerd is komen er voor elektriciteit regels per kwartier terug en voor gas per uur..
+     *
+     */
+    public function testSysInvoicesGetInvoicesWithSmaUsagesV12()
     {
     }
 }

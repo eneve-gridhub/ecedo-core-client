@@ -38,34 +38,34 @@ namespace Swagger\Client;
  * @author      Swagger Codegen team
  * @link        https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiCustomInvoiceRowPostDataTest extends \PHPUnit_Framework_TestCase
+class EcedoERPCRMInterfaceApiCustomInvoiceRowPostDataTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
      * Setup before running any test case
      */
-    public static function setUpBeforeClass()
+    public static function setUpBeforeClass(): void
     {
     }
 
     /**
      * Setup before running each test case
      */
-    public function setUp()
+    public function setUp(): void
     {
     }
 
     /**
      * Clean up after running each test case
      */
-    public function tearDown()
+    public function tearDown(): void
     {
     }
 
     /**
      * Clean up after running all test cases
      */
-    public static function tearDownAfterClass()
+    public static function tearDownAfterClass(): void
     {
     }
 
@@ -80,13 +80,6 @@ class EcedoERPCRMInterfaceApiCustomInvoiceRowPostDataTest extends \PHPUnit_Frame
      * Test attribute "custom_price_component_id"
      */
     public function testPropertyCustomPriceComponentId()
-    {
-    }
-
-    /**
-     * Test attribute "custom_price_component_invoice_row_description"
-     */
-    public function testPropertyCustomPriceComponentInvoiceRowDescription()
     {
     }
 
@@ -108,48 +101,6 @@ class EcedoERPCRMInterfaceApiCustomInvoiceRowPostDataTest extends \PHPUnit_Frame
      * Test attribute "end_date"
      */
     public function testPropertyEndDate()
-    {
-    }
-
-    /**
-     * Test attribute "product_id"
-     */
-    public function testPropertyProductId()
-    {
-    }
-
-    /**
-     * Test attribute "usage"
-     */
-    public function testPropertyUsage()
-    {
-    }
-
-    /**
-     * Test attribute "price"
-     */
-    public function testPropertyPrice()
-    {
-    }
-
-    /**
-     * Test attribute "price_unit"
-     */
-    public function testPropertyPriceUnit()
-    {
-    }
-
-    /**
-     * Test attribute "amount"
-     */
-    public function testPropertyAmount()
-    {
-    }
-
-    /**
-     * Test attribute "vat_inclusive"
-     */
-    public function testPropertyVatInclusive()
     {
     }
 }

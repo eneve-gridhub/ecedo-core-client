@@ -343,9 +343,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -628,9 +634,330 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysFlowsCancelAdvancePaymentInvoiceFlow
+     *
+     * Annuleren van voorschotfactuurflows
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $cluster_reference Het cluster waarvoor de flows geannuleerd moeten worden (required)
+     * @param  \DateTime $invoice_month Optioneel filter voor de voorschotfactuurmaand, wanneer gevuld moet dit de eerste van de maand zijn (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelAdvancePaymentInvoicesResult
+     */
+    public function sysFlowsCancelAdvancePaymentInvoiceFlow($organization_id, $cluster_reference, $invoice_month = null)
+    {
+        list($response) = $this->sysFlowsCancelAdvancePaymentInvoiceFlowWithHttpInfo($organization_id, $cluster_reference, $invoice_month);
+        return $response;
+    }
+
+    /**
+     * Operation sysFlowsCancelAdvancePaymentInvoiceFlowWithHttpInfo
+     *
+     * Annuleren van voorschotfactuurflows
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $cluster_reference Het cluster waarvoor de flows geannuleerd moeten worden (required)
+     * @param  \DateTime $invoice_month Optioneel filter voor de voorschotfactuurmaand, wanneer gevuld moet dit de eerste van de maand zijn (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelAdvancePaymentInvoicesResult, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysFlowsCancelAdvancePaymentInvoiceFlowWithHttpInfo($organization_id, $cluster_reference, $invoice_month = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelAdvancePaymentInvoicesResult';
+        $request = $this->sysFlowsCancelAdvancePaymentInvoiceFlowRequest($organization_id, $cluster_reference, $invoice_month);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelAdvancePaymentInvoicesResult',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysFlowsCancelAdvancePaymentInvoiceFlowAsync
+     *
+     * Annuleren van voorschotfactuurflows
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $cluster_reference Het cluster waarvoor de flows geannuleerd moeten worden (required)
+     * @param  \DateTime $invoice_month Optioneel filter voor de voorschotfactuurmaand, wanneer gevuld moet dit de eerste van de maand zijn (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsCancelAdvancePaymentInvoiceFlowAsync($organization_id, $cluster_reference, $invoice_month = null)
+    {
+        return $this->sysFlowsCancelAdvancePaymentInvoiceFlowAsyncWithHttpInfo($organization_id, $cluster_reference, $invoice_month)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysFlowsCancelAdvancePaymentInvoiceFlowAsyncWithHttpInfo
+     *
+     * Annuleren van voorschotfactuurflows
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $cluster_reference Het cluster waarvoor de flows geannuleerd moeten worden (required)
+     * @param  \DateTime $invoice_month Optioneel filter voor de voorschotfactuurmaand, wanneer gevuld moet dit de eerste van de maand zijn (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsCancelAdvancePaymentInvoiceFlowAsyncWithHttpInfo($organization_id, $cluster_reference, $invoice_month = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelAdvancePaymentInvoicesResult';
+        $request = $this->sysFlowsCancelAdvancePaymentInvoiceFlowRequest($organization_id, $cluster_reference, $invoice_month);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysFlowsCancelAdvancePaymentInvoiceFlow'
+     *
+     * @param  string $organization_id Guid van de klant (Organization) (required)
+     * @param  string $cluster_reference Het cluster waarvoor de flows geannuleerd moeten worden (required)
+     * @param  \DateTime $invoice_month Optioneel filter voor de voorschotfactuurmaand, wanneer gevuld moet dit de eerste van de maand zijn (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysFlowsCancelAdvancePaymentInvoiceFlowRequest($organization_id, $cluster_reference, $invoice_month = null)
+    {
+        // verify the required parameter 'organization_id' is set
+        if ($organization_id === null || (is_array($organization_id) && count($organization_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $organization_id when calling sysFlowsCancelAdvancePaymentInvoiceFlow'
+            );
+        }
+        // verify the required parameter 'cluster_reference' is set
+        if ($cluster_reference === null || (is_array($cluster_reference) && count($cluster_reference) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $cluster_reference when calling sysFlowsCancelAdvancePaymentInvoiceFlow'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/flows/advancepaymentinvoiceflow/cancel';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($organization_id !== null) {
+            $queryParams['organizationId'] = ObjectSerializer::toQueryValue($organization_id);
+        }
+        // query params
+        if ($cluster_reference !== null) {
+            $queryParams['clusterReference'] = ObjectSerializer::toQueryValue($cluster_reference);
+        }
+        // query params
+        if ($invoice_month !== null) {
+            $queryParams['invoiceMonth'] = ObjectSerializer::toQueryValue($invoice_month);
+        }
+
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -656,7 +983,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelApplicationFlow
      *
-     * Aanmeldflow beëindigen
+     * Aanmeldflow beëindigen
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelFlowPostData $cancel_flow_post_data Optionele POST-data waarmee detailgedrag aangestuurd kan worden. Als de POST-data leeg is worden de default waarden van de verschillende parameters gebruikt (required)
@@ -675,7 +1002,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelApplicationFlowWithHttpInfo
      *
-     * Aanmeldflow beëindigen
+     * Aanmeldflow beëindigen
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelFlowPostData $cancel_flow_post_data Optionele POST-data waarmee detailgedrag aangestuurd kan worden. Als de POST-data leeg is worden de default waarden van de verschillende parameters gebruikt (required)
@@ -768,7 +1095,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelApplicationFlowAsync
      *
-     * Aanmeldflow beëindigen
+     * Aanmeldflow beëindigen
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelFlowPostData $cancel_flow_post_data Optionele POST-data waarmee detailgedrag aangestuurd kan worden. Als de POST-data leeg is worden de default waarden van de verschillende parameters gebruikt (required)
@@ -790,7 +1117,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelApplicationFlowAsyncWithHttpInfo
      *
-     * Aanmeldflow beëindigen
+     * Aanmeldflow beëindigen
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  \Swagger\Client\Model\EcedoERPCRMInterfaceApiCancelFlowPostData $cancel_flow_post_data Optionele POST-data waarmee detailgedrag aangestuurd kan worden. Als de POST-data leeg is worden de default waarden van de verschillende parameters gebruikt (required)
@@ -936,9 +1263,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1226,9 +1559,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1535,9 +1874,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1563,7 +1908,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlow
      *
-     * Productaanschafflow afbreken
+     * 'Overige facturen' flow afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $product_unit_id  (required)
@@ -1581,7 +1926,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlowWithHttpInfo
      *
-     * Productaanschafflow afbreken
+     * 'Overige facturen' flow afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $product_unit_id  (required)
@@ -1673,7 +2018,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlowAsync
      *
-     * Productaanschafflow afbreken
+     * 'Overige facturen' flow afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $product_unit_id  (required)
@@ -1694,7 +2039,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlowAsyncWithHttpInfo
      *
-     * Productaanschafflow afbreken
+     * 'Overige facturen' flow afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $product_unit_id  (required)
@@ -1835,9 +2180,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -1863,7 +2214,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlowDeposit
      *
-     * Productaanschafflow voor Borg afbreken
+     * 'Overige facturen' flow voor Borg afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $cluster_reference cluster naam van de contracten waarvoor de borg flow actief is (required)
@@ -1881,7 +2232,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlowDepositWithHttpInfo
      *
-     * Productaanschafflow voor Borg afbreken
+     * 'Overige facturen' flow voor Borg afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $cluster_reference cluster naam van de contracten waarvoor de borg flow actief is (required)
@@ -1973,7 +2324,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlowDepositAsync
      *
-     * Productaanschafflow voor Borg afbreken
+     * 'Overige facturen' flow voor Borg afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $cluster_reference cluster naam van de contracten waarvoor de borg flow actief is (required)
@@ -1994,7 +2345,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelPurchaseFlowDepositAsyncWithHttpInfo
      *
-     * Productaanschafflow voor Borg afbreken
+     * 'Overige facturen' flow voor Borg afbreken
      *
      * @param  string $organization_id  (required)
      * @param  string $cluster_reference cluster naam van de contracten waarvoor de borg flow actief is (required)
@@ -2135,9 +2486,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -2163,9 +2520,9 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelSwitchOutFlow
      *
-     * Uithuizingsflow afbreken
+     * Uitswitch flow afbreken
      *
-     * @param  string $connection_id  (required)
+     * @param  string $connection_id Guid van de aansluiting (required)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -2180,9 +2537,9 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelSwitchOutFlowWithHttpInfo
      *
-     * Uithuizingsflow afbreken
+     * Uitswitch flow afbreken
      *
-     * @param  string $connection_id  (required)
+     * @param  string $connection_id Guid van de aansluiting (required)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -2271,9 +2628,9 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelSwitchOutFlowAsync
      *
-     * Uithuizingsflow afbreken
+     * Uitswitch flow afbreken
      *
-     * @param  string $connection_id  (required)
+     * @param  string $connection_id Guid van de aansluiting (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -2291,9 +2648,9 @@ class SysFlowsApi
     /**
      * Operation sysFlowsCancelSwitchOutFlowAsyncWithHttpInfo
      *
-     * Uithuizingsflow afbreken
+     * Uitswitch flow afbreken
      *
-     * @param  string $connection_id  (required)
+     * @param  string $connection_id Guid van de aansluiting (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -2343,7 +2700,7 @@ class SysFlowsApi
     /**
      * Create request for operation 'sysFlowsCancelSwitchOutFlow'
      *
-     * @param  string $connection_id  (required)
+     * @param  string $connection_id Guid van de aansluiting (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -2420,9 +2777,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -2734,9 +3097,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -2760,39 +3129,41 @@ class SysFlowsApi
     }
 
     /**
-     * Operation sysFlowsGetAdvancePaymentInvoicesByStep
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV10
      *
-     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]
      */
-    public function sysFlowsGetAdvancePaymentInvoicesByStep($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV10($step_type, $take_count = null, $company_label_id = null)
     {
-        list($response) = $this->sysFlowsGetAdvancePaymentInvoicesByStepWithHttpInfo($step_type, $company_label_id);
+        list($response) = $this->sysFlowsGetAdvancePaymentInvoicesByStepV10WithHttpInfo($step_type, $take_count, $company_label_id);
         return $response;
     }
 
     /**
-     * Operation sysFlowsGetAdvancePaymentInvoicesByStepWithHttpInfo
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV10WithHttpInfo
      *
-     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[], HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysFlowsGetAdvancePaymentInvoicesByStepWithHttpInfo($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV10WithHttpInfo($step_type, $take_count = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
-        $request = $this->sysFlowsGetAdvancePaymentInvoicesByStepRequest($step_type, $company_label_id);
+        $request = $this->sysFlowsGetAdvancePaymentInvoicesByStepV10Request($step_type, $take_count, $company_label_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2870,19 +3241,20 @@ class SysFlowsApi
     }
 
     /**
-     * Operation sysFlowsGetAdvancePaymentInvoicesByStepAsync
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV10Async
      *
-     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysFlowsGetAdvancePaymentInvoicesByStepAsync($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV10Async($step_type, $take_count = null, $company_label_id = null)
     {
-        return $this->sysFlowsGetAdvancePaymentInvoicesByStepAsyncWithHttpInfo($step_type, $company_label_id)
+        return $this->sysFlowsGetAdvancePaymentInvoicesByStepV10AsyncWithHttpInfo($step_type, $take_count, $company_label_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2891,20 +3263,21 @@ class SysFlowsApi
     }
 
     /**
-     * Operation sysFlowsGetAdvancePaymentInvoicesByStepAsyncWithHttpInfo
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV10AsyncWithHttpInfo
      *
-     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysFlowsGetAdvancePaymentInvoicesByStepAsyncWithHttpInfo($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV10AsyncWithHttpInfo($step_type, $take_count = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
-        $request = $this->sysFlowsGetAdvancePaymentInvoicesByStepRequest($step_type, $company_label_id);
+        $request = $this->sysFlowsGetAdvancePaymentInvoicesByStepV10Request($step_type, $take_count, $company_label_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2944,20 +3317,21 @@ class SysFlowsApi
     }
 
     /**
-     * Create request for operation 'sysFlowsGetAdvancePaymentInvoicesByStep'
+     * Create request for operation 'sysFlowsGetAdvancePaymentInvoicesByStepV10'
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysFlowsGetAdvancePaymentInvoicesByStepRequest($step_type, $company_label_id = null)
+    protected function sysFlowsGetAdvancePaymentInvoicesByStepV10Request($step_type, $take_count = null, $company_label_id = null)
     {
         // verify the required parameter 'step_type' is set
         if ($step_type === null || (is_array($step_type) && count($step_type) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $step_type when calling sysFlowsGetAdvancePaymentInvoicesByStep'
+                'Missing the required parameter $step_type when calling sysFlowsGetAdvancePaymentInvoicesByStepV10'
             );
         }
 
@@ -2968,6 +3342,10 @@ class SysFlowsApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($take_count !== null) {
+            $queryParams['takeCount'] = ObjectSerializer::toQueryValue($take_count);
+        }
         // query params
         if ($company_label_id !== null) {
             $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
@@ -3032,9 +3410,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -3058,39 +3442,41 @@ class SysFlowsApi
     }
 
     /**
-     * Operation sysFlowsGetSettlementInvoicesByStep
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV11
      *
-     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]
      */
-    public function sysFlowsGetSettlementInvoicesByStep($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV11($step_type, $page_size = null, $company_label_id = null)
     {
-        list($response) = $this->sysFlowsGetSettlementInvoicesByStepWithHttpInfo($step_type, $company_label_id);
+        list($response) = $this->sysFlowsGetAdvancePaymentInvoicesByStepV11WithHttpInfo($step_type, $page_size, $company_label_id);
         return $response;
     }
 
     /**
-     * Operation sysFlowsGetSettlementInvoicesByStepWithHttpInfo
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV11WithHttpInfo
      *
-     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[], HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysFlowsGetSettlementInvoicesByStepWithHttpInfo($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV11WithHttpInfo($step_type, $page_size = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
-        $request = $this->sysFlowsGetSettlementInvoicesByStepRequest($step_type, $company_label_id);
+        $request = $this->sysFlowsGetAdvancePaymentInvoicesByStepV11Request($step_type, $page_size, $company_label_id);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3168,19 +3554,20 @@ class SysFlowsApi
     }
 
     /**
-     * Operation sysFlowsGetSettlementInvoicesByStepAsync
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV11Async
      *
-     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysFlowsGetSettlementInvoicesByStepAsync($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV11Async($step_type, $page_size = null, $company_label_id = null)
     {
-        return $this->sysFlowsGetSettlementInvoicesByStepAsyncWithHttpInfo($step_type, $company_label_id)
+        return $this->sysFlowsGetAdvancePaymentInvoicesByStepV11AsyncWithHttpInfo($step_type, $page_size, $company_label_id)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3189,20 +3576,21 @@ class SysFlowsApi
     }
 
     /**
-     * Operation sysFlowsGetSettlementInvoicesByStepAsyncWithHttpInfo
+     * Operation sysFlowsGetAdvancePaymentInvoicesByStepV11AsyncWithHttpInfo
      *
-     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.  Geldige waarde(n) voor {stepType} zijn 'WaitForModification'
+     * Haalt de facturen die in de gevraagde voorschot factuurflow stap staan op.
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysFlowsGetSettlementInvoicesByStepAsyncWithHttpInfo($step_type, $company_label_id = null)
+    public function sysFlowsGetAdvancePaymentInvoicesByStepV11AsyncWithHttpInfo($step_type, $page_size = null, $company_label_id = null)
     {
         $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
-        $request = $this->sysFlowsGetSettlementInvoicesByStepRequest($step_type, $company_label_id);
+        $request = $this->sysFlowsGetAdvancePaymentInvoicesByStepV11Request($step_type, $page_size, $company_label_id);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3242,30 +3630,35 @@ class SysFlowsApi
     }
 
     /**
-     * Create request for operation 'sysFlowsGetSettlementInvoicesByStep'
+     * Create request for operation 'sysFlowsGetAdvancePaymentInvoicesByStepV11'
      *
-     * @param  string $step_type  (required)
-     * @param  string $company_label_id  (optional)
+     * @param  string $step_type Het type stap in de voorschot factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysFlowsGetSettlementInvoicesByStepRequest($step_type, $company_label_id = null)
+    protected function sysFlowsGetAdvancePaymentInvoicesByStepV11Request($step_type, $page_size = null, $company_label_id = null)
     {
         // verify the required parameter 'step_type' is set
         if ($step_type === null || (is_array($step_type) && count($step_type) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $step_type when calling sysFlowsGetSettlementInvoicesByStep'
+                'Missing the required parameter $step_type when calling sysFlowsGetAdvancePaymentInvoicesByStepV11'
             );
         }
 
-        $resourcePath = '/sysapi/v1.0/flows/settlementinvoiceflow/invoices/getByStep/{stepType}';
+        $resourcePath = '/sysapi/v1.1/flows/advancepaymentinvoiceflow/invoices/getByStep/{stepType}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        if ($page_size !== null) {
+            $queryParams['pageSize'] = ObjectSerializer::toQueryValue($page_size);
+        }
         // query params
         if ($company_label_id !== null) {
             $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
@@ -3330,9 +3723,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -3349,6 +3748,1549 @@ class SysFlowsApi
         $query = \GuzzleHttp\Psr7\Query::build($queryParams);
         return new Request(
             'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV10
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV10($step_type, $take_count = null, $company_label_id = null)
+    {
+        list($response) = $this->sysFlowsGetProductPurchaseInvoicesByStepV10WithHttpInfo($step_type, $take_count, $company_label_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV10WithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV10WithHttpInfo($step_type, $take_count = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetProductPurchaseInvoicesByStepV10Request($step_type, $take_count, $company_label_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV10Async
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV10Async($step_type, $take_count = null, $company_label_id = null)
+    {
+        return $this->sysFlowsGetProductPurchaseInvoicesByStepV10AsyncWithHttpInfo($step_type, $take_count, $company_label_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV10AsyncWithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV10AsyncWithHttpInfo($step_type, $take_count = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetProductPurchaseInvoicesByStepV10Request($step_type, $take_count, $company_label_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysFlowsGetProductPurchaseInvoicesByStepV10'
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysFlowsGetProductPurchaseInvoicesByStepV10Request($step_type, $take_count = null, $company_label_id = null)
+    {
+        // verify the required parameter 'step_type' is set
+        if ($step_type === null || (is_array($step_type) && count($step_type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $step_type when calling sysFlowsGetProductPurchaseInvoicesByStepV10'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/flows/productpurchaseflow/invoices/getByStep/{stepType}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($take_count !== null) {
+            $queryParams['takeCount'] = ObjectSerializer::toQueryValue($take_count);
+        }
+        // query params
+        if ($company_label_id !== null) {
+            $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
+        }
+
+        // path params
+        if ($step_type !== null) {
+            $resourcePath = str_replace(
+                '{' . 'stepType' . '}',
+                ObjectSerializer::toPathValue($step_type),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV11
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV11($step_type, $page_size = null, $company_label_id = null)
+    {
+        list($response) = $this->sysFlowsGetProductPurchaseInvoicesByStepV11WithHttpInfo($step_type, $page_size, $company_label_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV11WithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV11WithHttpInfo($step_type, $page_size = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetProductPurchaseInvoicesByStepV11Request($step_type, $page_size, $company_label_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV11Async
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV11Async($step_type, $page_size = null, $company_label_id = null)
+    {
+        return $this->sysFlowsGetProductPurchaseInvoicesByStepV11AsyncWithHttpInfo($step_type, $page_size, $company_label_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysFlowsGetProductPurchaseInvoicesByStepV11AsyncWithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde 'Overige facturen' flow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetProductPurchaseInvoicesByStepV11AsyncWithHttpInfo($step_type, $page_size = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetProductPurchaseInvoicesByStepV11Request($step_type, $page_size, $company_label_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysFlowsGetProductPurchaseInvoicesByStepV11'
+     *
+     * @param  string $step_type Het type stap in de &#39;Overige facturen&#39; flow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysFlowsGetProductPurchaseInvoicesByStepV11Request($step_type, $page_size = null, $company_label_id = null)
+    {
+        // verify the required parameter 'step_type' is set
+        if ($step_type === null || (is_array($step_type) && count($step_type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $step_type when calling sysFlowsGetProductPurchaseInvoicesByStepV11'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.1/flows/productpurchaseflow/invoices/getByStep/{stepType}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($page_size !== null) {
+            $queryParams['pageSize'] = ObjectSerializer::toQueryValue($page_size);
+        }
+        // query params
+        if ($company_label_id !== null) {
+            $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
+        }
+
+        // path params
+        if ($step_type !== null) {
+            $resourcePath = str_replace(
+                '{' . 'stepType' . '}',
+                ObjectSerializer::toPathValue($step_type),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoiceByStepV11
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]
+     */
+    public function sysFlowsGetSettlementInvoiceByStepV11($step_type, $page_size = null, $company_label_id = null)
+    {
+        list($response) = $this->sysFlowsGetSettlementInvoiceByStepV11WithHttpInfo($step_type, $page_size, $company_label_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoiceByStepV11WithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysFlowsGetSettlementInvoiceByStepV11WithHttpInfo($step_type, $page_size = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetSettlementInvoiceByStepV11Request($step_type, $page_size, $company_label_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoiceByStepV11Async
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetSettlementInvoiceByStepV11Async($step_type, $page_size = null, $company_label_id = null)
+    {
+        return $this->sysFlowsGetSettlementInvoiceByStepV11AsyncWithHttpInfo($step_type, $page_size, $company_label_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoiceByStepV11AsyncWithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetSettlementInvoiceByStepV11AsyncWithHttpInfo($step_type, $page_size = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetSettlementInvoiceByStepV11Request($step_type, $page_size, $company_label_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysFlowsGetSettlementInvoiceByStepV11'
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $page_size Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysFlowsGetSettlementInvoiceByStepV11Request($step_type, $page_size = null, $company_label_id = null)
+    {
+        // verify the required parameter 'step_type' is set
+        if ($step_type === null || (is_array($step_type) && count($step_type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $step_type when calling sysFlowsGetSettlementInvoiceByStepV11'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.1/flows/settlementinvoiceflow/invoices/getByStep/{stepType}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($page_size !== null) {
+            $queryParams['pageSize'] = ObjectSerializer::toQueryValue($page_size);
+        }
+        // query params
+        if ($company_label_id !== null) {
+            $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
+        }
+
+        // path params
+        if ($step_type !== null) {
+            $resourcePath = str_replace(
+                '{' . 'stepType' . '}',
+                ObjectSerializer::toPathValue($step_type),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoicesByStepV10
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]
+     */
+    public function sysFlowsGetSettlementInvoicesByStepV10($step_type, $take_count = null, $company_label_id = null)
+    {
+        list($response) = $this->sysFlowsGetSettlementInvoicesByStepV10WithHttpInfo($step_type, $take_count, $company_label_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoicesByStepV10WithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[], HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysFlowsGetSettlementInvoicesByStepV10WithHttpInfo($step_type, $take_count = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetSettlementInvoicesByStepV10Request($step_type, $take_count, $company_label_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoicesByStepV10Async
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetSettlementInvoicesByStepV10Async($step_type, $take_count = null, $company_label_id = null)
+    {
+        return $this->sysFlowsGetSettlementInvoicesByStepV10AsyncWithHttpInfo($step_type, $take_count, $company_label_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysFlowsGetSettlementInvoicesByStepV10AsyncWithHttpInfo
+     *
+     * Haalt de facturen die in de gevraagde afreken factuurflow stap staan op.
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsGetSettlementInvoicesByStepV10AsyncWithHttpInfo($step_type, $take_count = null, $company_label_id = null)
+    {
+        $returnType = '\Swagger\Client\Model\EcedoERPCRMInterfaceApiInvoice[]';
+        $request = $this->sysFlowsGetSettlementInvoicesByStepV10Request($step_type, $take_count, $company_label_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysFlowsGetSettlementInvoicesByStepV10'
+     *
+     * @param  string $step_type Het type stap in de afreken factuurflow. (required)
+     * @param  int $take_count Het aantal facturen dat moet worden opgehaald. Toegestane waarde is tussen 1 en 250. Default is 250. (optional)
+     * @param  string $company_label_id Optionele parameter waarmee de factuur horende bij een specifieke Label opgehaald kan worden. Default is null. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysFlowsGetSettlementInvoicesByStepV10Request($step_type, $take_count = null, $company_label_id = null)
+    {
+        // verify the required parameter 'step_type' is set
+        if ($step_type === null || (is_array($step_type) && count($step_type) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $step_type when calling sysFlowsGetSettlementInvoicesByStepV10'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/flows/settlementinvoiceflow/invoices/getByStep/{stepType}';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($take_count !== null) {
+            $queryParams['takeCount'] = ObjectSerializer::toQueryValue($take_count);
+        }
+        // query params
+        if ($company_label_id !== null) {
+            $queryParams['companyLabelId'] = ObjectSerializer::toQueryValue($company_label_id);
+        }
+
+        // path params
+        if ($step_type !== null) {
+            $resourcePath = str_replace(
+                '{' . 'stepType' . '}',
+                ObjectSerializer::toPathValue($step_type),
+                $resourcePath
+            );
+        }
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation sysFlowsProductPurchaseInvoiceFlowModificationFinished
+     *
+     * 'Overige facturen' flow stap 'Wacht op aanpassingen' gereed melden voor {InvoiceId}
+     *
+     * @param  string $invoice_id  (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return object
+     */
+    public function sysFlowsProductPurchaseInvoiceFlowModificationFinished($invoice_id)
+    {
+        list($response) = $this->sysFlowsProductPurchaseInvoiceFlowModificationFinishedWithHttpInfo($invoice_id);
+        return $response;
+    }
+
+    /**
+     * Operation sysFlowsProductPurchaseInvoiceFlowModificationFinishedWithHttpInfo
+     *
+     * 'Overige facturen' flow stap 'Wacht op aanpassingen' gereed melden voor {InvoiceId}
+     *
+     * @param  string $invoice_id  (required)
+     *
+     * @throws \Swagger\Client\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of object, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function sysFlowsProductPurchaseInvoiceFlowModificationFinishedWithHttpInfo($invoice_id)
+    {
+        $returnType = 'object';
+        $request = $this->sysFlowsProductPurchaseInvoiceFlowModificationFinishedRequest($invoice_id);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    $e->getCode(),
+                    $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                    $e->getResponse() ? $e->getResponse()->getBody()->getContents() : null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    $response->getBody()
+                );
+            }
+
+            $responseBody = $response->getBody();
+            if ($returnType === '\SplFileObject') {
+                $content = $responseBody; //stream goes to serializer
+            } else {
+                $content = $responseBody->getContents();
+                if ($returnType !== 'string') {
+                    $content = json_decode($content);
+                }
+            }
+
+            return [
+                ObjectSerializer::deserialize($content, $returnType, []),
+                $response->getStatusCode(),
+                $response->getHeaders()
+            ];
+
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        'object',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage400',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Swagger\Client\Model\EcedoERPCRMInterfaceApiErrorMessage401',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    break;
+            }
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation sysFlowsProductPurchaseInvoiceFlowModificationFinishedAsync
+     *
+     * 'Overige facturen' flow stap 'Wacht op aanpassingen' gereed melden voor {InvoiceId}
+     *
+     * @param  string $invoice_id  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsProductPurchaseInvoiceFlowModificationFinishedAsync($invoice_id)
+    {
+        return $this->sysFlowsProductPurchaseInvoiceFlowModificationFinishedAsyncWithHttpInfo($invoice_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation sysFlowsProductPurchaseInvoiceFlowModificationFinishedAsyncWithHttpInfo
+     *
+     * 'Overige facturen' flow stap 'Wacht op aanpassingen' gereed melden voor {InvoiceId}
+     *
+     * @param  string $invoice_id  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function sysFlowsProductPurchaseInvoiceFlowModificationFinishedAsyncWithHttpInfo($invoice_id)
+    {
+        $returnType = 'object';
+        $request = $this->sysFlowsProductPurchaseInvoiceFlowModificationFinishedRequest($invoice_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = $responseBody->getContents();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'sysFlowsProductPurchaseInvoiceFlowModificationFinished'
+     *
+     * @param  string $invoice_id  (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function sysFlowsProductPurchaseInvoiceFlowModificationFinishedRequest($invoice_id)
+    {
+        // verify the required parameter 'invoice_id' is set
+        if ($invoice_id === null || (is_array($invoice_id) && count($invoice_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $invoice_id when calling sysFlowsProductPurchaseInvoiceFlowModificationFinished'
+            );
+        }
+
+        $resourcePath = '/sysapi/v1.0/flows/productpurchaseflow/modificationfinished';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($invoice_id !== null) {
+            $queryParams['invoiceId'] = ObjectSerializer::toQueryValue($invoice_id);
+        }
+
+
+        // body params
+        $_tempBody = null;
+
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        } else {
+            $headers = $this->headerSelector->selectHeaders(
+                ['application/json'],
+                []
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            $httpBody = $_tempBody;
+            
+            if($headers['Content-Type'] === 'application/json') {
+                // \stdClass has no __toString(), so we should encode it manually
+                if ($httpBody instanceof \stdClass) {
+                    $httpBody = \GuzzleHttp\json_encode($httpBody);
+                }
+                // array has no __toString(), so we should encode it manually
+                if(is_array($httpBody)) {
+                    $httpBody = \GuzzleHttp\json_encode(ObjectSerializer::sanitizeForSerialization($httpBody));
+                }
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\json_encode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = \GuzzleHttp\Psr7\Query::build($formParams);
+            }
+        }
+
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $query = \GuzzleHttp\Psr7\Query::build($queryParams);
+        return new Request(
+            'POST',
             $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -3644,9 +5586,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -3677,14 +5625,15 @@ class SysFlowsApi
      * @param  string $connection_id Guid van de aansluiting (required)
      * @param  string $switch_out_type Type uitswitch dat afgehandeld moet worden (required)
      * @param  \DateTime $switch_out_date De datum waarop de uitswitch moet plaatsvinden. Met behulp van API \&quot;GET /sysapi/v1.0/events/minimumeventdate\&quot; kan bepaald worden wat de minimale datum is die ingestuurd kan worden. (required)
+     * @param  bool $calculate_provisional_termination_fee Boolean die aangeeft of er een voorlopige opzegboete berekend moet worden (als de CERContractLoss trigger is ingesteld dan zal er ook e-mail naar de klant worden verstuurd). Deze boolean staat default op true. Deze boolean doet alleen iets als het switch out event een uithuizing is. Bij einde levering wordt er nooit een voorlopige opzegboete berekend. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return object
      */
-    public function sysFlowsSendSwitchOut($connection_id, $switch_out_type, $switch_out_date)
+    public function sysFlowsSendSwitchOut($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee = null)
     {
-        list($response) = $this->sysFlowsSendSwitchOutWithHttpInfo($connection_id, $switch_out_type, $switch_out_date);
+        list($response) = $this->sysFlowsSendSwitchOutWithHttpInfo($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee);
         return $response;
     }
 
@@ -3696,15 +5645,16 @@ class SysFlowsApi
      * @param  string $connection_id Guid van de aansluiting (required)
      * @param  string $switch_out_type Type uitswitch dat afgehandeld moet worden (required)
      * @param  \DateTime $switch_out_date De datum waarop de uitswitch moet plaatsvinden. Met behulp van API \&quot;GET /sysapi/v1.0/events/minimumeventdate\&quot; kan bepaald worden wat de minimale datum is die ingestuurd kan worden. (required)
+     * @param  bool $calculate_provisional_termination_fee Boolean die aangeeft of er een voorlopige opzegboete berekend moet worden (als de CERContractLoss trigger is ingesteld dan zal er ook e-mail naar de klant worden verstuurd). Deze boolean staat default op true. Deze boolean doet alleen iets als het switch out event een uithuizing is. Bij einde levering wordt er nooit een voorlopige opzegboete berekend. (optional)
      *
      * @throws \Swagger\Client\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of object, HTTP status code, HTTP response headers (array of strings)
      */
-    public function sysFlowsSendSwitchOutWithHttpInfo($connection_id, $switch_out_type, $switch_out_date)
+    public function sysFlowsSendSwitchOutWithHttpInfo($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee = null)
     {
         $returnType = 'object';
-        $request = $this->sysFlowsSendSwitchOutRequest($connection_id, $switch_out_type, $switch_out_date);
+        $request = $this->sysFlowsSendSwitchOutRequest($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3789,13 +5739,14 @@ class SysFlowsApi
      * @param  string $connection_id Guid van de aansluiting (required)
      * @param  string $switch_out_type Type uitswitch dat afgehandeld moet worden (required)
      * @param  \DateTime $switch_out_date De datum waarop de uitswitch moet plaatsvinden. Met behulp van API \&quot;GET /sysapi/v1.0/events/minimumeventdate\&quot; kan bepaald worden wat de minimale datum is die ingestuurd kan worden. (required)
+     * @param  bool $calculate_provisional_termination_fee Boolean die aangeeft of er een voorlopige opzegboete berekend moet worden (als de CERContractLoss trigger is ingesteld dan zal er ook e-mail naar de klant worden verstuurd). Deze boolean staat default op true. Deze boolean doet alleen iets als het switch out event een uithuizing is. Bij einde levering wordt er nooit een voorlopige opzegboete berekend. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysFlowsSendSwitchOutAsync($connection_id, $switch_out_type, $switch_out_date)
+    public function sysFlowsSendSwitchOutAsync($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee = null)
     {
-        return $this->sysFlowsSendSwitchOutAsyncWithHttpInfo($connection_id, $switch_out_type, $switch_out_date)
+        return $this->sysFlowsSendSwitchOutAsyncWithHttpInfo($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3811,14 +5762,15 @@ class SysFlowsApi
      * @param  string $connection_id Guid van de aansluiting (required)
      * @param  string $switch_out_type Type uitswitch dat afgehandeld moet worden (required)
      * @param  \DateTime $switch_out_date De datum waarop de uitswitch moet plaatsvinden. Met behulp van API \&quot;GET /sysapi/v1.0/events/minimumeventdate\&quot; kan bepaald worden wat de minimale datum is die ingestuurd kan worden. (required)
+     * @param  bool $calculate_provisional_termination_fee Boolean die aangeeft of er een voorlopige opzegboete berekend moet worden (als de CERContractLoss trigger is ingesteld dan zal er ook e-mail naar de klant worden verstuurd). Deze boolean staat default op true. Deze boolean doet alleen iets als het switch out event een uithuizing is. Bij einde levering wordt er nooit een voorlopige opzegboete berekend. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function sysFlowsSendSwitchOutAsyncWithHttpInfo($connection_id, $switch_out_type, $switch_out_date)
+    public function sysFlowsSendSwitchOutAsyncWithHttpInfo($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee = null)
     {
         $returnType = 'object';
-        $request = $this->sysFlowsSendSwitchOutRequest($connection_id, $switch_out_type, $switch_out_date);
+        $request = $this->sysFlowsSendSwitchOutRequest($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3863,11 +5815,12 @@ class SysFlowsApi
      * @param  string $connection_id Guid van de aansluiting (required)
      * @param  string $switch_out_type Type uitswitch dat afgehandeld moet worden (required)
      * @param  \DateTime $switch_out_date De datum waarop de uitswitch moet plaatsvinden. Met behulp van API \&quot;GET /sysapi/v1.0/events/minimumeventdate\&quot; kan bepaald worden wat de minimale datum is die ingestuurd kan worden. (required)
+     * @param  bool $calculate_provisional_termination_fee Boolean die aangeeft of er een voorlopige opzegboete berekend moet worden (als de CERContractLoss trigger is ingesteld dan zal er ook e-mail naar de klant worden verstuurd). Deze boolean staat default op true. Deze boolean doet alleen iets als het switch out event een uithuizing is. Bij einde levering wordt er nooit een voorlopige opzegboete berekend. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function sysFlowsSendSwitchOutRequest($connection_id, $switch_out_type, $switch_out_date)
+    protected function sysFlowsSendSwitchOutRequest($connection_id, $switch_out_type, $switch_out_date, $calculate_provisional_termination_fee = null)
     {
         // verify the required parameter 'connection_id' is set
         if ($connection_id === null || (is_array($connection_id) && count($connection_id) === 0)) {
@@ -3906,6 +5859,10 @@ class SysFlowsApi
         // query params
         if ($switch_out_date !== null) {
             $queryParams['switchOutDate'] = ObjectSerializer::toQueryValue($switch_out_date);
+        }
+        // query params
+        if ($calculate_provisional_termination_fee !== null) {
+            $queryParams['calculateProvisionalTerminationFee'] = ObjectSerializer::toQueryValue($calculate_provisional_termination_fee);
         }
 
 
@@ -3959,9 +5916,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -4244,9 +6207,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -4561,9 +6530,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -4589,7 +6564,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsStartApplicationFlow
      *
-     * Aanmeldflow starten
+     * Aanmeldflow starten
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $cluster_reference Optionele parameter (default null) waardoor de aanmeldflow alleen wordt gestart voor aansluitingen in het cluster met de aangegeven clusterreferentie. Als de clusterreferentie niet bestaat wordt er een foutmelding teruggegeven. (optional)
@@ -4612,7 +6587,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsStartApplicationFlowWithHttpInfo
      *
-     * Aanmeldflow starten
+     * Aanmeldflow starten
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $cluster_reference Optionele parameter (default null) waardoor de aanmeldflow alleen wordt gestart voor aansluitingen in het cluster met de aangegeven clusterreferentie. Als de clusterreferentie niet bestaat wordt er een foutmelding teruggegeven. (optional)
@@ -4709,7 +6684,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsStartApplicationFlowAsync
      *
-     * Aanmeldflow starten
+     * Aanmeldflow starten
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $cluster_reference Optionele parameter (default null) waardoor de aanmeldflow alleen wordt gestart voor aansluitingen in het cluster met de aangegeven clusterreferentie. Als de clusterreferentie niet bestaat wordt er een foutmelding teruggegeven. (optional)
@@ -4735,7 +6710,7 @@ class SysFlowsApi
     /**
      * Operation sysFlowsStartApplicationFlowAsyncWithHttpInfo
      *
-     * Aanmeldflow starten
+     * Aanmeldflow starten
      *
      * @param  string $organization_id Guid van de klant (Organization) (required)
      * @param  string $cluster_reference Optionele parameter (default null) waardoor de aanmeldflow alleen wordt gestart voor aansluitingen in het cluster met de aangegeven clusterreferentie. Als de clusterreferentie niet bestaat wordt er een foutmelding teruggegeven. (optional)
@@ -4900,9 +6875,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -5215,9 +7196,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -5545,9 +7532,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
@@ -5875,9 +7868,15 @@ class SysFlowsApi
             }
         }
 
-        // this endpoint requires HTTP basic authentication
-        if ($this->config->getUsername() !== null || $this->config->getPassword() !== null) {
-            $headers['Authorization'] = 'Basic ' . base64_encode($this->config->getUsername() . ":" . $this->config->getPassword());
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Authorization');
+        if ($apiKey !== null) {
+            $headers['Authorization'] = $apiKey;
+        }
+        // this endpoint requires API key authentication
+        $apiKey = $this->config->getApiKeyWithPrefix('Ocp-Apim-Subscription-Key');
+        if ($apiKey !== null) {
+            $headers['Ocp-Apim-Subscription-Key'] = $apiKey;
         }
 
         $defaultHeaders = [];
