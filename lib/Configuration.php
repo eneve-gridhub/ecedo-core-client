@@ -81,7 +81,7 @@ class Configuration
      *
      * @var string
      */
-    protected $host = 'https://easyenergy.ecedo.com';
+    protected $host = 'https://sprint.ecedo.com';
 
     /**
      * User agent of the HTTP request, set to "PHP-Swagger" by default

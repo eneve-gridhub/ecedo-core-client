@@ -166,4 +166,11 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostDataTest extends \PHPUnit\Framewo
     public function testPropertyComment()
     {
     }
+
+    /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
+    {
+    }
 }

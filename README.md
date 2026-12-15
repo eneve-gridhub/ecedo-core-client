@@ -89,7 +89,7 @@ try {
 
 ## Documentation for API Endpoints
 
-All URIs are relative to *https://easyenergy.ecedo.com*
+All URIs are relative to *https://sprint.ecedo.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
@@ -133,6 +133,7 @@ Class | Method | HTTP request | Description
 *SysClickDealApi* | [**sysClickDealPost**](docs/Api/SysClickDealApi.md#sysclickdealpost) | **POST** /sysapi/v1.0/deals/click | Register a click deal.
 *SysCommandsApi* | [**sysCommandsSendCommand**](docs/Api/SysCommandsApi.md#syscommandssendcommand) | **POST** /sysapi/v1.0/sendCommand | 
 *SysCompanyLabelsApi* | [**sysCompanyLabelsGet**](docs/Api/SysCompanyLabelsApi.md#syscompanylabelsget) | **GET** /sysapi/v1.0/companylabels | Get all company labels
+*SysCompanyLabelsApi* | [**sysCompanyLabelsUpsertCompanyLabelPrices**](docs/Api/SysCompanyLabelsApi.md#syscompanylabelsupsertcompanylabelprices) | **PUT** /sysapi/v2.0/companylabels/{companyLabelId}/prices | Aanmaken of wijzigen van één of meerdere label prijzen
 *SysConnectionGroupApi* | [**sysConnectionGroupGet**](docs/Api/SysConnectionGroupApi.md#sysconnectiongroupget) | **GET** /sysapi/v1.0/organizations/{organizationId}/connectiongroups | 
 *SysConnectionGroupApi* | [**sysConnectionGroupPost**](docs/Api/SysConnectionGroupApi.md#sysconnectiongrouppost) | **POST** /sysapi/v1.0/organizations/{organizationId}/connectiongroups | 
 *SysConnectionGroupApi* | [**sysConnectionGroupPutClusterContractChange**](docs/Api/SysConnectionGroupApi.md#sysconnectiongroupputclustercontractchange) | **POST** /sysapi/v1.0/organizations/{organizationId}/connectiongroups/{clusterReference}/ClusterContractChange | 
@@ -409,6 +410,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiAdvancePaymentBase](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentBase.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentPerConnection](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentPerConnection.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentPostData](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentPostData.md)
+ - [EcedoERPCRMInterfaceApiAdvancePaymentPostDataWithIsProposed](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentPostDataWithIsProposed.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentPutData](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentPutData.md)
  - [EcedoERPCRMInterfaceApiAdvancePaymentRow](docs/Model/EcedoERPCRMInterfaceApiAdvancePaymentRow.md)
  - [EcedoERPCRMInterfaceApiAgreedAmountSupportedResult](docs/Model/EcedoERPCRMInterfaceApiAgreedAmountSupportedResult.md)
@@ -611,6 +613,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiInvoiceUsageCalculationResponse](docs/Model/EcedoERPCRMInterfaceApiInvoiceUsageCalculationResponse.md)
  - [EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow](docs/Model/EcedoERPCRMInterfaceApiInvoiceUsageCalculationRow.md)
  - [EcedoERPCRMInterfaceApiInvoicesDataSetSummaryDto](docs/Model/EcedoERPCRMInterfaceApiInvoicesDataSetSummaryDto.md)
+ - [EcedoERPCRMInterfaceApiLabelPricePutData](docs/Model/EcedoERPCRMInterfaceApiLabelPricePutData.md)
  - [EcedoERPCRMInterfaceApiMarketPrice](docs/Model/EcedoERPCRMInterfaceApiMarketPrice.md)
  - [EcedoERPCRMInterfaceApiMarketPricesData](docs/Model/EcedoERPCRMInterfaceApiMarketPricesData.md)
  - [EcedoERPCRMInterfaceApiMarketPricesPostData](docs/Model/EcedoERPCRMInterfaceApiMarketPricesPostData.md)
@@ -686,6 +689,8 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceApiPriceGroupPostData](docs/Model/EcedoERPCRMInterfaceApiPriceGroupPostData.md)
  - [EcedoERPCRMInterfaceApiPricePostData](docs/Model/EcedoERPCRMInterfaceApiPricePostData.md)
  - [EcedoERPCRMInterfaceApiPricePostDataV2](docs/Model/EcedoERPCRMInterfaceApiPricePostDataV2.md)
+ - [EcedoERPCRMInterfaceApiPricePutDataBase](docs/Model/EcedoERPCRMInterfaceApiPricePutDataBase.md)
+ - [EcedoERPCRMInterfaceApiPricePutDataWithPeriod](docs/Model/EcedoERPCRMInterfaceApiPricePutDataWithPeriod.md)
  - [EcedoERPCRMInterfaceApiPricesPostData](docs/Model/EcedoERPCRMInterfaceApiPricesPostData.md)
  - [EcedoERPCRMInterfaceApiPricesPostDataV2](docs/Model/EcedoERPCRMInterfaceApiPricesPostDataV2.md)
  - [EcedoERPCRMInterfaceApiPrivateCertificatePostData](docs/Model/EcedoERPCRMInterfaceApiPrivateCertificatePostData.md)

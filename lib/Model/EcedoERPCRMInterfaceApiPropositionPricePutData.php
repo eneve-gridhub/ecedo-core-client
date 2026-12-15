@@ -28,8 +28,6 @@
  */
 
 namespace Swagger\Client\Model;
-
-use \ArrayAccess;
 use \Swagger\Client\ObjectSerializer;
 
 /**
@@ -40,7 +38,7 @@ use \Swagger\Client\ObjectSerializer;
  * @author   Swagger Codegen team
  * @link     https://github.com/swagger-api/swagger-codegen
  */
-class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, ArrayAccess
+class EcedoERPCRMInterfaceApiPropositionPricePutData extends EcedoERPCRMInterfaceApiPricePutDataWithPeriod 
 {
     const DISCRIMINATOR = null;
 
@@ -57,13 +55,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
       * @var string[]
       */
     protected static $swaggerTypes = [
-        'price_component_reference' => 'string',
-        'price' => 'double',
-        'vat_inclusive' => 'bool',
-        'price_unit' => 'string',
-        'start_date' => '\DateTime',
-        'end_date' => '\DateTime',
-        'is_provisional' => 'bool'
+        
     ];
 
     /**
@@ -72,13 +64,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
       * @var string[]
       */
     protected static $swaggerFormats = [
-        'price_component_reference' => null,
-        'price' => 'double',
-        'vat_inclusive' => null,
-        'price_unit' => null,
-        'start_date' => 'date',
-        'end_date' => 'date',
-        'is_provisional' => null
+        
     ];
 
     /**
@@ -88,7 +74,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      */
     public static function swaggerTypes()
     {
-        return self::$swaggerTypes;
+        return self::$swaggerTypes + parent::swaggerTypes();
     }
 
     /**
@@ -98,7 +84,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      */
     public static function swaggerFormats()
     {
-        return self::$swaggerFormats;
+        return self::$swaggerFormats + parent::swaggerFormats();
     }
 
     /**
@@ -108,13 +94,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      * @var string[]
      */
     protected static $attributeMap = [
-        'price_component_reference' => 'PriceComponentReference',
-        'price' => 'Price',
-        'vat_inclusive' => 'VatInclusive',
-        'price_unit' => 'PriceUnit',
-        'start_date' => 'StartDate',
-        'end_date' => 'EndDate',
-        'is_provisional' => 'IsProvisional'
+        
     ];
 
     /**
@@ -123,13 +103,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      * @var string[]
      */
     protected static $setters = [
-        'price_component_reference' => 'setPriceComponentReference',
-        'price' => 'setPrice',
-        'vat_inclusive' => 'setVatInclusive',
-        'price_unit' => 'setPriceUnit',
-        'start_date' => 'setStartDate',
-        'end_date' => 'setEndDate',
-        'is_provisional' => 'setIsProvisional'
+        
     ];
 
     /**
@@ -138,13 +112,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      * @var string[]
      */
     protected static $getters = [
-        'price_component_reference' => 'getPriceComponentReference',
-        'price' => 'getPrice',
-        'vat_inclusive' => 'getVatInclusive',
-        'price_unit' => 'getPriceUnit',
-        'start_date' => 'getStartDate',
-        'end_date' => 'getEndDate',
-        'is_provisional' => 'getIsProvisional'
+        
     ];
 
     /**
@@ -155,7 +123,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      */
     public static function attributeMap()
     {
-        return self::$attributeMap;
+        return parent::attributeMap() + self::$attributeMap;
     }
 
     /**
@@ -165,7 +133,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      */
     public static function setters()
     {
-        return self::$setters;
+        return parent::setters() + self::$setters;
     }
 
     /**
@@ -175,7 +143,7 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      */
     public static function getters()
     {
-        return self::$getters;
+        return parent::getters() + self::$getters;
     }
 
     /**
@@ -188,55 +156,10 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
         return self::$swaggerModelName;
     }
 
-    const PRICE_UNIT_YEAR = 'Year';
-    const PRICE_UNIT_DAY = 'Day';
-    const PRICE_UNIT_KWH = 'KWh';
-    const PRICE_UNIT_M3 = 'M3';
-    const PRICE_UNIT_ONE_OFF = 'OneOff';
-    const PRICE_UNIT_MONTH = 'Month';
-    const PRICE_UNIT_MWH = 'MWh';
-    const PRICE_UNIT_WH = 'Wh';
-    const PRICE_UNIT_INVOICE = 'Invoice';
-    const PRICE_UNIT_PERCENTAGE = 'Percentage';
-    const PRICE_UNIT_SECONDS = 'Seconds';
-    const PRICE_UNIT_CHARGE_SESSION = 'ChargeSession';
-    const PRICE_UNIT_CREDIT = 'Credit';
-    const PRICE_UNIT_HOUR = 'Hour';
     
 
     
-    /**
-     * Gets allowable values of the enum
-     *
-     * @return string[]
-     */
-    public function getPriceUnitAllowableValues()
-    {
-        return [
-            self::PRICE_UNIT_YEAR,
-            self::PRICE_UNIT_DAY,
-            self::PRICE_UNIT_KWH,
-            self::PRICE_UNIT_M3,
-            self::PRICE_UNIT_ONE_OFF,
-            self::PRICE_UNIT_MONTH,
-            self::PRICE_UNIT_MWH,
-            self::PRICE_UNIT_WH,
-            self::PRICE_UNIT_INVOICE,
-            self::PRICE_UNIT_PERCENTAGE,
-            self::PRICE_UNIT_SECONDS,
-            self::PRICE_UNIT_CHARGE_SESSION,
-            self::PRICE_UNIT_CREDIT,
-            self::PRICE_UNIT_HOUR,
-        ];
-    }
-    
 
-    /**
-     * Associative array for storing property values
-     *
-     * @var mixed[]
-     */
-    protected $container = [];
 
     /**
      * Constructor
@@ -246,13 +169,8 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      */
     public function __construct(array $data = null)
     {
-        $this->container['price_component_reference'] = isset($data['price_component_reference']) ? $data['price_component_reference'] : null;
-        $this->container['price'] = isset($data['price']) ? $data['price'] : null;
-        $this->container['vat_inclusive'] = isset($data['vat_inclusive']) ? $data['vat_inclusive'] : null;
-        $this->container['price_unit'] = isset($data['price_unit']) ? $data['price_unit'] : null;
-        $this->container['start_date'] = isset($data['start_date']) ? $data['start_date'] : null;
-        $this->container['end_date'] = isset($data['end_date']) ? $data['end_date'] : null;
-        $this->container['is_provisional'] = isset($data['is_provisional']) ? $data['is_provisional'] : null;
+        parent::__construct($data);
+
     }
 
     /**
@@ -262,34 +180,8 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
      */
     public function listInvalidProperties()
     {
-        $invalidProperties = [];
+        $invalidProperties = parent::listInvalidProperties();
 
-        if ($this->container['price_component_reference'] === null) {
-            $invalidProperties[] = "'price_component_reference' can't be null";
-        }
-        if ($this->container['price'] === null) {
-            $invalidProperties[] = "'price' can't be null";
-        }
-        if ($this->container['vat_inclusive'] === null) {
-            $invalidProperties[] = "'vat_inclusive' can't be null";
-        }
-        if ($this->container['price_unit'] === null) {
-            $invalidProperties[] = "'price_unit' can't be null";
-        }
-        $allowedValues = $this->getPriceUnitAllowableValues();
-        if (!is_null($this->container['price_unit']) && !in_array($this->container['price_unit'], $allowedValues, true)) {
-            $invalidProperties[] = sprintf(
-                "invalid value for 'price_unit', must be one of '%s'",
-                implode("', '", $allowedValues)
-            );
-        }
-
-        if ($this->container['start_date'] === null) {
-            $invalidProperties[] = "'start_date' can't be null";
-        }
-        if ($this->container['is_provisional'] === null) {
-            $invalidProperties[] = "'is_provisional' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -304,183 +196,6 @@ class EcedoERPCRMInterfaceApiPropositionPricePutData implements ModelInterface, 
         return count($this->listInvalidProperties()) === 0;
     }
 
-
-    /**
-     * Gets price_component_reference
-     *
-     * @return string
-     */
-    public function getPriceComponentReference()
-    {
-        return $this->container['price_component_reference'];
-    }
-
-    /**
-     * Sets price_component_reference
-     *
-     * @param string $price_component_reference price_component_reference
-     *
-     * @return $this
-     */
-    public function setPriceComponentReference($price_component_reference)
-    {
-        $this->container['price_component_reference'] = $price_component_reference;
-
-        return $this;
-    }
-
-    /**
-     * Gets price
-     *
-     * @return double
-     */
-    public function getPrice()
-    {
-        return $this->container['price'];
-    }
-
-    /**
-     * Sets price
-     *
-     * @param double $price price
-     *
-     * @return $this
-     */
-    public function setPrice($price)
-    {
-        $this->container['price'] = $price;
-
-        return $this;
-    }
-
-    /**
-     * Gets vat_inclusive
-     *
-     * @return bool
-     */
-    public function getVatInclusive()
-    {
-        return $this->container['vat_inclusive'];
-    }
-
-    /**
-     * Sets vat_inclusive
-     *
-     * @param bool $vat_inclusive vat_inclusive
-     *
-     * @return $this
-     */
-    public function setVatInclusive($vat_inclusive)
-    {
-        $this->container['vat_inclusive'] = $vat_inclusive;
-
-        return $this;
-    }
-
-    /**
-     * Gets price_unit
-     *
-     * @return string
-     */
-    public function getPriceUnit()
-    {
-        return $this->container['price_unit'];
-    }
-
-    /**
-     * Sets price_unit
-     *
-     * @param string $price_unit price_unit
-     *
-     * @return $this
-     */
-    public function setPriceUnit($price_unit)
-    {
-        $allowedValues = $this->getPriceUnitAllowableValues();
-        if (!in_array($price_unit, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'price_unit', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
-        $this->container['price_unit'] = $price_unit;
-
-        return $this;
-    }
-
-    /**
-     * Gets start_date
-     *
-     * @return \DateTime
-     */
-    public function getStartDate()
-    {
-        return $this->container['start_date'];
-    }
-
-    /**
-     * Sets start_date
-     *
-     * @param \DateTime $start_date start_date
-     *
-     * @return $this
-     */
-    public function setStartDate($start_date)
-    {
-        $this->container['start_date'] = $start_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets end_date
-     *
-     * @return \DateTime
-     */
-    public function getEndDate()
-    {
-        return $this->container['end_date'];
-    }
-
-    /**
-     * Sets end_date
-     *
-     * @param \DateTime $end_date end_date
-     *
-     * @return $this
-     */
-    public function setEndDate($end_date)
-    {
-        $this->container['end_date'] = $end_date;
-
-        return $this;
-    }
-
-    /**
-     * Gets is_provisional
-     *
-     * @return bool
-     */
-    public function getIsProvisional()
-    {
-        return $this->container['is_provisional'];
-    }
-
-    /**
-     * Sets is_provisional
-     *
-     * @param bool $is_provisional is_provisional
-     *
-     * @return $this
-     */
-    public function setIsProvisional($is_provisional)
-    {
-        $this->container['is_provisional'] = $is_provisional;
-
-        return $this;
-    }
     /**
      * Returns true if offset exists. False otherwise.
      *

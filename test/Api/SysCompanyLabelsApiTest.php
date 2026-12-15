@@ -80,4 +80,14 @@ class SysCompanyLabelsApiTest extends \PHPUnit\Framework\TestCase
     public function testSysCompanyLabelsGet()
     {
     }
+
+    /**
+     * Test case for sysCompanyLabelsUpsertCompanyLabelPrices
+     *
+     * Aanmaken of wijzigen van één of meerdere label prijzen.
+     *
+     */
+    public function testSysCompanyLabelsUpsertCompanyLabelPrices()
+    {
+    }
 }

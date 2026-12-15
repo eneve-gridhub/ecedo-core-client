@@ -42,7 +42,7 @@ use \Swagger\Client\ObjectSerializer;
  */
 class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, ArrayAccess
 {
-    const DISCRIMINATOR = null;
+    const DISCRIMINATOR = '$type';
 
     /**
       * The original name of the model.
@@ -69,7 +69,8 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, A
         'amount' => 'double',
         'agreed_amount' => 'double',
         'target_amount' => 'double',
-        'comment' => 'string'
+        'comment' => 'string',
+        'type' => 'string'
     ];
 
     /**
@@ -90,7 +91,8 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, A
         'amount' => 'double',
         'agreed_amount' => 'double',
         'target_amount' => 'double',
-        'comment' => null
+        'comment' => null,
+        'type' => null
     ];
 
     /**
@@ -132,7 +134,8 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, A
         'amount' => 'Amount',
         'agreed_amount' => 'AgreedAmount',
         'target_amount' => 'TargetAmount',
-        'comment' => 'Comment'
+        'comment' => 'Comment',
+        'type' => '$type'
     ];
 
     /**
@@ -153,7 +156,8 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, A
         'amount' => 'setAmount',
         'agreed_amount' => 'setAgreedAmount',
         'target_amount' => 'setTargetAmount',
-        'comment' => 'setComment'
+        'comment' => 'setComment',
+        'type' => 'setType'
     ];
 
     /**
@@ -174,7 +178,8 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, A
         'amount' => 'getAmount',
         'agreed_amount' => 'getAgreedAmount',
         'target_amount' => 'getTargetAmount',
-        'comment' => 'getComment'
+        'comment' => 'getComment',
+        'type' => 'getType'
     ];
 
     /**
@@ -293,6 +298,11 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, A
         $this->container['agreed_amount'] = isset($data['agreed_amount']) ? $data['agreed_amount'] : null;
         $this->container['target_amount'] = isset($data['target_amount']) ? $data['target_amount'] : null;
         $this->container['comment'] = isset($data['comment']) ? $data['comment'] : null;
+        $this->container['type'] = isset($data['type']) ? $data['type'] : null;
+
+        // Initialize discriminator property with the model name.
+        $discriminator = array_search('$type', self::$attributeMap, true);
+        $this->container[$discriminator] = static::$swaggerModelName;
     }
 
     /**
@@ -644,6 +654,30 @@ class EcedoERPCRMInterfaceApiAdvancePaymentPostData implements ModelInterface, A
     public function setComment($comment)
     {
         $this->container['comment'] = $comment;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string $type type
+     *
+     * @return $this
+     */
+    public function setType($type)
+    {
+        $this->container['type'] = $type;
 
         return $this;
     }
