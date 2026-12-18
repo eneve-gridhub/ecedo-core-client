@@ -89,7 +89,7 @@ try {
 
 ## Documentation for API Endpoints
 
-All URIs are relative to *https://easyenergy.ecedo.com*
+All URIs are relative to *https://demo.ecedo.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
@@ -324,6 +324,7 @@ Class | Method | HTTP request | Description
 *SysPriceBlocksApi* | [**sysPriceBlocksGetPriceBlock**](docs/Api/SysPriceBlocksApi.md#syspriceblocksgetpriceblock) | **GET** /sysapi/v1.0/priceblocks/{priceBlockId} | Haalt een specifiek prijsblok op
 *SysPriceBlocksApi* | [**sysPriceBlocksGetPriceBlockGroup**](docs/Api/SysPriceBlocksApi.md#syspriceblocksgetpriceblockgroup) | **GET** /sysapi/v1.0/priceblockgroups/{priceBlockGroupId} | Haalt een specifieke prijsblokgroep op
 *SysPriceBlocksApi* | [**sysPriceBlocksGetPriceBlockGroups**](docs/Api/SysPriceBlocksApi.md#syspriceblocksgetpriceblockgroups) | **GET** /sysapi/v1.0/priceblockgroups | Haalt prijsblokgroepen op
+*SysPriceBlocksApi* | [**sysPriceBlocksGetSectorCalendarDays**](docs/Api/SysPriceBlocksApi.md#syspriceblocksgetsectorcalendardays) | **GET** /sysapi/v1.0/priceblocks/sectorCalendarDays | Haalt voor een specifiek jaar de sector kalender dagen op. &lt;br /&gt;  Als het jaar niet binnen de gestelde range valt, wordt er een foutmelding teruggegeven. &lt;br /&gt;  Als er geen kalenderdagen beschikbaar zijn voor het opgegeven jaar, wordt er een foutmelding teruggegeven. &lt;br /&gt;
 *SysPricesApi* | [**sysPricesGetByConnection**](docs/Api/SysPricesApi.md#syspricesgetbyconnection) | **GET** /sysapi/v1.0/prices/energielevering/connections/{connectionId} | Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting.
 *SysPricesApi* | [**sysPricesGetByContract**](docs/Api/SysPricesApi.md#syspricesgetbycontract) | **GET** /sysapi/v1.0/prices/energielevering/contracts/{contractId} | Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de aansluiting horend bij het contract.
 *SysPricesApi* | [**sysPricesGetByPropositionId**](docs/Api/SysPricesApi.md#syspricesgetbypropositionid) | **GET** /sysapi/v1.0/prices/energielevering/propositions/{propositionId} | Ophalen van de gecombineerde prijzen geldig op de meegegeven dag voor de propositie.
@@ -780,6 +781,7 @@ Class | Method | HTTP request | Description
  - [EcedoERPCRMInterfaceGDPRProductUnit](docs/Model/EcedoERPCRMInterfaceGDPRProductUnit.md)
  - [EcedoERPCRMInterfaceGDPRReadingPosition](docs/Model/EcedoERPCRMInterfaceGDPRReadingPosition.md)
  - [EcedoERPCRMInterfaceReadModelMeterMeterReadingValidationDetail](docs/Model/EcedoERPCRMInterfaceReadModelMeterMeterReadingValidationDetail.md)
+ - [EcedoERPCRMInterfaceReadModelNonWorkingDayDto](docs/Model/EcedoERPCRMInterfaceReadModelNonWorkingDayDto.md)
  - [EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDto](docs/Model/EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDto.md)
  - [EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoConnection](docs/Model/EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoConnection.md)
  - [EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoInvoiceRow](docs/Model/EcedoERPCRMInterfaceReportModelAdvancePaymentInvoiceLetterAdvancePaymentInvoiceLetterEnergyDtoInvoiceRow.md)

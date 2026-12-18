@@ -100,4 +100,14 @@ class SysPriceBlocksApiTest extends \PHPUnit\Framework\TestCase
     public function testSysPriceBlocksGetPriceBlockGroups()
     {
     }
+
+    /**
+     * Test case for sysPriceBlocksGetSectorCalendarDays
+     *
+     * Haalt voor een specifiek jaar de sector kalender dagen op. <br />  Als het jaar niet binnen de gestelde range valt, wordt er een foutmelding teruggegeven. <br />  Als er geen kalenderdagen beschikbaar zijn voor het opgegeven jaar, wordt er een foutmelding teruggegeven. <br />.
+     *
+     */
+    public function testSysPriceBlocksGetSectorCalendarDays()
+    {
+    }
 }
