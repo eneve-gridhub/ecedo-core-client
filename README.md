@@ -89,7 +89,7 @@ try {
 
 ## Documentation for API Endpoints
 
-All URIs are relative to *https://easyenergy.ecedo.com*
+All URIs are relative to *https://fidus.ecedo.com*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------

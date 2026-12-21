@@ -211,6 +211,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
     const CONTRACT_PROPERTY_TYPE_CONTRACTED_VOLUME_BANDWIDTH = 'ContractedVolumeBandwidth';
     const CONTRACT_PROPERTY_TYPE_SEPARATE_ODN_LDN_INVOICING = 'SeparateOdnLdnInvoicing';
     const CONTRACT_PROPERTY_TYPE_SKIP_ALREADY_SETTLED_USAGE = 'SkipAlreadySettledUsage';
+    const CONTRACT_PROPERTY_TYPE_MIN_ODN_PRICE_PERCENTAGE_OF_LDN_PRICE = 'MinODNPricePercentageOfLDNPrice';
+    const CONTRACT_PROPERTY_TYPE_PREVENT_NEGATIVE_ODN_PRICE = 'PreventNegativeODNPrice';
     
 
     
@@ -265,6 +267,8 @@ class EcedoERPCRMInterfaceApiContractPropertyPostData implements ModelInterface,
             self::CONTRACT_PROPERTY_TYPE_CONTRACTED_VOLUME_BANDWIDTH,
             self::CONTRACT_PROPERTY_TYPE_SEPARATE_ODN_LDN_INVOICING,
             self::CONTRACT_PROPERTY_TYPE_SKIP_ALREADY_SETTLED_USAGE,
+            self::CONTRACT_PROPERTY_TYPE_MIN_ODN_PRICE_PERCENTAGE_OF_LDN_PRICE,
+            self::CONTRACT_PROPERTY_TYPE_PREVENT_NEGATIVE_ODN_PRICE,
         ];
     }
     
